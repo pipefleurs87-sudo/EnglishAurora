@@ -120,6 +120,9 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-heigh
 .pill-btn{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);cursor:pointer;transition:all .15s ease}
 .pill-btn:hover{border-color:var(--dark-teal)}
 .pill-btn.active{background:var(--dark-teal);color:#fff;border-color:var(--dark-teal)}
+.key-toggle{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;user-select:none}
+.key-toggle input{accent-color:var(--dark-teal);width:15px;height:15px;cursor:pointer}
+.btn-ws.print:disabled{opacity:.65;cursor:wait}
 
 /* Grid */
 .cards-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));gap:16px}
@@ -163,6 +166,10 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-heigh
 
   <div class="controls-bar">
     <input type="text" id="searchInput" class="search-input" placeholder="Search by topic, grammar rule, or level...">
+    <label class="key-toggle" title="Include a detachable Answer Key on the final page of the downloaded PDF">
+      <input type="checkbox" id="chkIncludeKey" checked>
+      <span>Include Answer Key</span>
+    </label>
     <div class="filter-pills">
       <button class="pill-btn active" onclick="filterLevel('ALL')">All Levels (85)</button>
       <button class="pill-btn" onclick="filterLevel('A1')">A1</button>
@@ -178,8 +185,29 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-heigh
   </div>
 </main>
 
+<script src="../js/ea-pdf.js"></script>
 <script>
 var currentLevel = 'ALL';
+
+function downloadWorksheet(btn, topicId, lvl) {
+  if (!window.EAPdf || btn.disabled) return;
+  var orig = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '⏳ Building PDF...';
+  var includeAnswers = !!(document.getElementById('chkIncludeKey') && document.getElementById('chkIncludeKey').checked);
+  window.EAPdf.downloadByTopicId(topicId, lvl, { includeAnswers: includeAnswers, basePath: '../' })
+    .then(function () {
+      btn.textContent = '✓ Downloaded';
+      setTimeout(function () {
+        btn.textContent = orig;
+        btn.disabled = false;
+      }, 1600);
+    })
+    .catch(function () {
+      btn.textContent = orig;
+      btn.disabled = false;
+    });
+}
 
 function filterLevel(lvl) {
   currentLevel = lvl;
@@ -230,8 +258,8 @@ def generate_cards():
       <h3 class="ws-title">{title}</h3>
       <p class="ws-desc">{desc}</p>
       <div class="ws-actions">
-        <a href="../leccion/{tid}.html" class="btn-ws print">🖨 Print Worksheet</a>
-        <button class="btn-ws share" onclick="assignWhatsApp('{clean_title}', 'leccion/{tid}.html')">📲 WhatsApp</button>
+        <button type="button" class="btn-ws print" onclick="downloadWorksheet(this, '{tid}', '{lvl}')">⬇ Download PDF</button>
+        <button class="btn-ws share" onclick="assignWhatsApp('{clean_title}', 'preview/{tid}.html')">📲 WhatsApp</button>
         <a href="../preview/{tid}.html" class="btn-ws view">✎ Practice</a>
       </div>
     </div>

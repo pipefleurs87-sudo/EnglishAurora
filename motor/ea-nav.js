@@ -48,6 +48,178 @@
       a.href = destino;
       mb.appendChild(a);
     });
+
+    wirePdfDownload(D, mb, isEs);
+    wirePhoneticsBank(D, isEs);
+  }
+
+  function wirePhoneticsBank(D, isEs) {
+    if (isEs) return;
+    if (!document.querySelector('.audio-box')) return;
+    if (window.EAPhonetics) {
+      window.EAPhonetics.mountOnPracticePage(D);
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = '../js/ea-phonetics.js';
+    s.async = true;
+    s.onload = function () {
+      if (window.EAPhonetics) window.EAPhonetics.mountOnPracticePage(D);
+    };
+    document.head.appendChild(s);
+  }
+
+  var _pdfScriptPromise = null;
+  function loadEaPdf() {
+    if (window.EAPdf) return Promise.resolve(window.EAPdf);
+    if (_pdfScriptPromise) return _pdfScriptPromise;
+    _pdfScriptPromise = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = '../js/ea-pdf.js';
+      s.async = true;
+      s.onload = function () {
+        if (window.EAPdf) resolve(window.EAPdf);
+        else reject(new Error('EAPdf not found'));
+      };
+      s.onerror = function () {
+        _pdfScriptPromise = null;
+        reject(new Error('Failed to load ea-pdf.js'));
+      };
+      document.head.appendChild(s);
+    });
+    return _pdfScriptPromise;
+  }
+
+  function injectPdfStyles() {
+    if (document.getElementById('ea-pdf-nav-style')) return;
+    var st = document.createElement('style');
+    st.id = 'ea-pdf-nav-style';
+    st.textContent =
+      '.modebar,.modebar-fixed{flex-wrap:wrap}' +
+      '.modebar{gap:6px}' +
+      '.modebar a{padding:4px 9px;letter-spacing:.04em;font-size:10.5px;white-space:nowrap}' +
+      '@media (pointer:coarse){.modebar a{display:inline-flex;align-items:center;min-block-size:36px}}' +
+      '.modebar a.ea-pdf-mode,.modebar-fixed a.ea-pdf-mode{border-color:#C9962F;color:#1B2A41;font-weight:600;background:#FAF6EE}' +
+      '.modebar a.ea-pdf-mode:hover,.modebar-fixed a.ea-pdf-mode:hover{background:#1B2A41;color:#fff;border-color:#1B2A41}' +
+      'html.ea-exam-page{scroll-padding-bottom:calc(var(--ea-bar-h,180px) + 16px)}' +
+      'html.ea-exam-page .wrap{padding-bottom:calc(var(--ea-bar-h,180px) + 28px)}' +
+      'html.ea-exam-page .bar{z-index:40;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}' +
+      'html.ea-exam-page #app > .base{background:#fff;border:1px solid var(--line,#DCE0D9);border-left:4px solid var(--teal,#0F4C5C);border-radius:8px;padding:16px 18px;margin:12px 0 16px;line-height:1.65}' +
+      '.ea-pdf-fab{position:fixed;right:18px;bottom:18px;z-index:90;display:inline-flex;align-items:center;gap:6px;' +
+      'font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;font-weight:600;letter-spacing:.08em;' +
+      'text-transform:uppercase;color:#fff;background:#1B2A41;border:1.5px solid #C9962F;border-radius:999px;' +
+      'padding:9px 15px;cursor:pointer;box-shadow:0 6px 18px rgba(27,42,65,.22);transition:transform .15s,background .15s,opacity .2s}' +
+      '.ea-pdf-fab:hover{background:#B23A2E;border-color:#B23A2E;transform:translateY(-2px)}' +
+      '.ea-pdf-fab:disabled{opacity:.7;cursor:wait;transform:none}' +
+      '.ea-pdf-fab.in-deck{bottom:44px;opacity:.65}' +
+      '.ea-pdf-fab.in-deck:hover{opacity:1}' +
+      '@media print{.ea-pdf-fab,.ea-pdf-mode{display:none!important}}';
+    document.head.appendChild(st);
+  }
+
+  function syncExamBarClearance() {
+    var root = document.documentElement;
+    root.classList.add('ea-exam-page');
+    var bar = document.getElementById('bar');
+    if (!bar) return;
+    function update() {
+      var h = Math.ceil(bar.getBoundingClientRect().height || bar.offsetHeight || 80);
+      root.style.setProperty('--ea-bar-h', h + 'px');
+    }
+    update();
+    if (typeof ResizeObserver === 'function') {
+      try { new ResizeObserver(update).observe(bar); } catch (_) {}
+    }
+    window.addEventListener('resize', update);
+    bar.addEventListener('click', function () { setTimeout(update, 60); });
+  }
+
+  function wirePdfDownload(D, mb, isEs) {
+    injectPdfStyles();
+    var isExam = /\/evaluacion\//i.test(window.location.pathname || '');
+    var isDeck = !!document.querySelector('.deck');
+    if (isExam) syncExamBarClearance();
+    var defaultLabel = isEs ? '⬇ Descargar PDF' : '⬇ Download PDF';
+    var shortLabel = '⬇ PDF';
+    var busyLabel = isEs ? '⏳ Generando...' : '⏳ Building...';
+    var doneLabel = isEs ? '✓ PDF listo' : '✓ PDF saved';
+
+    var triggers = [];
+    var busy = false;
+
+    function triggerDownload(overrideIncludeAnswers) {
+      if (busy) return;
+      busy = true;
+      triggers.forEach(function (el) {
+        el.setAttribute('data-orig', el.textContent);
+        el.textContent = el.classList.contains('ea-pdf-fab') ? busyLabel : '⏳ PDF';
+        if (el.tagName === 'BUTTON') el.disabled = true;
+      });
+      var includeAnswers = typeof overrideIncludeAnswers === 'boolean'
+        ? overrideIncludeAnswers
+        : !isExam;
+
+      loadEaPdf()
+        .then(function (api) { return api.downloadPdf(D, { includeAnswers: includeAnswers }); })
+        .then(function () {
+          triggers.forEach(function (el) {
+            el.textContent = el.classList.contains('ea-pdf-fab') ? doneLabel : '✓ PDF';
+          });
+          setTimeout(restore, 1800);
+        })
+        .catch(function () {
+          restore();
+        });
+    }
+
+    function restore() {
+      busy = false;
+      triggers.forEach(function (el) {
+        var orig = el.getAttribute('data-orig');
+        if (orig) el.textContent = orig;
+        if (el.tagName === 'BUTTON') el.disabled = false;
+      });
+    }
+
+    // 1. Pill inside modebar
+    if (!mb.querySelector('.ea-pdf-mode')) {
+      var a = document.createElement('a');
+      a.href = '#download-pdf';
+      a.className = 'ea-pdf-mode';
+      a.textContent = shortLabel;
+      a.title = isExam
+        ? (isEs ? 'Descargar evaluación en PDF (sin respuestas)' : 'Download test as PDF (without answers)')
+        : (isEs ? 'Descargar esta lección en PDF (1 clic)' : 'Download this lesson as PDF (1 click)');
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        triggerDownload();
+      });
+      mb.appendChild(a);
+      triggers.push(a);
+    }
+
+    // 2. Floating Download PDF button (skip on exams where the fixed bottom .bar owns the bottom strip)
+    if (!isExam && !document.querySelector('.ea-pdf-fab')) {
+      var fab = document.createElement('button');
+      fab.type = 'button';
+      fab.className = 'ea-pdf-fab' + (isDeck ? ' in-deck' : '');
+      fab.textContent = defaultLabel;
+      fab.title = isEs ? 'Descargar ficha completa en PDF' : 'Download complete worksheet PDF';
+      fab.addEventListener('click', function () {
+        triggerDownload();
+      });
+      document.body.appendChild(fab);
+      triggers.push(fab);
+    }
+
+    // 3. Auto-download support via ?pdf=1 (used as file:// fallback or direct PDF links)
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      if (params.get('pdf') === '1') {
+        var wantKey = params.get('key') !== '0';
+        setTimeout(function () { triggerDownload(isExam ? false : wantKey); }, 250);
+      }
+    } catch (_) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

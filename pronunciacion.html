@@ -73,116 +73,223 @@ a.dl{color:var(--red);font-weight:600;text-decoration:none;border-bottom:1px sol
 .legend{font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
 .legend span{display:flex;align-items:center;gap:5px}
 .sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+.bank-bar{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:16px 18px;margin-top:16px}
+.bank-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bank-back{font-family:var(--mono);font-size:11.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--paper)}
+.bank-back:hover{border-color:var(--ink)}
+.bank-word{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink);margin:6px 0 2px}
+.bank-ipa{font-family:var(--mono);font-size:14px;color:var(--red);margin-left:8px;font-weight:500}
+.bank-tip{font-size:13.5px;color:#3d4654;margin:4px 0 12px}
+.bank-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.bank-chip{font-family:var(--sans);font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.bank-chip:hover{border-color:var(--ink);background:#fff}
+.bank-chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* Vista limpia estudiante + acordeones docente */
+details.teacher-drawer{margin-top:16px;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:12px 16px}
+details.teacher-drawer>summary{cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.teacher-drawer>summary::after{content:"▸";font-size:14px;transition:.15s}
+details.teacher-drawer[open]>summary::after{transform:rotate(90deg)}
+details.teacher-drawer>summary:hover{color:var(--ink)}
+details.teacher-drawer section{border:none;box-shadow:none;padding:12px 0 4px;margin-top:8px;border-top:1px solid var(--line);border-radius:0}
+/* Guía de boca + Pares mínimos */
+.mouth-grid{display:grid;grid-template-columns:210px 1fr;gap:16px;align-items:start;margin-top:12px}
+@media(max-width:640px){.mouth-grid{grid-template-columns:1fr}}
+.sagittal-wrap{background:#1B2A41;border-radius:12px;padding:10px;text-align:center;color:#EFF1EC}
+.sagittal-wrap svg{width:100%;max-width:190px;height:auto;display:block;margin:0 auto}
+.sagittal-wrap path{transition:d .25s ease}
+.sagittal-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-top:4px;color:var(--gold)}
+.pair-toggle{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
+.pair-tab{font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font-weight:600}
+.pair-tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pair-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pair-row{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.pair-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:7px 10px;cursor:pointer;color:var(--ink);text-align:left;width:100%}
+.pair-btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+.pair-btn .pw{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink)}
+.pair-btn .pi{font-family:var(--mono);font-size:11.5px;color:var(--red)}
+.pair-btn .pe{font-size:11.5px;color:var(--muted)}
+.pair-vs{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:600}
+.trap-box{background:#fff8ec;border-left:3px solid var(--red);border-radius:6px;padding:9px 12px;font-size:13px;color:var(--ink);margin:8px 0}
+.cue-box{background:var(--paper);border-radius:6px;padding:9px 12px;font-size:13px;color:var(--ink);line-height:1.45}
+.pair-select-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.pair-select-bar select{width:auto;min-width:250px;padding:6px 10px;font-size:13px}
+.mirror-preview{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="kicker">EnglishAngel · Laboratorio<span class="demo-tag">DEMO AISLADA</span></div>
+    <div class="kicker">EnglishAngel · Laboratorio<span class="demo-tag">VOZ HUMANIZADA + DSP</span></div>
     <h1>Pronunciación en el navegador</h1>
-    <div class="sub">100% local · features crudas, nunca audio · doble ancla del profesor · sin costo por uso</div>
+    <div class="sub">100% local · features crudas, nunca audio · banco de voz humanizada o doble ancla · sin costo por uso</div>
   </header>
 
-  <!-- CONSENTIMIENTO -->
-  <section id="secConsent" class="consent">
-    <h2>Consentimiento de micrófono</h2>
-    <p class="hint" style="margin-top:2px">Este laboratorio procesa tu voz <b>en tu propio dispositivo</b>. No se sube ni se guarda audio: solo se extraen medidas numéricas (features). Puedes descargarlas y verlas al final.</p>
-    <label><input type="checkbox" id="ckConsent"> <span>Doy consentimiento para usar el micrófono en este dispositivo. <b>Si soy menor de edad</b>, un acudiente autoriza este uso.</span></label>
-    <div style="margin-top:12px"><button id="btnEnable" disabled>Activar micrófono</button>
-      <span id="micState" class="chip">micrófono: sin activar</span></div>
+  <!-- PASO 1 · ESCUCHA EL MODELO HUMANIZADO -->
+  <section id="secBank" class="bank-bar">
+    <div class="bank-top">
+      <div><span class="step" id="bankKicker">PASO 1 · MODELO HUMANIZADO</span></div>
+      <a id="bankBack" class="bank-back hidden" href="#">← Volver a la práctica</a>
+    </div>
+    <div class="bank-word"><span id="bankWord">Where do you live?</span><span id="bankIpa" class="bank-ipa"></span></div>
+    <div id="bankTip" class="bank-tip">Escucha primero el modelo natural (1×) y lento (0.75×), luego practica con tu voz abajo.</div>
+    <div class="row">
+      <button type="button" class="gold" id="btnBankPlay1x" disabled>▶ Oír modelo (1×)</button>
+      <button type="button" class="ghost" id="btnBankPlaySlow" disabled>🐢 Oír lento (0.75×)</button>
+      <span id="bankStatus" class="chip">elige una palabra del banco o graba abajo</span>
+    </div>
+    <div id="bankChips" class="bank-chips hidden"></div>
   </section>
 
-  <!-- OBJETIVO -->
-  <section id="secTarget" class="disabledSec">
-    <div class="step">PASO 1</div><h2>Frase objetivo</h2>
-    <p class="hint">Escribe lo que se va a practicar y qué entonación se espera. El caso estrella: las <b>wh-questions</b> bajan en inglés, pero el hispanohablante las sube.</p>
-    <label class="fld" for="txtTarget">Texto</label>
-    <input type="text" id="txtTarget" value="Where do you live?">
-    <label class="fld" for="selInton">Entonación esperada</label>
-    <select id="selInton">
-      <option value="descendente">Afirmación / wh-question (baja) ↘</option>
-      <option value="ascendente">Pregunta sí/no (sube) ↗</option>
-      <option value="plana">Frase incompleta / lista (plana) →</option>
-    </select>
-  </section>
-
-  <!-- REFERENCIAS DEL PROFESOR -->
-  <section id="secRef" class="disabledSec">
-    <div class="step">PASO 2 · PROFESOR</div><h2>Doble ancla</h2>
-    <p class="hint">Grabá <b>dos</b> versiones: la correcta y el error típico que hace un hispanohablante. El puntaje del estudiante se vuelve categórico — "estás del lado correcto" o "del lado del error" — comparando contra ambas, no contra un locutor nativo ideal.</p>
-    <div class="grid2">
-      <div class="stat">
-        <div class="k">✅ Versión correcta</div>
-        <div class="row" style="margin-top:8px">
-          <button class="rec gold" id="recCorrect" data-on="0">● Grabar correcta</button>
-          <button class="ghost" id="playCorrect" disabled>▶ Oír</button>
-        </div>
-        <div id="stCorrect" class="chip" style="margin-top:8px">sin grabar</div>
+  <!-- PASO 2 · PARES MÍNIMOS Y POSICIÓN DE BOCA -->
+  <section id="secMouth">
+    <div class="bank-top">
+      <div>
+        <div class="step">PASO 2 · GUÍA DE BOCA Y PARES MÍNIMOS</div>
+        <h2 id="mouthTitle">Contraste crítico para hispanohablantes</h2>
       </div>
-      <div class="stat">
-        <div class="k">⚠️ Error típico</div>
-        <div class="row" style="margin-top:8px">
-          <button class="rec red" id="recError" data-on="0">● Grabar error</button>
-          <button class="ghost" id="playError" disabled>▶ Oír</button>
+      <div class="pair-select-bar">
+        <select id="selPairFamily" aria-label="Elegir contraste fonético"></select>
+      </div>
+    </div>
+    <div id="mouthTrap" class="trap-box"></div>
+    <div class="mouth-grid">
+      <div class="sagittal-wrap">
+        <svg id="sagittal-svg" viewBox="0 0 300 300" aria-label="Diagrama sagital de boca y lengua">
+          <path d="M 40,240 C 30,160 30,70 120,40 C 200,10 260,60 260,150 C 260,200 240,240 230,260" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 120,130 Q 150,110 200,120 Q 230,135 240,160" fill="none" stroke="#8FA3B0" stroke-width="4"/>
+          <path id="svg-velum" d="M 200,120 Q 215,125 220,135" fill="none" stroke="#2DBAAE" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 240,160 L 235,250" fill="none" stroke="#8FA3B0" stroke-width="3"/>
+          <ellipse id="svg-glottis" cx="225" cy="235" rx="9" ry="5" fill="#C9962F"/>
+          <path id="svg-tongue" d="M 125,210 Q 140,150 170,140 Q 200,160 220,225 Z" fill="rgba(178, 58, 46, 0.55)" stroke="#E56B5F" stroke-width="3"/>
+          <path d="M 100,140 Q 110,145 120,142" fill="none" stroke="#E56B5F" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 100,175 Q 110,170 120,172" fill="none" stroke="#E56B5F" stroke-width="4" stroke-linecap="round"/>
+          <rect x="118" y="138" width="5" height="7" rx="1" fill="#FFFFFF"/>
+          <rect x="118" y="168" width="5" height="7" rx="1" fill="#FFFFFF"/>
+          <path d="M 225,230 Q 200,170 150,155 Q 120,155 90,155" fill="none" stroke="rgba(201,150,47,0.75)" stroke-width="2.5" stroke-dasharray="6,4"/>
+        </svg>
+        <div id="sagittalVoiceTag" class="sagittal-tag">Sonoro · vibra la garganta</div>
+        <div id="sagittalLipTag" class="tiny" style="color:#d2d9e2;margin-top:2px">—</div>
+      </div>
+      <div>
+        <div class="pair-toggle">
+          <button type="button" class="pair-tab on" id="btnMouthA">Sonido A</button>
+          <button type="button" class="pair-tab" id="btnMouthB">Sonido B</button>
         </div>
-        <div id="stError" class="chip" style="margin-top:8px">sin grabar</div>
+        <div id="mouthCue" class="cue-box"></div>
+        <div class="tiny" style="margin-top:10px">Toca cualquier palabra para escuchar el contraste con voz humanizada:</div>
+        <div id="pairList" class="pair-list"></div>
       </div>
     </div>
   </section>
 
-  <!-- ESTUDIANTE -->
+  <!-- PASO 3 · TU INTENTO CON MICRÓFONO -->
+  <section id="secConsent" class="consent">
+    <div class="step">PASO 3 · PRÁCTICA CON TU VOZ</div>
+    <h2>Activa tu micrófono y compara tu entonación</h2>
+    <p class="hint" style="margin-top:2px">Todo se procesa <b>en tu propio dispositivo</b>. No se sube ni se guarda audio.</p>
+    <label><input type="checkbox" id="ckConsent"> <span>Doy consentimiento para usar el micrófono en este dispositivo. <b>Si soy menor de edad</b>, un acudiente autoriza este uso.</span></label>
+    <div style="margin-top:12px" class="row">
+      <button id="btnEnable" disabled>Activar micrófono</button>
+      <span id="micState" class="chip">micrófono: sin activar</span>
+    </div>
+  </section>
+
   <section id="secStudent" class="disabledSec">
-    <div class="step">PASO 3 · ESTUDIANTE</div><h2>Tu intento</h2>
-    <p class="hint">Escuchá el modelo si querés, luego grabá tu intento. Se registra el contexto: cuántos intentos, si volviste a oír el modelo, cuánto tardaste.</p>
+    <div class="step">GRABA Y COMPARA</div><h2>Tu intento</h2>
+    <p class="hint">Escucha el modelo si lo necesitas, graba tu intento y revisa tu <b>curva espejo de entonación</b>.</p>
     <div class="row">
-      <button class="ghost" id="btnListen" disabled>🔁 Volver a oír el modelo</button>
+      <button class="ghost" id="btnListen" disabled>🔁 Oír modelo</button>
       <button class="rec" id="recStudent" data-on="0" disabled>● Grabar mi intento</button>
       <button class="ghost" id="btnWords" disabled>🗣️ Comprobar palabras</button>
       <span id="wordEngine" class="chip">Web Speech: —</span>
     </div>
   </section>
 
-  <!-- RESULTADOS -->
+  <!-- RESULTADOS CLAROS PARA EL ESTUDIANTE -->
   <section id="secResult" class="hidden">
-    <div class="step">RESULTADO</div><h2>Diagnóstico</h2>
+    <div class="step">RESULTADO</div><h2>Tu entonación frente al modelo</h2>
 
     <div id="verdictBox">
       <div id="verdict" class="verdict">—</div>
       <div class="meter"><i></i><b id="marginBar"></b></div>
       <div id="empateHint" class="tiny hidden" style="color:var(--red)">Consejo: graba las dos anclas <b>claramente distintas</b> (la correcta bien pronunciada, el error bien marcado), en el mismo micrófono y volumen. Anclas parecidas → empate.</div>
-    <div class="tiny">Barra: centro = empate. A la <b style="color:var(--good)">derecha/verde</b> = más cerca de la versión correcta; a la <b style="color:var(--bad)">izquierda/roja</b> = más cerca del error típico.</div>
-    </div>
-
-    <div class="grid2" style="margin-top:14px">
-      <div class="stat"><div class="k">DTW a correcta</div><div class="v" id="vDtwC">—</div><div class="tiny">menor = más parecido</div></div>
-      <div class="stat"><div class="k">DTW a error</div><div class="v" id="vDtwE">—</div><div class="tiny">mayor = mejor</div></div>
+      <div id="meterCaption" class="tiny">Barra: centro = equilibrio. En modo Doble Ancla: <b style="color:var(--good)">derecha/verde</b> = más cerca de la correcta; <b style="color:var(--bad)">izquierda/roja</b> = más cerca del error típico.</div>
     </div>
 
     <div style="margin-top:16px">
-      <h2 style="font-size:16px">Entonación (F0 del último 30%)</h2>
-      <canvas id="f0canvas" width="820" height="120"></canvas>
+      <h2 style="font-size:16px">Curva espejo de entonación (melodía relativa en semitonos)</h2>
+      <canvas id="f0canvas" width="820" height="140"></canvas>
       <div class="legend">
-        <span><i class="sw" style="background:var(--ink)"></i>tu contorno F0</span>
-        <span><i class="sw" style="background:var(--gold)"></i>tramo final (30%)</span>
+        <span><i class="sw" style="background:var(--ink)"></i>tu voz</span>
+        <span><i class="sw" style="background:var(--gold)"></i>tu tramo final (30%)</span>
+        <span><i class="sw" style="background:#0F4C5C;opacity:.65"></i>modelo humanizado (curva espejo)</span>
       </div>
       <div id="intonMsg" class="row" style="margin-top:8px"></div>
       <div id="whWarn" class="note hidden"></div>
     </div>
 
     <div style="margin-top:16px">
-      <h2 style="font-size:16px">Palabras (Web Speech)</h2>
-      <div id="wordsMsg" class="tiny">Pulsá "Comprobar palabras" (solo Chrome/Edge).</div>
+      <h2 style="font-size:16px">Palabras reconocidas (apoyo de transcripción)</h2>
+      <div id="wordsMsg" class="tiny">Pulsa "Comprobar palabras" (solo Chrome/Edge). Es apoyo de transcripción, no evaluación fonética.</div>
     </div>
 
-    <div style="margin-top:16px">
-      <h2 style="font-size:16px">Esquema del intento <span class="pill">lo que se guardaría</span></h2>
-      <p class="tiny">Features crudas + contexto del fracaso + consentimiento. <b>Sin audio.</b> El algoritmo puede cambiar y recalcular el histórico desde estas features. <a class="dl" id="dlJson" href="#">⬇ Descargar JSON</a></p>
-      <pre id="schemaOut">—</pre>
-    </div>
+    <details class="teacher-drawer">
+      <summary>🔬 Datos técnicos · DTW y esquema JSON de features (docente)</summary>
+      <div class="grid2" style="margin-top:12px">
+        <div class="stat"><div class="k">DTW a correcta</div><div class="v" id="vDtwC">—</div><div class="tiny">menor = más parecido</div></div>
+        <div class="stat"><div class="k">DTW a error</div><div class="v" id="vDtwE">—</div><div class="tiny">mayor = mejor</div></div>
+      </div>
+      <div style="margin-top:14px">
+        <h2 style="font-size:15px">Esquema del intento <span class="pill">features crudas, sin audio</span></h2>
+        <p class="tiny">Features crudas + contexto + consentimiento. <b>Sin audio.</b> <a class="dl" id="dlJson" href="#">⬇ Descargar JSON</a></p>
+        <pre id="schemaOut">—</pre>
+      </div>
+    </details>
   </section>
 
-  <p class="tiny" style="margin-top:24px">Demo aislada · no toca la plataforma ni la galaxia · integración a Firestore pendiente de tu visto bueno.</p>
+  <!-- MODO DOCENTE (COLAPSADO PARA MANTENER VISTA LIMPIA AL ESTUDIANTE) -->
+  <details class="teacher-drawer" id="teacherDrawer">
+    <summary>🎓 Modo docente · Editar frase objetivo y Doble Ancla manual</summary>
+    <section id="secTarget">
+      <div class="step">OBJETIVO PERSONALIZADO</div><h2>Frase objetivo</h2>
+      <p class="hint">Escribe cualquier frase y la entonación esperada. Las <b>wh-questions</b> bajan en inglés, pero el hispanohablante suele subirlas.</p>
+      <label class="fld" for="txtTarget">Texto</label>
+      <input type="text" id="txtTarget" value="Where do you live?">
+      <label class="fld" for="selInton">Entonación esperada</label>
+      <select id="selInton">
+        <option value="descendente">Afirmación / wh-question (baja) ↘</option>
+        <option value="ascendente">Pregunta sí/no (sube) ↗</option>
+        <option value="plana">Frase incompleta / lista (plana) →</option>
+      </select>
+    </section>
+
+    <section id="secRef">
+      <div class="step">DOBLE ANCLA · PROFESOR</div><h2>Grabar referencias manuales</h2>
+      <p class="hint">Si quieres comparar contra un error típico específico de tu clase, graba aquí el ancla de error (o reemplaza la correcta con tu propia voz).</p>
+      <div class="grid2">
+        <div class="stat">
+          <div class="k">✅ Versión correcta</div>
+          <div class="row" style="margin-top:8px">
+            <button class="rec gold" id="recCorrect" data-on="0">● Grabar correcta</button>
+            <button class="ghost" id="playCorrect" disabled>▶ Oír</button>
+          </div>
+          <div id="stCorrect" class="chip" style="margin-top:8px">sin grabar</div>
+        </div>
+        <div class="stat">
+          <div class="k">⚠️ Error típico</div>
+          <div class="row" style="margin-top:8px">
+            <button class="rec red" id="recError" data-on="0">● Grabar error</button>
+            <button class="ghost" id="playError" disabled>▶ Oír</button>
+          </div>
+          <div id="stError" class="chip" style="margin-top:8px">sin grabar (opcional)</div>
+        </div>
+      </div>
+    </section>
+  </details>
+
+  <p class="tiny" style="margin-top:24px">Laboratorio local de fonética · procesamiento 100% en dispositivo · nunca almacena audio.</p>
 </div>
+<script src="js/ea-pares-minimos.js"></script>
 <script>
 /* ============================================================
    EnglishAngel — Motor DSP para pronunciación (vanilla, sin CDN)
@@ -539,17 +646,26 @@ function bindRec(btnId, stId, playId, key, chipOkMsg){
 bindRec('recCorrect','stCorrect','playCorrect','correcto');
 bindRec('recError','stError','playError','error');
 
+function playRef(refObj, rate){
+  if(!refObj) return;
+  if(typeof refObj.playFn === 'function'){ refObj.playFn(rate || 1.0); return; }
+  if(refObj.url){
+    const a = new Audio(refObj.url);
+    a.playbackRate = rate || 1.0;
+    a.play();
+  }
+}
+
 function maybeEnableStudent(){
-  const ready = refs.correcto && refs.error;
   $('btnListen').disabled = !refs.correcto;
   if(refs.correcto){
-    $('btnListen').onclick = ()=>{ ctx.relistened=true; ctx.listenCount++; new Audio(refs.correcto.url).play(); };
+    $('btnListen').onclick = ()=>{ ctx.relistened=true; ctx.listenCount++; playRef(refs.correcto, 1.0); };
   }
 }
 
 /* ---- Grabar intento del estudiante ---- */
 $('recStudent').onclick = async () => {
-  if(!(refs.correcto && refs.error)){ alert('Primero el profesor graba las dos referencias (correcta y error).'); return; }
+  if(!refs.correcto){ alert('Primero carga una palabra del banco humanizado o graba la versión correcta.'); return; }
   const now = Date.now();
   const r = await record($('recStudent'));
   ctx.attemptNumber++; ctx.totalAttempts++;
@@ -566,29 +682,50 @@ let lastAttemptObj = null;
 function analyze(){
   const fe = student.features;
   const expected = $('selInton').value;
-  const anchor = D.doubleAnchor(fe, refs.correcto.features, refs.error.features);
+  const hasDoubleAnchor = !!(refs.correcto && refs.error);
+  const anchor = hasDoubleAnchor
+    ? D.doubleAnchor(fe, refs.correcto.features, refs.error.features)
+    : {
+        dtwCorrecto: +D.dtw(fe.mfcc, refs.correcto.features.mfcc).toFixed(2),
+        dtwError: null,
+        margen: 0,
+        lado: 'modelo',
+        confiable: true
+      };
   const inton = D.intonation(fe.f0, expected);
 
   $('secResult').classList.remove('hidden');
   // veredicto
   const v = $('verdict');
-  if(!anchor.confiable){
-    v.textContent = '≈ Empate — no puedo distinguir con confianza';
-    v.className = 'verdict empate';
-  } else {
-    v.textContent = anchor.lado==='correcto' ? '✅ Estás del lado correcto' : '⚠️ Estás del lado del error';
-    v.className = 'verdict ' + anchor.lado;
-  }
-  // barra de margen (-1..1) → 0..100%
-  const pct = (anchor.margen+1)/2*100;
   const bar = $('marginBar');
-  if(anchor.margen>=0){ bar.style.left='50%'; bar.style.width=(pct-50)+'%'; bar.style.background='var(--good)'; }
-  else { bar.style.right='50%'; bar.style.left='auto'; bar.style.width=(50-pct)+'%'; bar.style.background='var(--bad)'; }
-  $('empateHint').classList.toggle('hidden', anchor.confiable);
-  $('vDtwC').textContent = anchor.dtwCorrecto;
-  $('vDtwE').textContent = anchor.dtwError;
+  if(!hasDoubleAnchor){
+    const intonOk = !inton.discrepancia && inton.clase !== 'indeterminada';
+    v.textContent = intonOk
+      ? '🎯 Práctica con modelo humanizado · entonación alineada'
+      : '🔁 Práctica con modelo humanizado · ajusta tu entonación';
+    v.className = 'verdict ' + (intonOk ? 'correcto' : 'empate');
+    bar.style.left='50%'; bar.style.width='26%'; bar.style.background='var(--gold)';
+    $('empateHint').classList.add('hidden');
+    $('vDtwC').textContent = anchor.dtwCorrecto;
+    $('vDtwE').textContent = 'sin ancla error (opcional)';
+  } else {
+    if(!anchor.confiable){
+      v.textContent = '≈ Empate — no puedo distinguir con confianza';
+      v.className = 'verdict empate';
+    } else {
+      v.textContent = anchor.lado==='correcto' ? '✅ Estás del lado correcto' : '⚠️ Estás del lado del error';
+      v.className = 'verdict ' + anchor.lado;
+    }
+    // barra de margen (-1..1) → 0..100%
+    const pct = (anchor.margen+1)/2*100;
+    if(anchor.margen>=0){ bar.style.left='50%'; bar.style.width=(pct-50)+'%'; bar.style.background='var(--good)'; }
+    else { bar.style.right='50%'; bar.style.left='auto'; bar.style.width=(50-pct)+'%'; bar.style.background='var(--bad)'; }
+    $('empateHint').classList.toggle('hidden', anchor.confiable);
+    $('vDtwC').textContent = anchor.dtwCorrecto;
+    $('vDtwE').textContent = anchor.dtwError;
+  }
 
-  drawF0(fe.f0);
+  drawF0(fe.f0, refs.correcto && refs.correcto.features ? refs.correcto.features.f0 : null);
   renderInton(inton);
 
   // objeto del intento (esquema)
@@ -619,23 +756,69 @@ function renderInton(inton){
   } else wh.classList.add('hidden');
 }
 
-/* ---- Dibujo del contorno F0 ---- */
-function drawF0(f0){
+/* ---- Dibujo de Curva Espejo F0 (semitonos relativos, independiente de voz M/F) ---- */
+function f0ToNormalizedSemitones(f0){
+  if(!Array.isArray(f0) || !f0.length) return [];
+  const voiced = [];
+  for(let i = 0; i < f0.length; i++){ if(f0[i] > 0) voiced.push({ i, f: f0[i] }); }
+  if(voiced.length < 2) return [];
+  const sorted = voiced.map(p => p.f).sort((a,b) => a - b);
+  const med = sorted[Math.floor(sorted.length / 2)] || 150;
+  const i0 = voiced[0].i, i1 = voiced[voiced.length - 1].i, span = Math.max(1, i1 - i0);
+  return voiced.map(p => ({
+    t: (p.i - i0) / span,
+    st: 12 * Math.log2(p.f / med)
+  }));
+}
+
+function drawF0(studentF0, refF0){
   const cv=$('f0canvas'), g=cv.getContext('2d'), W=cv.width, H=cv.height;
   g.clearRect(0,0,W,H);
-  const pts=[]; f0.forEach((f,i)=>{ if(f>0) pts.push({i,f}); });
-  if(pts.length<2){ g.fillStyle='#6B7079'; g.font='14px sans-serif'; g.fillText('Sin tramos sonoros suficientes',12,H/2); return; }
-  const fs=pts.map(p=>p.f), lo=Math.min(...fs)*0.9, hi=Math.max(...fs)*1.1;
-  const x=i=>i/(f0.length-1)*(W-20)+10, y=f=>H-10-((f-lo)/(hi-lo))*(H-20);
-  const tailStart=Math.floor(pts.length*0.7);
-  // línea completa
-  g.lineWidth=2.5; g.strokeStyle='#1B2A41'; g.beginPath();
-  pts.forEach((p,k)=>{ const X=x(p.i),Y=y(p.f); k?g.lineTo(X,Y):g.moveTo(X,Y); }); g.stroke();
-  // tramo final 30% en dorado
-  g.lineWidth=3.5; g.strokeStyle='#C9962F'; g.beginPath();
-  pts.slice(tailStart).forEach((p,k)=>{ const X=x(p.i),Y=y(p.f); k?g.lineTo(X,Y):g.moveTo(X,Y); }); g.stroke();
-  // puntos
-  g.fillStyle='#1B2A41'; pts.forEach(p=>{ g.beginPath(); g.arc(x(p.i),y(p.f),2,0,7); g.fill(); });
+  const stuPts = f0ToNormalizedSemitones(studentF0);
+  const refPts = f0ToNormalizedSemitones(refF0);
+  const allSt = [...stuPts, ...refPts].map(p => p.st);
+  if(allSt.length < 2){
+    g.fillStyle='#6B7079'; g.font='14px sans-serif';
+    g.fillText('Sin tramos sonoros suficientes',12,H/2);
+    return;
+  }
+  const padX = 22, padY = 14;
+  const maxAbs = Math.max(4, Math.min(12, Math.max(...allSt.map(Math.abs)) * 1.15));
+  const x = t => padX + t * (W - padX * 2);
+  const y = st => (H / 2) - (Math.max(-maxAbs, Math.min(maxAbs, st)) / maxAbs) * (H / 2 - padY);
+
+  // Línea base 0 semitonos (tono medio de cada voz)
+  g.save();
+  g.strokeStyle = '#D8DAD1'; g.lineWidth = 1; g.setLineDash([3, 4]);
+  g.beginPath(); g.moveTo(padX, H/2); g.lineTo(W - padX, H/2); g.stroke();
+  g.restore();
+
+  // 1. Curva espejo del modelo humanizado (punteada verde-petróleo)
+  if(refPts.length >= 2){
+    g.save();
+    g.strokeStyle = 'rgba(15, 76, 92, 0.58)';
+    g.lineWidth = 2.6;
+    g.setLineDash([7, 5]);
+    g.beginPath();
+    refPts.forEach((p, k) => { const X = x(p.t), Y = y(p.st); k ? g.lineTo(X, Y) : g.moveTo(X, Y); });
+    g.stroke();
+    g.restore();
+  }
+
+  // 2. Curva del estudiante (tinta + tramo final 30% dorado)
+  if(stuPts.length >= 2){
+    const tailStart = Math.floor(stuPts.length * 0.7);
+    g.lineWidth = 2.8; g.strokeStyle = '#1B2A41'; g.beginPath();
+    stuPts.forEach((p, k) => { const X = x(p.t), Y = y(p.st); k ? g.lineTo(X, Y) : g.moveTo(X, Y); });
+    g.stroke();
+
+    g.lineWidth = 4; g.strokeStyle = '#C9962F'; g.beginPath();
+    stuPts.slice(tailStart).forEach((p, k) => { const X = x(p.t), Y = y(p.st); k ? g.lineTo(X, Y) : g.moveTo(X, Y); });
+    g.stroke();
+
+    g.fillStyle = '#1B2A41';
+    stuPts.forEach(p => { g.beginPath(); g.arc(x(p.t), y(p.st), 2.1, 0, Math.PI * 2); g.fill(); });
+  }
 }
 
 /* ---- Web Speech: detección + comprobación de palabras ---- */
@@ -674,7 +857,11 @@ function buildAttempt(fe, anchor, inton, expected){
     target_text: $('txtTarget').value,
     device: { sampleRate: fe.sampleRate, ua: navigator.userAgent.slice(0,120) },
     consent: { given:true, ts:new Date(ctx.sessionStart).toISOString(), guardian_if_minor:true },
-    reference_set: { correcto_frames: refs.correcto.features.nFrames, error_frames: refs.error.features.nFrames },
+    reference_set: {
+      correcto_frames: refs.correcto.features.nFrames,
+      correcto_source: refs.correcto.source || 'teacher_mic',
+      error_frames: refs.error ? refs.error.features.nFrames : 0
+    },
     features: {                       // ← CRUDAS, se recalcula el histórico si cambia el algoritmo
       frame_ms: fe.frameMs, hop_ms: fe.hopMs, n_frames: fe.nFrames,
       mfcc: round(fe.mfcc), f0_hz: round(fe.f0), energy_rms: round(fe.rms)
@@ -695,6 +882,264 @@ function buildAttempt(fe, anchor, inton, expected){
   };
 }
 function slug(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40); }
+
+/* ---- Puente con Banco de Pronunciación Humanizado, Pares Mínimos y Listening ---- */
+(function initBankBridge(){
+  let params = new URLSearchParams('');
+  try { params = new URLSearchParams(window.location.search || ''); } catch(_) {}
+  const tema = params.get('tema') || '';
+  const palabra = (params.get('palabra') || '').trim();
+  const linea = params.get('linea') || '';
+  const texto = (params.get('texto') || '').trim();
+
+  if(tema){
+    const back = $('bankBack');
+    back.href = 'preview/' + encodeURIComponent(tema) + '.html';
+    back.classList.remove('hidden');
+  }
+
+  let playbackCtx = null;
+  let activeSrc = null;
+  const spriteCache = {};
+
+  function getPlayCtx(){
+    if(!playbackCtx) playbackCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(playbackCtx.state === 'suspended') playbackCtx.resume().catch(()=>{});
+    return playbackCtx;
+  }
+
+  function playBufferSlice(ab, startSec, durSec, rate){
+    const c = getPlayCtx();
+    if(activeSrc){ try{ activeSrc.stop(); }catch(_){} activeSrc = null; }
+    const src = c.createBufferSource();
+    src.buffer = ab;
+    src.playbackRate.value = rate || 1.0;
+    src.connect(c.destination);
+    activeSrc = src;
+    src.start(0, startSec || 0, durSec || ab.duration);
+  }
+
+  function inferIntonation(str){
+    const t = String(str || '').trim().toLowerCase();
+    if(t.endsWith('?')){
+      if(/^(where|what|when|who|why|which|whose|how)\b/.test(t)) return 'descendente';
+      return 'ascendente';
+    }
+    return 'descendente';
+  }
+
+  function setHumanizedAnchorFromBuffer(ab, startSec, endSec, labelSource){
+    const sr = ab.sampleRate;
+    const mono = downmix(ab);
+    const s0 = Math.max(0, Math.floor((startSec || 0) * sr));
+    const s1 = endSec ? Math.min(mono.length, Math.ceil(endSec * sr)) : mono.length;
+    const slice = mono.subarray(s0, Math.max(s0 + 1024, s1));
+    const dur = slice.length / sr;
+    const fe = D.extractFeatures(slice, sr);
+
+    const playFn = (rate) => playBufferSlice(ab, startSec || 0, dur, rate || 1.0);
+    refs.correcto = { features: fe, dur, source: labelSource, playFn };
+
+    $('stCorrect').textContent = `✓ ${labelSource} · ${dur.toFixed(2)}s · ${fe.nFrames} frames`;
+    $('stCorrect').className = 'chip ok';
+    $('playCorrect').disabled = false;
+    $('playCorrect').onclick = () => playFn(1.0);
+    $('btnBankPlay1x').disabled = false;
+    $('btnBankPlaySlow').disabled = false;
+    $('btnBankPlay1x').onclick = () => playFn(1.0);
+    $('btnBankPlaySlow').onclick = () => playFn(0.75);
+    $('bankStatus').textContent = `✓ Ancla humanizada cargada (${dur.toFixed(2)}s)`;
+    $('bankStatus').className = 'chip ok';
+    maybeEnableStudent();
+  }
+
+  async function loadSpriteAudio(manifest, spriteName){
+    if(spriteCache[spriteName]) return spriteCache[spriteName];
+    const sp = manifest.sprites && manifest.sprites[spriteName];
+    if(!sp || !sp.file) throw new Error('Sprite no encontrado');
+    const resp = await fetch(sp.file);
+    if(!resp.ok) throw new Error('HTTP ' + resp.status);
+    const arr = await resp.arrayBuffer();
+    const ab = await getPlayCtx().decodeAudioData(arr);
+    spriteCache[spriteName] = ab;
+    return ab;
+  }
+
+  let _manifestRef = { sprites:{}, lessons:{}, words:{} };
+  let _activePairFamily = null;
+
+  function applyMouthPosture(mouth, isA){
+    if(!mouth) return;
+    $('btnMouthA').classList.toggle('on', isA);
+    $('btnMouthB').classList.toggle('on', !isA);
+    const tEl = $('svg-tongue'), vEl = $('svg-velum'), gEl = $('svg-glottis');
+    if(tEl && mouth.tongue) tEl.setAttribute('d', mouth.tongue);
+    if(vEl && mouth.velum) vEl.setAttribute('d', mouth.velum);
+    if(gEl) gEl.style.opacity = mouth.voiced ? '1' : '0.12';
+    $('sagittalVoiceTag').textContent = mouth.voiced ? 'Sonoro · vibra la garganta' : 'Sordo · solo aire (sin vibrar)';
+    $('sagittalVoiceTag').style.color = mouth.voiced ? '#C9962F' : '#94A3B8';
+    $('sagittalLipTag').textContent = mouth.label || '';
+    $('mouthCue').textContent = mouth.cue_es || '';
+  }
+
+  function renderMinimalPairFamily(fam){
+    if(!fam) return;
+    _activePairFamily = fam;
+    $('mouthTitle').textContent = fam.title;
+    $('mouthTrap').textContent = '⚠️ Trampa frecuente: ' + fam.trap_es;
+    $('btnMouthA').textContent = fam.phonemeA + ' · Sonido A';
+    $('btnMouthB').textContent = fam.phonemeB + ' · Sonido B';
+    $('btnMouthA').onclick = () => applyMouthPosture(fam.mouthA, true);
+    $('btnMouthB').onclick = () => applyMouthPosture(fam.mouthB, false);
+    if($('selPairFamily')) $('selPairFamily').value = fam.id;
+    applyMouthPosture(fam.mouthA, true);
+
+    const list = $('pairList');
+    list.innerHTML = '';
+    (fam.pairs || []).forEach(pr => {
+      const row = document.createElement('div');
+      row.className = 'pair-row';
+
+      function makeBtn(word, ipa, es, isA){
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pair-btn';
+        b.innerHTML = `<span class="pw">🔊 ${word}</span><span class="pi">${ipa}</span><span class="pe">${es}</span>`;
+        b.onclick = async () => {
+          applyMouthPosture(isA ? fam.mouthA : fam.mouthB, isA);
+          const loaded = await loadWordFromBank(_manifestRef, word, word, true);
+          if(!loaded && window.speechSynthesis){
+            const u = new SpeechSynthesisUtterance(word); u.lang = 'en-US'; u.rate = 0.9;
+            window.speechSynthesis.speak(u);
+          }
+        };
+        return b;
+      }
+
+      const vs = document.createElement('span');
+      vs.className = 'pair-vs';
+      vs.textContent = 'vs';
+      row.appendChild(makeBtn(pr.a, pr.ipaA, pr.esA, true));
+      row.appendChild(vs);
+      row.appendChild(makeBtn(pr.b, pr.ipaB, pr.esB, false));
+      list.appendChild(row);
+    });
+  }
+
+  function initMinimalPairsUI(initialWord){
+    const PM = window.EAParesMinimos;
+    if(!PM || !Array.isArray(PM.MINIMAL_PAIRS_DB)) return;
+    const sel = $('selPairFamily');
+    if(sel && !sel.options.length){
+      PM.MINIMAL_PAIRS_DB.forEach(fam => {
+        const opt = document.createElement('option');
+        opt.value = fam.id;
+        opt.textContent = fam.title;
+        sel.appendChild(opt);
+      });
+      sel.onchange = () => renderMinimalPairFamily(PM.findById(sel.value));
+    }
+    const fam = PM.findMinimalPairForWord(initialWord || 'sheep');
+    renderMinimalPairFamily(fam);
+  }
+
+  async function loadWordFromBank(manifest, wordKey, displayLabel, autoPlay){
+    const w = wordKey.toLowerCase();
+    const entry = manifest.words && manifest.words[w];
+    const targetTxt = displayLabel || wordKey;
+    $('txtTarget').value = targetTxt;
+    $('selInton').value = inferIntonation(targetTxt);
+    $('bankKicker').textContent = 'PASO 1 · MODELO HUMANIZADO';
+    $('bankWord').textContent = targetTxt;
+    $('bankIpa').textContent = (entry && entry.ipa) ? entry.ipa : '';
+    $('bankTip').textContent = (entry && entry.tip) ? entry.tip : 'Escucha el modelo a 1× y 0.75×, luego activa el micrófono para practicar.';
+
+    // Highlight active chip
+    document.querySelectorAll('.bank-chip').forEach(ch => ch.classList.toggle('on', ch.dataset.word === w));
+
+    // Sync minimal-pair mouth guide automatically if not triggered from inside a pair button
+    if(!autoPlay && window.EAParesMinimos){
+      renderMinimalPairFamily(window.EAParesMinimos.findMinimalPairForWord(w));
+    }
+
+    if(entry && entry.sprite){
+      $('bankStatus').textContent = 'cargando voz humanizada…';
+      $('bankStatus').className = 'chip';
+      try {
+        const ab = await loadSpriteAudio(manifest, entry.sprite);
+        setHumanizedAnchorFromBuffer(ab, entry.start, entry.end, 'Voz humanizada');
+        if(autoPlay) playRef(refs.correcto, 1.0);
+        return true;
+      } catch(err){
+        $('bankStatus').textContent = 'audio sprite no disponible (puedes grabar ancla manual)';
+        $('bankStatus').className = 'chip warn';
+        return false;
+      }
+    } else {
+      $('bankStatus').textContent = 'palabra fuera del sprite (usa ancla manual en Modo docente)';
+      $('bankStatus').className = 'chip warn';
+      return false;
+    }
+  }
+
+  async function loadListeningLine(temaId, lineNum, lineText){
+    const targetTxt = lineText || ('Listening line #' + lineNum);
+    $('txtTarget').value = targetTxt;
+    $('selInton').value = inferIntonation(targetTxt);
+    $('bankKicker').textContent = 'LISTENING CONECTADO · LÍNEA #' + lineNum;
+    $('bankWord').textContent = targetTxt;
+    $('bankIpa').textContent = '';
+    $('bankTip').textContent = 'Audio nativo de la lección cargado como modelo correcto. Escucha su entonación y compara tu intento abajo.';
+    if(window.EAParesMinimos){
+      const firstContent = (targetTxt.match(/[A-Za-z]{4,}/) || ['sheep'])[0];
+      renderMinimalPairFamily(window.EAParesMinimos.findMinimalPairForWord(firstContent));
+    }
+    try {
+      const resp = await fetch('audio/' + encodeURIComponent(temaId) + '/' + encodeURIComponent(lineNum) + '.mp3');
+      if(!resp.ok) throw new Error('HTTP ' + resp.status);
+      const ab = await getPlayCtx().decodeAudioData(await resp.arrayBuffer());
+      setHumanizedAnchorFromBuffer(ab, 0, ab.duration, 'Listening nativo');
+    } catch(err){
+      $('bankStatus').textContent = 'MP3 de línea no hallado (elige una palabra del banco o graba ancla)';
+      $('bankStatus').className = 'chip warn';
+    }
+  }
+
+  fetch('datos/banco-pronunciacion.json')
+    .then(r => r.ok ? r.json() : { sprites:{}, lessons:{}, words:{} })
+    .catch(() => ({ sprites:{}, lessons:{}, words:{} }))
+    .then(async manifest => {
+      _manifestRef = manifest;
+      initMinimalPairsUI(palabra || 'sheep');
+
+      // Populate quick word selector strip for this lesson if available
+      const linfo = tema && manifest.lessons && manifest.lessons[tema];
+      if(linfo && Array.isArray(linfo.words) && linfo.words.length){
+        const chipsBox = $('bankChips');
+        chipsBox.classList.remove('hidden');
+        const priority = [...new Set([...(linfo.gaps||[]), ...(linfo.vocab||[]), ...linfo.words])].slice(0, 24);
+        priority.forEach(w => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'bank-chip';
+          b.dataset.word = w;
+          b.textContent = w;
+          b.onclick = () => loadWordFromBank(manifest, w, w, false);
+          chipsBox.appendChild(b);
+        });
+      }
+
+      if(palabra){
+        await loadWordFromBank(manifest, palabra, texto || palabra, false);
+      } else if(tema && linea){
+        await loadListeningLine(tema, linea, texto);
+      } else if(linfo && linfo.words && linfo.words.length){
+        await loadWordFromBank(manifest, linfo.words[0], linfo.words[0], false);
+      } else if(manifest.words && manifest.words.sheep){
+        await loadWordFromBank(manifest, 'sheep', 'sheep', false);
+      }
+    });
+})();
 </script>
 </body>
 </html>
