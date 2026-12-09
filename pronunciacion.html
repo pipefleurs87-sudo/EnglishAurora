@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Laboratorio de pronunciación — English Aurora (demo)</title>
+<title>Laboratorio de Fonética — English Aurora</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
@@ -119,9 +119,9 @@ details.teacher-drawer section{border:none;box-shadow:none;padding:12px 0 4px;ma
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="kicker">EnglishAngel · Laboratorio<span class="demo-tag">VOZ HUMANIZADA + DSP</span></div>
+    <div class="kicker">English Aurora · Laboratorio de Fonética<span class="demo-tag">VOZ HUMANIZADA + DSP</span></div>
     <h1>Pronunciación en el navegador</h1>
-    <div class="sub">100% local · features crudas, nunca audio · banco de voz humanizada o doble ancla · sin costo por uso</div>
+    <div class="sub">100% local · features crudas, nunca audio · banco humanizado A1–C1 · guía de boca y curva espejo</div>
   </header>
 
   <!-- PASO 1 · ESCUCHA EL MODELO HUMANIZADO -->
@@ -290,6 +290,7 @@ details.teacher-drawer section{border:none;box-shadow:none;padding:12px 0 4px;ma
   <p class="tiny" style="margin-top:24px">Laboratorio local de fonética · procesamiento 100% en dispositivo · nunca almacena audio.</p>
 </div>
 <script src="js/ea-pares-minimos.js"></script>
+<script src="js/ea-aurora-method.js"></script>
 <script>
 /* ============================================================
    EnglishAngel — Motor DSP para pronunciación (vanilla, sin CDN)
@@ -892,9 +893,34 @@ function slug(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|
   const linea = params.get('linea') || '';
   const texto = (params.get('texto') || '').trim();
 
+  const fromAula = params.get('from') === 'aula';
+  let aulaToken = params.get('t') || '';
+  if(!aulaToken){
+    try { aulaToken = localStorage.getItem('ea_student_token') || ''; } catch(_) {}
+  }
+
   if(tema){
     const back = $('bankBack');
-    back.href = 'preview/' + encodeURIComponent(tema) + '.html';
+    if(fromAula && aulaToken){
+      back.href = 'aula/ejercicio.html?t=' + encodeURIComponent(aulaToken) + '&tema=' + encodeURIComponent(tema);
+      back.textContent = '← Volver a mi práctica en Aula';
+    } else {
+      back.href = 'preview/' + encodeURIComponent(tema) + '.html';
+    }
+    back.classList.remove('hidden');
+    if(window.EAAuroraMethod){
+      window.EAAuroraMethod.mount({ topicId: tema, currentStep: 'pronuncia', basePath: '' });
+    }
+  } else {
+    // Provide clean Back-to-Aula or Back-to-Sky link when opened directly
+    const back = $('bankBack');
+    if(fromAula && aulaToken){
+      back.href = 'aula/estudiante.html?t=' + encodeURIComponent(aulaToken);
+      back.textContent = '← Volver a mi Aula';
+    } else {
+      back.href = 'index.html';
+      back.textContent = '← Volver al Cielo Aurora';
+    }
     back.classList.remove('hidden');
   }
 

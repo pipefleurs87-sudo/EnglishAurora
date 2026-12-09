@@ -76,11 +76,20 @@
   function buildLabUrl(opts) {
     opts = opts || {};
     var base = opts.basePath !== undefined ? opts.basePath : '../';
+    if (base && base.slice(-1) !== '/') base += '/';
     var q = [];
     if (opts.tema) q.push('tema=' + encodeURIComponent(opts.tema));
     if (opts.palabra) q.push('palabra=' + encodeURIComponent(opts.palabra));
     if (opts.linea) q.push('linea=' + encodeURIComponent(String(opts.linea)));
     if (opts.texto) q.push('texto=' + encodeURIComponent(opts.texto));
+    if (opts.extraParams && typeof opts.extraParams === 'object') {
+      Object.keys(opts.extraParams).forEach(function (k) {
+        var v = opts.extraParams[k];
+        if (v !== undefined && v !== null && v !== '') {
+          q.push(encodeURIComponent(k) + '=' + encodeURIComponent(String(v)));
+        }
+      });
+    }
     return base + 'pronunciacion.html' + (q.length ? '?' + q.join('&') : '');
   }
 
@@ -237,18 +246,24 @@
   /**
    * Mounts the Pronunciation Bank widget inside the Listening section on practice pages.
    */
-  function mountOnPracticePage(D) {
+  function mountOnPracticePage(D, opts) {
     if (!D || !D.id) return;
     if (D.idioma === 'es' || String(D.id).indexOf('es-') === 0) return; // English phonetics bank
     var audioBox = document.querySelector('.audio-box');
     if (!audioBox || document.querySelector('.ea-ph-card')) return;
+
+    opts = opts || {};
+    var basePath = opts.basePath !== undefined ? opts.basePath : '../';
+    if (basePath && basePath.slice(-1) !== '/') basePath += '/';
+    var openInNewTab = !!opts.openInNewTab;
+    var extraParams = opts.extraParams || null;
 
     var lexicon = extractLessonLexicon(D);
     if (!lexicon.length) return;
 
     injectStyles();
 
-    loadManifest('../').then(function (manifest) {
+    loadManifest(basePath).then(function (manifest) {
       var wordsMap = (manifest && manifest.words) || {};
       var spriteCount = lexicon.filter(function (it) { return !!wordsMap[it.word]; }).length;
       var priorityList = lexicon.filter(function (it) {
@@ -263,11 +278,13 @@
       var guion = (D.fases && D.fases.listening && D.fases.listening.guion) || [];
       var firstLineBody = guion.length ? String(guion[0]).replace(/^[^:]+:\s*/, '') : '';
       var labLineUrl = buildLabUrl({
-        basePath: '../',
+        basePath: basePath,
         tema: D.id,
         linea: guion.length ? 1 : '',
-        texto: firstLineBody
+        texto: firstLineBody,
+        extraParams: extraParams
       });
+      var linkTargetAttrs = openInNewTab ? ' target="_blank" rel="noopener"' : '';
 
       var head = document.createElement('div');
       head.className = 'ea-ph-head';
@@ -276,7 +293,7 @@
           '<div class="ea-ph-kicker">Pronunciation Bank · Humanized Voice</div>' +
           '<div class="ea-ph-title">Escucha y domina cada palabra de esta lección</div>' +
         '</div>' +
-        '<a class="ea-ph-lab-link" href="' + labLineUrl + '">🎙️ Practicar en Lab de Fonética →</a>';
+        '<a class="ea-ph-lab-link" href="' + labLineUrl + '"' + linkTargetAttrs + '>🎙️ Practicar en Lab de Fonética →</a>';
       card.appendChild(head);
 
       // Filter tabs + humanized voice status badge
@@ -354,17 +371,18 @@
         bNormal.type = 'button';
         bNormal.className = 'ea-ph-btn primary';
         bNormal.textContent = '▶ 1× Natural';
-        bNormal.onclick = function () { playWord(item.word, { rate: 1.0, basePath: '../' }); };
+        bNormal.onclick = function () { playWord(item.word, { rate: 1.0, basePath: basePath }); };
 
         var bSlow = document.createElement('button');
         bSlow.type = 'button';
         bSlow.className = 'ea-ph-btn';
         bSlow.textContent = '🐢 0.75× Lento';
-        bSlow.onclick = function () { playWord(item.word, { rate: 0.75, basePath: '../' }); };
+        bSlow.onclick = function () { playWord(item.word, { rate: 0.75, basePath: basePath }); };
 
         var bLab = document.createElement('a');
         bLab.className = 'ea-ph-btn';
-        bLab.href = buildLabUrl({ basePath: '../', tema: D.id, palabra: item.word, texto: item.display });
+        bLab.href = buildLabUrl({ basePath: basePath, tema: D.id, palabra: item.word, texto: item.display, extraParams: extraParams });
+        if (openInNewTab) { bLab.target = '_blank'; bLab.rel = 'noopener'; }
         bLab.textContent = '🎙️ Lab';
         bLab.title = 'Practicar esta palabra en el Laboratorio de Fonética con modelo humanizado';
 
@@ -379,7 +397,7 @@
           allChips[c].classList.toggle('active', allChips[c].getAttribute('data-word') === item.word);
         }
 
-        if (autoPlay) playWord(item.word, { rate: 1.0, basePath: '../' });
+        if (autoPlay) playWord(item.word, { rate: 1.0, basePath: basePath });
       }
 
       function renderChips(list) {
@@ -427,11 +445,13 @@
           var link = document.createElement('a');
           link.className = 'ea-dlg-lab-btn';
           link.href = buildLabUrl({
-            basePath: '../',
+            basePath: basePath,
             tema: D.id,
             linea: i + 1,
-            texto: cleanBody
+            texto: cleanBody,
+            extraParams: extraParams
           });
+          if (openInNewTab) { link.target = '_blank'; link.rel = 'noopener'; }
           link.textContent = '🎙️ Lab';
           link.title = 'Practicar entonación de esta línea en el Lab de Fonética';
           dlgLines[i].appendChild(link);

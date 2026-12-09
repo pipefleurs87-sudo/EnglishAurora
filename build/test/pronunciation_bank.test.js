@@ -94,4 +94,32 @@ test('buildLabUrl constructs clean query parameters for word and listening line 
     texto: 'What would you do?'
   });
   assert.match(lineUrl, /^\.\.\/pronunciacion\.html\?tema=b1-conditionals-0-1-2-01&linea=1&texto=/);
+
+  const aulaUrl = EAPhonetics.buildLabUrl({
+    basePath: 'https://pipefleurs87-sudo.github.io/EnglishAurora',
+    tema: 'a1-review-identity-01',
+    palabra: 'garden',
+    extraParams: { from: 'aula' }
+  });
+  assert.equal(
+    aulaUrl,
+    'https://pipefleurs87-sudo.github.io/EnglishAurora/pronunciacion.html?tema=a1-review-identity-01&palabra=garden&from=aula'
+  );
+});
+
+test('Aula practice pages and site navigation expose the Pronunciation Lab', () => {
+  const ejercicioHtml = fs.readFileSync(path.join(ROOT, 'aula', 'ejercicio.html'), 'utf8');
+  assert.match(ejercicioHtml, /ea-phonetics\.js/, 'aula/ejercicio.html must load ea-phonetics.js');
+  assert.match(ejercicioHtml, /mountOnPracticePage\(/, 'aula/ejercicio.html must mount Pronunciation Bank');
+  assert.match(ejercicioHtml, /pronunciacion\.html\?tema=/, 'aula/ejercicio.html modebar must link to Pronunciation Lab');
+
+  const refuerzoHtml = fs.readFileSync(path.join(ROOT, 'aula', 'refuerzo.html'), 'utf8');
+  assert.match(refuerzoHtml, /ea-phonetics\.js/, 'aula/refuerzo.html must load ea-phonetics.js');
+  assert.match(refuerzoHtml, /pronunciacion\.html\?tema=/, 'aula/refuerzo.html modebar must link to Pronunciation Lab');
+
+  const estudianteHtml = fs.readFileSync(path.join(ROOT, 'aula', 'estudiante.html'), 'utf8');
+  assert.match(estudianteHtml, /pronunciacion\.html/, 'aula/estudiante.html must expose Pronunciation Lab');
+
+  const eaNavJs = fs.readFileSync(path.join(ROOT, 'js', 'ea-nav.js'), 'utf8');
+  assert.match(eaNavJs, /pronunciacion\.html\?tema=/, 'js/ea-nav.js must add Pronunciation Lab link in modebar');
 });

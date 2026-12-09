@@ -235,9 +235,12 @@ function render(){
     <div class="kicker">English Aurora · Student Classroom</div>
     <h1>Hello, ${esc(firstName)} 👋</h1>
     <p class="sub">CEFR Level <span class="tag lvl">${esc(EST.nivel)}</span> · Instructor: Prof. ${esc(TEACHER_NAME || 'Felipe Florez')}</p>
-    <div style="margin:16px 0 6px">
+    <div style="margin:16px 0 6px;display:flex;gap:10px;flex-wrap:wrap">
       <a class="btn" href="../index.html?t=${encodeURIComponent(token)}" style="background:var(--gold); color:#1B2A41; font-weight:700;">
         ✨ My 3D Progress Galaxy (English Aurora)
+      </a>
+      <a class="btn" href="${SITE_BASE}/pronunciacion.html?from=aula" target="_blank" rel="noopener" style="background:var(--ink); color:#fff; font-weight:600;">
+        🎙️ Pronunciation Lab
       </a>
     </div>
 

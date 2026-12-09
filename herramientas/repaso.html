@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repaso Inteligente — Mis 5 Trampas Pendientes | English Aurora</title>
+<meta name="description" content="Mini-sesión personalizada de 5 minutos generada desde tus errores reales en English Aurora, conectada al Laboratorio de Fonética.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1B2A41;
+  --sky:#0A101C;
+  --teal:#0F4C5C;
+  --teal-bright:#2DD4BF;
+  --paper:#EFF1EC;
+  --red:#B23A2E;
+  --gold:#C9962F;
+  --green:#2F7D4F;
+  --muted:#6B7079;
+  --line:#D8DAD1;
+  --title:'Cinzel',serif;
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --hand:'Caveat',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+
+/* Unified Aurora Sky HUD */
+.hud{position:sticky;top:0;z-index:40;background:rgba(10,16,28,.96);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(45,212,191,.25);padding:13px 22px;display:flex;justify-content:space-between;
+  align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--title);font-size:19px;font-weight:700;color:#F2C14E;text-decoration:none;letter-spacing:.14em}
+.brand em{font-style:normal;color:var(--teal-bright)}
+.hud-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hud-link{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#F2F5F7;
+  text-decoration:none;padding:6px 11px;border:1px solid rgba(242,245,247,.2);border-radius:6px;transition:.15s}
+.hud-link:hover{border-color:var(--teal-bright);color:var(--teal-bright)}
+.hud-link.gold{color:#F2C14E;border-color:rgba(242,193,78,.45);background:rgba(242,193,78,.08)}
+
+.wrap{max-width:860px;margin:0 auto;padding:30px 18px 80px}
+
+.hero{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;
+  padding:22px 24px;margin-bottom:20px;box-shadow:0 4px 16px rgba(27,42,65,.04)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:600}
+h1{font-family:var(--serif);font-size:clamp(24px,4vw,34px);font-weight:700;color:var(--ink);margin:4px 0 6px;line-height:1.18}
+.sub{color:var(--muted);font-size:14.5px}
+.stats-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stat-pill{font-family:var(--mono);font-size:11.5px;padding:5px 11px;border-radius:999px;background:var(--paper);
+  border:1px solid var(--line);color:var(--ink);font-weight:600}
+.stat-pill.gold{background:#FAF6EE;border-color:#E5D4AD;color:#926815}
+.stat-pill.green{background:#EAF6EF;border-color:#B7E0C7;color:var(--green)}
+
+.section-hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:24px 0 10px}
+.section-hd h2{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--ink)}
+.section-hd .meta{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+.trap-card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:10px;
+  padding:18px 20px;margin-bottom:14px;transition:border-color .2s}
+.trap-card.ok{border-left-color:var(--green);background:#F8FCF9}
+.trap-card.bad{border-left-color:var(--red)}
+.trap-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.trap-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--teal);background:#E8F4F5;padding:3px 9px;border-radius:999px;font-weight:600}
+.trap-prev{font-family:var(--hand);font-size:19px;color:var(--red);margin-bottom:6px}
+.trap-q{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);margin-bottom:12px;line-height:1.35}
+.trap-hint{font-size:13px;color:var(--muted);font-style:italic;margin:-6px 0 12px}
+
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt-btn{text-align:left;font-family:var(--sans);font-size:14.5px;padding:9px 13px;border-radius:8px;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:.12s}
+.opt-btn:hover{border-color:var(--ink);background:#fff}
+.opt-btn.picked{border-color:var(--ink);background:#1B2A41;color:#fff;font-weight:600}
+
+.txt-in{width:100%;font-family:var(--sans);font-size:15px;padding:10px 12px;border:1px solid var(--line);
+  border-radius:8px;background:var(--paper);color:var(--ink)}
+.txt-in:focus{outline:none;border-color:var(--ink);background:#fff}
+
+.trap-fb{margin-top:10px;font-size:13.5px;font-weight:600;display:none}
+.trap-fb.show{display:block}
+.trap-fb.good{color:var(--green)}
+.trap-fb.err{color:var(--red)}
+.trap-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.mini-link{font-family:var(--mono);font-size:11px;text-decoration:none;color:var(--teal);border:1px solid #BFDDE0;
+  background:#F2FAFA;border-radius:999px;padding:3px 10px}
+.mini-link:hover{background:var(--teal);color:#fff}
+
+.actions-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.btn{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:11px 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:.15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.ghost:hover{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.score-banner{margin-top:16px;padding:14px 18px;border-radius:10px;background:#1B2A41;color:#fff;display:none;
+  justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.score-banner.show{display:flex}
+
+.continue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:10px}
+.cont-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;transition:.15s}
+.cont-card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.cont-card .lvl{font-family:var(--mono);font-size:10.5px;color:var(--teal);font-weight:700}
+.cont-card .ttl{font-family:var(--serif);font-size:16px;font-weight:700;line-height:1.25}
+.cont-card .nxt{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:600;margin-top:auto}
+</style>
+</head>
+<body>
+
+<header class="hud">
+  <a href="../index.html" class="brand">ENGLISH <em>AURORA</em></a>
+  <nav class="hud-nav">
+    <a href="../index.html" class="hud-link">🌌 Cielo Aurora</a>
+    <a href="../pronunciacion.html" class="hud-link">🎙️ Lab de Fonética</a>
+    <a href="fichas-imprimibles.html" class="hud-link">📄 Fichas PDF</a>
+    <a href="placement.html" class="hud-link gold">🎯 Test de Nivel</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">MÉTODO AURORA · REPASO INTELIGENTE (5 MIN)</div>
+    <h1 id="heroTitle">Tus trampas pendientes</h1>
+    <p class="sub" id="heroSub">Sesión generada automáticamente desde tus errores recientes (100% local en tu dispositivo, sin datos personales).</p>
+    <div class="stats-row" id="statsRow"></div>
+  </section>
+
+  <div class="section-hd">
+    <h2 id="deckHeading">Tu mini-sesión de hoy</h2>
+    <span class="meta" id="deckMeta">Cargando...</span>
+  </div>
+
+  <div id="cardsHost"></div>
+
+  <div class="actions-bar">
+    <button type="button" class="btn" id="btnGrade">✓ Comprobar repaso</button>
+    <button type="button" class="btn ghost" id="btnRetry">↻ Nuevo intento</button>
+    <a href="../index.html" class="btn ghost">← Volver al Cielo Aurora</a>
+  </div>
+
+  <div class="score-banner" id="scoreBanner">
+    <div>
+      <div style="font-family:var(--mono);font-size:11px;color:#F2C14E;letter-spacing:.1em;text-transform:uppercase">RESULTADO DEL REPASO</div>
+      <div id="scoreText" style="font-family:var(--serif);font-size:20px;font-weight:700;margin-top:2px">—</div>
+    </div>
+    <a href="../index.html" class="btn" style="background:#F2C14E;color:#1B2A41;border-color:#F2C14E">✦ Ver mi Cielo →</a>
+  </div>
+
+  <div id="continueWrap" style="display:none">
+    <div class="section-hd">
+      <h2>Continúa tus estrellas en progreso</h2>
+      <span class="meta">MÉTODO AURORA</span>
+    </div>
+    <div class="continue-grid" id="continueGrid"></div>
+  </div>
+</main>
+
+<script src="../js/ea-scoring.js"></script>
+<script src="../js/ea-telemetry.js"></script>
+<script src="../js/ea-aurora-method.js"></script>
+<script src="../js/ea-pares-minimos.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var SOLVED_KEY = 'ea_repaso_solved_v1';
+
+  // Iconic L1 Spanish-interference diagnostic deck shown when Ghost Vault has 0 errors yet
+  var STARTER_TRAPS = [
+    {
+      key: 'starter_age',
+      tema_id: 'a1-to-be-nationalities-01',
+      nivel: 'A1',
+      tipo: 'multiple_choice',
+      prompt: 'Choose the natural English sentence (Trampa: "tener" años):',
+      opciones: ['I have 22 years old.', 'I am 22 years old.', 'I am have 22 years.'],
+      expected: 'I am 22 years old.',
+      tip: 'En inglés la edad usa el verbo TO BE ("I am 22"), nunca "have".',
+      phonWord: 'colombian'
+    },
+    {
+      key: 'starter_cond1',
+      tema_id: 'b1-conditionals-0-1-2-01',
+      nivel: 'B1',
+      tipo: 'multiple_choice',
+      prompt: 'Complete the 1st Conditional (Trampa: doble "will"):',
+      opciones: ['If I will study, I will pass the exam.', 'If I study, I will pass the exam.', 'If I studied, I will pass the exam.'],
+      expected: 'If I study, I will pass the exam.',
+      tip: 'Nunca pongas "will" inmediatamente después de "if" en el 1st Conditional.',
+      phonWord: 'would'
+    },
+    {
+      key: 'starter_people',
+      tema_id: 'a1-plural-nouns-01',
+      nivel: 'A1',
+      tipo: 'gap_fill',
+      prompt: 'People ___ (be) very friendly in Medellín.',
+      expected: 'are',
+      tip: '"People" es SIEMPRE plural en inglés ("people are", nunca "people is").',
+      phonWord: 'people'
+    },
+    {
+      key: 'starter_depend',
+      tema_id: 'b1-present-simple-routines-01',
+      nivel: 'B1',
+      tipo: 'multiple_choice',
+      prompt: 'Choose the right preposition (Trampa: "depender de"):',
+      opciones: ['It depends of the weather.', 'It depends on the weather.', 'It depends from the weather.'],
+      expected: 'It depends on the weather.',
+      tip: 'En inglés siempre es "depend ON" (nunca "depend of").',
+      phonWord: 'stay'
+    },
+    {
+      key: 'starter_wh',
+      tema_id: 'a1-present-simple-wh-questions-01',
+      nivel: 'A1',
+      tipo: 'multiple_choice',
+      prompt: 'Correct the word order in this question:',
+      opciones: ['Where you live?', 'Where do you live?', 'Where are you live?'],
+      expected: 'Where do you live?',
+      tip: 'Las preguntas en Present Simple necesitan auxiliar "do/does" — y su entonación BAJA al final (↘).',
+      phonWord: 'where'
+    }
+  ];
+
+  function loadSolvedSet() {
+    try {
+      var raw = localStorage.getItem(SOLVED_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (_) { return new Set(); }
+  }
+
+  function saveSolvedSet(setObj) {
+    try { localStorage.setItem(SOLVED_KEY, JSON.stringify(Array.from(setObj).slice(-120))); } catch (_) {}
+  }
+
+  function inferLevel(id) {
+    var m = String(id || '').match(/^(a1|a2|b1|b2|c1|c2)-/i);
+    return m ? m[1].toUpperCase() : 'A1';
+  }
+
+  function extractVaultErrors() {
+    var vault = (window.EATelemetry && window.EATelemetry.obtenerGhostVault)
+      ? window.EATelemetry.obtenerGhostVault()
+      : [];
+    var solved = loadSolvedSet();
+    var byKey = Object.create(null);
+
+    for (var i = vault.length - 1; i >= 0; i--) {
+      var ses = vault[i];
+      if (!ses || !ses.tema_id || !Array.isArray(ses.errores)) continue;
+      if (String(ses.tema_id).indexOf('es-') === 0) continue;
+      var lvl = ses.nivel || inferLevel(ses.tema_id);
+      for (var j = 0; j < ses.errores.length; j++) {
+        var er = ses.errores[j];
+        if (!er || !er.esperado) continue;
+        var k = ses.tema_id + '::' + (er.item_id || er.esperado);
+        if (solved.has(k)) continue;
+        if (!byKey[k]) {
+          byKey[k] = {
+            key: k,
+            tema_id: ses.tema_id,
+            nivel: lvl,
+            item_id: er.item_id || '',
+            tipo: er.tipo || 'gap_fill',
+            dado: er.dado,
+            expected: Array.isArray(er.esperado) ? er.esperado[0] : String(er.esperado),
+            count: 1
+          };
+        } else {
+          byKey[k].count += 1;
+        }
+      }
+    }
+
+    return Object.keys(byKey)
+      .map(function (k) { return byKey[k]; })
+      .sort(function (a, b) { return b.count - a.count; })
+      .slice(0, 5);
+  }
+
+  function enrichErrorFromLesson(errItem) {
+    var url = '../contenido/' + errItem.nivel + '/' + errItem.tema_id + '.json';
+    return fetch(url)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(function (lesson) {
+        if (!lesson) return errItem;
+        errItem.temaTitle = lesson.tema || errItem.tema_id;
+        var ejs = (lesson.fases && lesson.fases.practica && lesson.fases.practica.ejercicios) || [];
+        var expNorm = window.EAScoring ? window.EAScoring.normalize(errItem.expected) : errItem.expected.toLowerCase();
+
+        // Try matching the original exercise by expected answer
+        for (var i = 0; i < ejs.length; i++) {
+          var ej = ejs[i];
+          var ejAns = Array.isArray(ej.respuesta) ? ej.respuesta[0] : String(ej.respuesta || '');
+          var ejNorm = window.EAScoring ? window.EAScoring.normalize(ejAns) : ejAns.toLowerCase();
+          if (ejNorm && ejNorm === expNorm) {
+            errItem.tipo = ej.tipo;
+            if (ej.tipo === 'multiple_choice') {
+              errItem.prompt = ej.pregunta;
+              errItem.opciones = ej.opciones;
+            } else if (ej.tipo === 'true_false') {
+              errItem.prompt = ej.afirmacion;
+              errItem.opciones = ['true', 'false'];
+            } else if (ej.tipo === 'gap_fill') {
+              errItem.prompt = ej.texto;
+            } else if (ej.tipo === 'correct_mistake') {
+              errItem.prompt = 'Correct the mistake: "' + ej.texto_con_error + '"';
+            } else if (ej.tipo === 'transformation' || ej.tipo === 'write_opposite') {
+              errItem.prompt = ej.oracion_base;
+              errItem.hint = ej.instruccion;
+            } else if (ej.tipo === 'unscramble') {
+              errItem.prompt = 'Unscramble: ' + (ej.palabras || []).join(' / ');
+            } else if (ej.tipo === 'short_answer_production') {
+              errItem.prompt = ej.pregunta;
+            }
+            break;
+          }
+        }
+        if (!errItem.prompt) {
+          errItem.prompt = 'Escribe la forma correcta para este ítem de "' + errItem.temaTitle + '":';
+        }
+        return errItem;
+      });
+  }
+
+  function renderStats(realErrorCount) {
+    var row = document.getElementById('statsRow');
+    var esencia = parseInt(localStorage.getItem('esenciaAurora') || '0', 10) || 0;
+    var litTxt = '0 estrellas iluminadas';
+    if (window.EAAuroraMethod) {
+      var s = window.EAAuroraMethod.getSummary();
+      litTxt = s.lit + ' estrellas iluminadas';
+    }
+    row.innerHTML =
+      '<span class="stat-pill">' + (realErrorCount > 0 ? ('⚡ ' + realErrorCount + ' errores pendientes en Ghost Vault') : '✨ 0 errores pendientes · Modo Trampas Clásicas') + '</span>' +
+      '<span class="stat-pill green">★ ' + litTxt + '</span>' +
+      '<span class="stat-pill gold">✦ ' + esencia + ' Essence</span>';
+  }
+
+  function renderContinueStars() {
+    if (!window.EAAuroraMethod) return;
+    var store = {};
+    try { store = JSON.parse(localStorage.getItem(window.EAAuroraMethod.STORAGE_KEY) || '{}') || {}; } catch (_) {}
+    var inProg = Object.keys(store).filter(function (id) {
+      var p = window.EAAuroraMethod.getTopicProgress(id);
+      return p.completedCount > 0 && p.completedCount < 5;
+    }).slice(0, 3);
+    if (!inProg.length) return;
+
+    var wrap = document.getElementById('continueWrap');
+    var grid = document.getElementById('continueGrid');
+    wrap.style.display = 'block';
+    grid.innerHTML = inProg.map(function (id) {
+      var p = window.EAAuroraMethod.getTopicProgress(id);
+      var nxt = window.EAAuroraMethod.getNextStep(id, null) || window.EAAuroraMethod.STEPS[0];
+      var lvl = inferLevel(id);
+      var niceName = id.replace(/^(a1|a2|b1|b2|c1)-/i, '').replace(/-\d+$/, '').replace(/-/g, ' ');
+      return '<a class="cont-card" href="' + nxt.url(id, '../') + '">' +
+        '<span class="lvl">' + lvl + ' · ' + p.completedCount + '/5 PASOS</span>' +
+        '<span class="ttl" style="text-transform:capitalize">' + niceName + '</span>' +
+        '<span class="nxt">Siguiente: ' + nxt.num + '. ' + nxt.labelEs + ' →</span>' +
+      '</a>';
+    }).join('');
+  }
+
+  var activeDeck = [];
+  var isRealVaultDeck = false;
+
+  function renderDeck(items) {
+    activeDeck = items;
+    var host = document.getElementById('cardsHost');
+    host.innerHTML = '';
+
+    items.forEach(function (item, idx) {
+      var card = document.createElement('article');
+      card.className = 'trap-card';
+      card.dataset.idx = String(idx);
+
+      var top = document.createElement('div');
+      top.className = 'trap-top';
+      top.innerHTML =
+        '<span class="trap-tag">#' + (idx + 1) + ' · ' + item.nivel + ' · ' + (item.temaTitle || item.tema_id) + '</span>' +
+        (item.count > 1 ? '<span style="font-family:var(--mono);font-size:11px;color:var(--red)">fallado ' + item.count + '×</span>' : '');
+      card.appendChild(top);
+
+      if (item.dado) {
+        var prev = document.createElement('div');
+        prev.className = 'trap-prev';
+        prev.textContent = 'Antes respondiste: "' + item.dado + '"';
+        card.appendChild(prev);
+      }
+
+      var q = document.createElement('div');
+      q.className = 'trap-q';
+      q.textContent = item.prompt;
+      card.appendChild(q);
+
+      if (item.hint) {
+        var h = document.createElement('div');
+        h.className = 'trap-hint';
+        h.textContent = '→ ' + item.hint;
+        card.appendChild(h);
+      }
+
+      item._getAnswer = function () { return ''; };
+
+      if (Array.isArray(item.opciones) && item.opciones.length) {
+        var opts = document.createElement('div');
+        opts.className = 'opts';
+        var chosen = '';
+        item.opciones.forEach(function (op) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'opt-btn';
+          b.textContent = op;
+          b.onclick = function () {
+            chosen = op;
+            opts.querySelectorAll('.opt-btn').forEach(function (x) { x.classList.toggle('picked', x === b); });
+          };
+          opts.appendChild(b);
+        });
+        card.appendChild(opts);
+        item._getAnswer = function () { return chosen; };
+      } else {
+        var inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = 'txt-in';
+        inp.placeholder = 'Escribe tu respuesta corregida...';
+        card.appendChild(inp);
+        item._getAnswer = function () { return inp.value; };
+      }
+
+      var fb = document.createElement('div');
+      fb.className = 'trap-fb';
+      card.appendChild(fb);
+
+      // Links to source practice + Phonetics Lab (matching minimal pair automatically)
+      var links = document.createElement('div');
+      links.className = 'trap-links';
+      var pLink = document.createElement('a');
+      pLink.className = 'mini-link';
+      pLink.href = '../preview/' + item.tema_id + '.html';
+      pLink.textContent = '✏️ Ir a la práctica';
+      links.appendChild(pLink);
+
+      var targetWord = item.phonWord || (String(item.expected || '').match(/[A-Za-z]{3,}/) || [''])[0];
+      if (targetWord) {
+        var lLink = document.createElement('a');
+        lLink.className = 'mini-link';
+        lLink.href = '../pronunciacion.html?tema=' + encodeURIComponent(item.tema_id) + '&palabra=' + encodeURIComponent(targetWord.toLowerCase());
+        lLink.textContent = '🎙️ Pronunciar "' + targetWord + '" en el Lab';
+        links.appendChild(lLink);
+      }
+      card.appendChild(links);
+
+      item._card = card;
+      item._fb = fb;
+      host.appendChild(card);
+    });
+  }
+
+  function gradeDeck() {
+    var okCount = 0;
+    var solved = loadSolvedSet();
+    activeDeck.forEach(function (item) {
+      var val = item._getAnswer();
+      var isOk = (window.EAScoring && typeof window.EAScoring.matchesAny === 'function')
+        ? window.EAScoring.matchesAny(item.expected, val)
+        : String(val).trim().toLowerCase() === String(item.expected).trim().toLowerCase();
+
+      item._card.classList.toggle('ok', isOk);
+      item._card.classList.toggle('bad', !isOk);
+      item._fb.className = 'trap-fb show ' + (isOk ? 'good' : 'err');
+      if (isOk) {
+        okCount++;
+        item._fb.textContent = '✓ ¡Trampa superada!' + (item.tip ? ' ' + item.tip : '');
+        if (isRealVaultDeck) solved.add(item.key);
+      } else {
+        item._fb.textContent = '✗ Forma correcta: ' + item.expected + (item.tip ? ' · ' + item.tip : '');
+      }
+    });
+
+    if (isRealVaultDeck && okCount > 0) saveSolvedSet(solved);
+
+    // Reward Aurora Essence for completing a review session
+    if (okCount > 0) {
+      var cur = parseInt(localStorage.getItem('esenciaAurora') || '0', 10) || 0;
+      localStorage.setItem('esenciaAurora', String(cur + okCount * 5));
+    }
+
+    var banner = document.getElementById('scoreBanner');
+    var scoreTxt = document.getElementById('scoreText');
+    scoreTxt.textContent = okCount + ' / ' + activeDeck.length + ' trampas superadas (+' + (okCount * 5) + ' Essence)';
+    banner.classList.add('show');
+    renderStats(extractVaultErrors().length);
+  }
+
+  document.getElementById('btnGrade').onclick = gradeDeck;
+  document.getElementById('btnRetry').onclick = function () { boot(); };
+
+  function boot() {
+    document.getElementById('scoreBanner').classList.remove('show');
+    renderContinueStars();
+    var vaultErrors = extractVaultErrors();
+    renderStats(vaultErrors.length);
+
+    if (vaultErrors.length > 0) {
+      isRealVaultDeck = true;
+      document.getElementById('heroTitle').textContent = 'Tus ' + vaultErrors.length + ' trampas pendientes';
+      document.getElementById('deckHeading').textContent = 'Errores reales de tus sesiones recientes';
+      document.getElementById('deckMeta').textContent = 'GHOST VAULT · PERSONALIZADO';
+      Promise.all(vaultErrors.map(enrichErrorFromLesson)).then(renderDeck);
+    } else {
+      isRealVaultDeck = false;
+      document.getElementById('heroTitle').textContent = '5 Trampas Clásicas del Hispanohablante';
+      document.getElementById('deckHeading').textContent = 'Diagnóstico exprés de calentamiento';
+      document.getElementById('deckMeta').textContent = 'SIN ERRORES PENDIENTES · ENTRENAMIENTO';
+      renderDeck(STARTER_TRAPS.map(function (t) { return Object.assign({}, t); }));
+    }
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

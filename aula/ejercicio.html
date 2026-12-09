@@ -114,7 +114,7 @@
   .related h3{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
   .related a{display:inline-block;font-family:var(--sans);font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin:0 6px 6px 0}
   .related a:hover{border-color:var(--ink)}
-  .modebar{display:flex;gap:8px;margin-top:12px}
+  .modebar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .modebar a{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:#fff}
   .modebar a:hover{border-color:var(--ink);color:var(--ink)}
   .modebar a.on{border-color:var(--red);color:var(--red);font-weight:600}
@@ -194,6 +194,26 @@
     }catch(e){ console.error(e); toast('No se pudo guardar — revisa tu conexión'); }
   };
   window.__EA_RUN();
+  (function mountAulaPhonetics(){
+    if(!D || !D.id || D.idioma === 'es' || String(D.id).startsWith('es-')) return;
+    if(!document.querySelector('.audio-box')) return;
+    const base = (typeof SITE_BASE !== 'undefined' && SITE_BASE) ? (SITE_BASE.replace(/\/+$/, '') + '/') : '../';
+    const mount = () => {
+      if(window.EAPhonetics){
+        window.EAPhonetics.mountOnPracticePage(D, {
+          basePath: base,
+          openInNewTab: true,
+          extraParams: { from: 'aula' }
+        });
+      }
+    };
+    if(window.EAPhonetics){ mount(); return; }
+    const sc = document.createElement('script');
+    sc.src = base + 'js/ea-phonetics.js';
+    sc.async = true;
+    sc.onload = mount;
+    document.head.appendChild(sc);
+  })();
   const bk=document.getElementById('ea-back'); if(bk) bk.href=backUrl;
   const top=document.createElement('a'); top.href=backUrl; top.textContent='← Mi aula';
   top.style.cssText='font-family:var(--mono);font-size:13px;display:inline-block;margin-bottom:10px';
@@ -262,6 +282,13 @@ window.__EA_RUN=function(){
   if(D.id){const mb=el('div','modebar');
     [['📖 Lesson',(SITE_BASE+'/leccion/')],['✏️ Practice',(SITE_BASE+'/preview/')],['✓ Test',(SITE_BASE+'/evaluacion/')]].forEach(([lbl,dir])=>{
       const a=el('a',dir===(SITE_BASE+'/preview/')?'on':null,lbl);a.href=dir+D.id+'.html';mb.appendChild(a);});
+    if(!(D.idioma==='es'||String(D.id).startsWith('es-'))){
+      const lab=el('a',null,'🎙️ Pronunciation Lab');
+      lab.href=SITE_BASE+'/pronunciacion.html?tema='+encodeURIComponent(D.id)+'&from=aula';
+      lab.target='_blank'; lab.rel='noopener';
+      lab.style.cssText='border-color:var(--gold);color:var(--ink);font-weight:600;background:#FAF6EE';
+      mb.appendChild(lab);
+    }
     mb.appendChild(el('a',null,'🎲 Exercise Generator')).href=(SITE_BASE+'/herramientas/generador-ejercicios.html');
     mb.appendChild(el('a',null,'🧩 Class Generator')).href=(SITE_BASE+'/herramientas/generador-clases.html');
     mb.appendChild(el('a',null,'✦ 3D Map')).href=(SITE_BASE+'/herramientas/mapa-3d.html');

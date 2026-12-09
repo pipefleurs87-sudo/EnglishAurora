@@ -49,8 +49,32 @@
       mb.appendChild(a);
     });
 
+    if (!isEs && !mb.querySelector('a[href*="pronunciacion.html"]')) {
+      var labA = document.createElement('a');
+      labA.textContent = '🎙️ Pronunciation Lab';
+      labA.href = '../pronunciacion.html?tema=' + encodeURIComponent(D.id);
+      labA.className = 'ea-pdf-mode';
+      mb.appendChild(labA);
+    }
+
     wirePdfDownload(D, mb, isEs);
     wirePhoneticsBank(D, isEs);
+    wireAuroraMethod(D, isEs);
+  }
+
+  function wireAuroraMethod(D, isEs) {
+    if (isEs || !D || !D.id) return;
+    if (window.EAAuroraMethod) {
+      window.EAAuroraMethod.mount({ topicId: D.id, basePath: '../' });
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = '../js/ea-aurora-method.js';
+    s.async = true;
+    s.onload = function () {
+      if (window.EAAuroraMethod) window.EAAuroraMethod.mount({ topicId: D.id, basePath: '../' });
+    };
+    document.head.appendChild(s);
   }
 
   function wirePhoneticsBank(D, isEs) {
