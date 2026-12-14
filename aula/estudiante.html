@@ -41,9 +41,6 @@ const TOKEN_ALIASES = {
 if (token && TOKEN_ALIASES[token]) {
   token = TOKEN_ALIASES[token];
 }
-if (token && token.startsWith('T') && token.length > 20) {
-  token = token.replace(/^T/, '').replace(/2$/, '');
-}
 
 const FALLBACK_STUDENTS = {
   "hDvw4pjkFyrCS6jQYPf7pY": {
