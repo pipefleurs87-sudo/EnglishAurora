@@ -794,8 +794,8 @@ async function initStudentMode() {
 
   if (backAulaBtn) {
     backAulaBtn.href = `${ROOT_PREFIX}aula/estudiante.html?t=${encodeURIComponent(studentToken)}`;
-    backAulaBtn.innerHTML = `👤 Mi Link Personal`;
-    backAulaBtn.title = `Ir a tu portal y link personal de estudiante`;
+    backAulaBtn.innerHTML = `👤 My Personal Link`;
+    backAulaBtn.title = `Go to your personal student portal and link`;
     backAulaBtn.style.display = 'inline-block';
   }
 
@@ -979,8 +979,8 @@ function applyStudentUI() {
   const backAulaBtn = $('btn-back-aula');
   if (backAulaBtn) {
     backAulaBtn.href = `${ROOT_PREFIX}aula/estudiante.html?t=${encodeURIComponent(studentToken)}`;
-    backAulaBtn.innerHTML = `👤 Mi Link Personal`;
-    backAulaBtn.title = `Ir al portal personal de ${studentData.nombre || 'estudiante'}`;
+    backAulaBtn.innerHTML = `👤 My Personal Link`;
+    backAulaBtn.title = `Go to ${studentData.nombre || 'student'}'s personal portal`;
     backAulaBtn.style.display = 'inline-block';
   }
 
@@ -1015,7 +1015,7 @@ function applyStudentUI() {
   $('btn-ignite').textContent = `✨ ${firstName}'s Galaxy`;
   $('btn-ignite').onclick = () => {
     setAurora('celebrando');
-    say(`<b>${firstName}'s Mastery Sky:</b><br>✦ <b>${supernovas}</b> Supernovas (≥85%)<br>★ <b>${brillantes}</b> Proficient (75–84%)<br>⟳ <b>${tenues}</b> In Progress<br>◎ <b>${pendingCount}</b> Pending Quests<br><br><a href="${ROOT_PREFIX}aula/estudiante.html?t=${encodeURIComponent(studentToken)}" style="color:var(--gold); text-decoration:underline; font-weight:600;">👤 Ir a Mi Link Personal</a>`);
+    say(`<b>${firstName}'s Mastery Sky:</b><br>✦ <b>${supernovas}</b> Supernovas (≥85%)<br>★ <b>${brillantes}</b> Proficient (75–84%)<br>⟳ <b>${tenues}</b> In Progress<br>◎ <b>${pendingCount}</b> Pending Quests<br><br><a href="${ROOT_PREFIX}aula/estudiante.html?t=${encodeURIComponent(studentToken)}" style="color:var(--gold); text-decoration:underline; font-weight:600;">👤 Go to My Personal Link</a>`);
   };
 }
 

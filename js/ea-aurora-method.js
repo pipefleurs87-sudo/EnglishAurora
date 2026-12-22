@@ -215,8 +215,8 @@
       '.ea-am-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 14px;margin:0 0 14px;' +
       'background:#fff;border:1px solid #D8DAD1;border-left:4px solid #0F4C5C;border-radius:10px;' +
       'font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;box-shadow:0 2px 8px rgba(27,42,65,.04)}' +
-      '.ea-am-bar.in-deck{position:fixed;top:12px;left:16px;z-index:20;margin:0;padding:6px 11px;' +
-      'background:rgba(255,255,255,.9);backdrop-filter:blur(6px);opacity:.72;transition:opacity .25s;max-width:calc(100vw - 260px)}' +
+      '.ea-am-bar.in-deck{position:fixed;bottom:88px;right:18px;top:auto;left:auto;z-index:20;margin:0;padding:6px 11px;' +
+      'background:rgba(255,255,255,.9);backdrop-filter:blur(6px);opacity:.72;transition:opacity .25s;max-width:calc(100vw - 36px)}' +
       '.ea-am-bar.in-deck:hover{opacity:1}' +
       '.ea-am-sky{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:#0F4C5C;font-weight:700;' +
       'letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#E8F4F5;border:1px solid #BFDDE0}' +
@@ -270,7 +270,7 @@
       if (!barEl) {
         barEl = document.createElement('nav');
         barEl.className = 'ea-am-bar' + (isDeck ? ' in-deck' : '');
-        barEl.setAttribute('aria-label', 'Método Aurora — Ruta de la Estrella');
+        barEl.setAttribute('aria-label', 'Aurora Method — Star Route');
         if (isDeck) {
           document.body.appendChild(barEl);
         } else {
@@ -283,7 +283,7 @@
       var skyLink = document.createElement('a');
       skyLink.className = 'ea-am-sky';
       skyLink.href = base + 'index.html';
-      skyLink.textContent = '← Cielo Aurora';
+      skyLink.textContent = '← Aurora Sky';
       barEl.appendChild(skyLink);
 
       var stepsWrap = document.createElement('div');
@@ -301,8 +301,8 @@
         var isCur = st.key === currentStep;
         a.className = 'ea-am-step' + (isDone ? ' done' : '') + (isCur ? ' current' : '');
         a.href = st.url(topicId, base);
-        a.textContent = (isDone ? '✓ ' : (st.num + '. ')) + st.labelEs;
-        a.title = st.descEs;
+        a.textContent = (isDone ? '✓ ' : (st.num + '. ')) + st.labelEn;
+        a.title = st.descEn;
         if (st.key === 'juega') {
           a.addEventListener('click', function () { markStep(topicId, 'juega'); });
         }

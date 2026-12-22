@@ -86,7 +86,7 @@ body{background:radial-gradient(ellipse at 50% 35%, #14213A 0%, var(--space) 70%
  <div id="counts"></div>
 </div>
 <div class="ui" id="searchbox">
- <a id="btn-mi-link-personal" href="estudiante.html" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#14213A;background:var(--gold);padding:7px 12px;border-radius:18px;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:5px;box-shadow:0 4px 14px rgba(201,150,47,.35);white-space:nowrap;" title="Ir a mi link personal de estudiante">👤 Mi Link Personal</a>
+ <a id="btn-mi-link-personal" href="estudiante.html" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#14213A;background:var(--gold);padding:7px 12px;border-radius:18px;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:5px;box-shadow:0 4px 14px rgba(201,150,47,.35);white-space:nowrap;" title="Go to my personal student link">👤 My Personal Link</a>
  <a id="btn-switch-aurora" href="#" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#14213A;background:var(--gold);padding:7px 12px;border-radius:18px;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:5px;box-shadow:0 4px 14px rgba(201,150,47,.35);white-space:nowrap;">✨ Ver en English Aurora 2.5D →</a>
  <input id="search" type="text" placeholder="Buscar un tema… ⏎" autocomplete="off">
 </div>
@@ -403,7 +403,7 @@ function build(est, TEMAS, bestById, pendingById, lastById, countById, completed
    $('p-skills').innerHTML=(t.h||[]).map(s=>'<span>'+s+'</span>').join('');
    $('p-practice').href='ejercicio.html?t='+encodeURIComponent(activeToken)+'&tema='+encodeURIComponent(t.id);
    $('p-aula').href='estudiante.html?t='+encodeURIComponent(activeToken);
-   $('p-aula').textContent='👤 Ir a mi link personal';
+   $('p-aula').textContent='👤 Go to My Personal Link';
    panel.classList.add('open');flyTo(nd.base,46);}
   function closePanel(){panel.classList.remove('open');}
   $('pclose').addEventListener('click',closePanel);
