@@ -212,12 +212,14 @@
     var st = document.createElement('style');
     st.id = 'ea-aurora-method-css';
     st.textContent =
-      '.ea-am-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 14px;margin:0 0 14px;' +
-      'background:#fff;border:1px solid #D8DAD1;border-left:4px solid #0F4C5C;border-radius:10px;' +
-      'font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;box-shadow:0 2px 8px rgba(27,42,65,.04)}' +
-      '.ea-am-bar.in-deck{position:fixed;bottom:88px;right:18px;top:auto;left:auto;z-index:20;margin:0;padding:6px 11px;' +
-      'background:rgba(255,255,255,.9);backdrop-filter:blur(6px);opacity:.72;transition:opacity .25s;max-width:calc(100vw - 36px)}' +
+      '.ea-am-bar{position:fixed;bottom:62px;right:18px;top:auto;left:auto;z-index:85;display:flex;align-items:center;gap:7px;flex-wrap:wrap;' +
+      'padding:6px 11px;margin:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1px solid #D8DAD1;border-left:4px solid #0F4C5C;' +
+      'border-radius:10px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;box-shadow:0 6px 20px rgba(27,42,65,.14);' +
+      'opacity:.84;transition:opacity .25s;max-width:calc(100vw - 36px)}' +
+      '.ea-am-bar:hover{opacity:1}' +
+      '.ea-am-bar.in-deck{bottom:86px;right:18px;z-index:20;opacity:.72}' +
       '.ea-am-bar.in-deck:hover{opacity:1}' +
+      'html.ea-exam-page .ea-am-bar,.ea-am-bar.in-exam{bottom:calc(var(--ea-bar-h,96px) + 12px)}' +
       '.ea-am-sky{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:#0F4C5C;font-weight:700;' +
       'letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#E8F4F5;border:1px solid #BFDDE0}' +
       '.ea-am-sky:hover{background:#0F4C5C;color:#fff;border-color:#0F4C5C}' +
@@ -259,6 +261,13 @@
     var currentStep = opts.currentStep || detectCurrentStep(window.location.pathname);
     var base = opts.basePath !== undefined ? opts.basePath : '../';
     var isDeck = !!document.querySelector('.deck');
+    var isExam = /\/evaluacion\//i.test(window.location.pathname || '');
+    var studentQuery = '';
+    try {
+      var sp = new URLSearchParams(window.location.search || '');
+      var tok = sp.get('t') || sp.get('token');
+      if (tok) studentQuery = '?t=' + encodeURIComponent(tok);
+    } catch (_) {}
 
     injectStyles();
 
@@ -269,20 +278,15 @@
       var prog = getTopicProgress(topicId);
       if (!barEl) {
         barEl = document.createElement('nav');
-        barEl.className = 'ea-am-bar' + (isDeck ? ' in-deck' : '');
+        barEl.className = 'ea-am-bar' + (isDeck ? ' in-deck' : '') + (isExam ? ' in-exam' : '');
         barEl.setAttribute('aria-label', 'Aurora Method — Star Route');
-        if (isDeck) {
-          document.body.appendChild(barEl);
-        } else {
-          var host = document.querySelector('.wrap') || document.getElementById('app') || document.body;
-          host.insertBefore(barEl, host.firstChild);
-        }
+        document.body.appendChild(barEl);
       }
       barEl.innerHTML = '';
 
       var skyLink = document.createElement('a');
       skyLink.className = 'ea-am-sky';
-      skyLink.href = base + 'index.html';
+      skyLink.href = base + 'index.html' + studentQuery;
       skyLink.textContent = '← Aurora Sky';
       barEl.appendChild(skyLink);
 
@@ -331,13 +335,13 @@
       if (nextStep) {
         nextEl.innerHTML =
           '<div>' +
-            '<div class="ea-am-next-kicker">MÉTODO AURORA · ' + prog.completedCount + '/5 PASOS COMPLETADOS</div>' +
-            '<div class="ea-am-next-title">Siguiente paso: ' + nextStep.num + '. ' + nextStep.labelEs + '</div>' +
-            '<p class="ea-am-next-desc">' + nextStep.descEs + '</p>' +
+            '<div class="ea-am-next-kicker">AURORA METHOD · ' + prog.completedCount + '/5 STEPS COMPLETED</div>' +
+            '<div class="ea-am-next-title">Next step: ' + nextStep.num + '. ' + nextStep.labelEn + '</div>' +
+            '<p class="ea-am-next-desc">' + nextStep.descEn + '</p>' +
           '</div>' +
           '<div class="ea-am-next-actions">' +
-            '<a class="ea-am-cta" href="' + nextStep.url(topicId, base) + '">' + nextStep.icon + ' ' + nextStep.num + '. ' + nextStep.labelEs + ' →</a>' +
-            '<a class="ea-am-cta ghost" href="' + base + 'herramientas/repaso.html">⚡ Repasar errores</a>' +
+            '<a class="ea-am-cta" href="' + nextStep.url(topicId, base) + '">' + nextStep.icon + ' ' + nextStep.num + '. ' + nextStep.labelEn + ' →</a>' +
+            '<a class="ea-am-cta ghost" href="' + base + 'herramientas/repaso.html">⚡ Review mistakes</a>' +
           '</div>';
         if (nextStep.key === 'juega') {
           var cta = nextEl.querySelector('.ea-am-cta');
@@ -346,13 +350,13 @@
       } else {
         nextEl.innerHTML =
           '<div>' +
-            '<div class="ea-am-next-kicker">✦ ESTRELLA ILUMINADA · 5/5 MÉTODO AURORA</div>' +
-            '<div class="ea-am-next-title">¡Dominaste esta estrella por completo!</div>' +
-            '<p class="ea-am-next-desc">Vuelve al Cielo Aurora para verla brillar en tu constelación o repasa tus trampas pendientes.</p>' +
+            '<div class="ea-am-next-kicker">✦ STAR LIT · 5/5 AURORA METHOD</div>' +
+            '<div class="ea-am-next-title">You mastered this star completely!</div>' +
+            '<p class="ea-am-next-desc">Return to Aurora Sky to see it shining in your constellation, or review your tricky items.</p>' +
           '</div>' +
           '<div class="ea-am-next-actions">' +
-            '<a class="ea-am-cta" href="' + base + 'index.html">✦ Ver mi Cielo Aurora →</a>' +
-            '<a class="ea-am-cta ghost" href="' + base + 'herramientas/repaso.html">⚡ Repasar errores</a>' +
+            '<a class="ea-am-cta" href="' + base + 'index.html' + studentQuery + '">✦ Back to Aurora Sky →</a>' +
+            '<a class="ea-am-cta ghost" href="' + base + 'herramientas/repaso.html">⚡ Review mistakes</a>' +
           '</div>';
       }
     }

@@ -22,13 +22,19 @@ const studentCompleted = new Set();
 let isStudentMode = false;
 
 function getStarState(tId){
-  if (!isStudentMode) return null;
-  const isCompletedOnly = !(tId in studentBest) && studentCompleted.has(tId);
-  const score = (tId in studentBest) ? studentBest[tId] : (isCompletedOnly ? 75 : null);
-  if (score == null) return 'apagada';
-  if (score < 75) return 'tenue';
-  if (score < 85) return 'brillante';
-  return 'supernova';
+  if (isStudentMode) {
+    const isCompletedOnly = !(tId in studentBest) && studentCompleted.has(tId);
+    const score = (tId in studentBest) ? studentBest[tId] : (isCompletedOnly ? 75 : null);
+    if (score != null) {
+      if (score >= 85) return 'supernova';
+      if (score >= 75) return 'brillante';
+      return 'tenue';
+    }
+  }
+  if (window.EAAuroraMethod) {
+    return window.EAAuroraMethod.getStarVisualState(tId);
+  }
+  return isStudentMode ? 'apagada' : null;
 }
 
 /* ---------- utilities ---------- */
@@ -68,7 +74,7 @@ SKILLS.forEach((sk, si) => {
       phase: rnd(i*47+si)*6.28, lit: 0 });
   });
 });
-const WORLD = { w: 3100, h: 1500, cx: 1600, cy: 660 };
+const WORLD = { w: 3100, h: 1500, cx: 1600, cy: 685 };
 
 /* constellations: nearest-neighbour chain */
 SKILLS.forEach(sk => {
@@ -117,7 +123,7 @@ const glow = document.createElement('canvas'); glow.width=glow.height=64;
 })();
 
 /* ---------- camera & state ---------- */
-function fitZoom(){ return Math.min(W/WORLD.w, H/WORLD.h) * 1.02; }
+function fitZoom(){ return Math.min(W/WORLD.w, H/WORLD.h) * 0.90; }
 const cam = { x:WORLD.cx, y:WORLD.cy, z:fitZoom(), tx:WORLD.cx, ty:WORLD.cy, tz:fitZoom() };
 let dawn = 0, dawnT = 0;
 let mouse = {x:-999,y:-999, wx:-999, wy:-999};
@@ -127,10 +133,19 @@ let drag = null;
 
 const $ = id => document.getElementById(id);
 
-/* ---------- Aurora Essence (HUD) ---------- */
+/* ---------- Aurora Essence & Lit Stars (HUD) ---------- */
 function esenciaTotal(){ return parseInt(localStorage.getItem('esenciaAurora')||'0',10); }
-function pintarEsencia(){ $('esencia').textContent = '✦ ' + esenciaTotal() + ' ESSENCE'; }
+function pintarEsencia(){
+  let litTxt = '';
+  if (window.EAAuroraMethod && TEMAS.length) {
+    const sum = window.EAAuroraMethod.getSummary(TEMAS.map(t => t.id));
+    litTxt = `★ ${sum.lit}/${sum.total}  ·  `;
+  }
+  $('esencia').textContent = `${litTxt}✦ ${esenciaTotal()} ESSENCE`;
+}
 pintarEsencia();
+addEventListener('storage', pintarEsencia);
+addEventListener('focus', pintarEsencia);
 
 /* ---------- CEFR rail ---------- */
 const LEVELS = ['A1','A2','B1','B2','C1'];
@@ -171,8 +186,15 @@ function setAurora(state){
   setTimeout(()=>{ el.src = AURORA_STATES[state]; el.style.opacity = 1; }, 380);
 }
 function say(txt){
+  bubble.classList.remove('minimized');
   bubble.classList.remove('show');
-  setTimeout(()=>{ btxt.innerHTML = txt; bubble.classList.add('show'); }, 320);
+  setTimeout(()=>{ btxt.innerHTML = txt; bubble.classList.add('show'); }, 260);
+}
+if ($('aurora-img')) {
+  $('aurora-img').title = 'Click Aurora to toggle message bubble';
+  $('aurora-img').addEventListener('click', () => {
+    bubble.classList.toggle('minimized');
+  });
 }
 
 /* ---------- skills carousel ---------- */
@@ -286,8 +308,27 @@ function openStar(s, targetWave){
   document.body.classList.add('zoomed');
   $('p-area').textContent = `${s.data.area} · ${s.data.level} · ${SKILLS.find(k=>k.key===s.skill).label}`;
   $('p-title').textContent = s.data.title;
-  $('p-meta').textContent = s.data.meta;
+  $('p-meta').textContent = String(s.data.meta || '')
+    .replace(/senda completa/gi, 'full sequence')
+    .replace(/duelo final/gi, 'final test')
+    .replace(/práctica guiada/gi, 'guided practice');
   $('p-chips').innerHTML = (s.data.chips||[]).map(c=>`<span class="chip">${c}</span>`).join('');
+
+  // Render live 5-step Aurora Method checklist inside star panel (English UI)
+  const routeBox = $('p-aurora-route');
+  if (routeBox && window.EAAuroraMethod) {
+    const prog = window.EAAuroraMethod.getTopicProgress(s.data.id);
+    const nextStep = window.EAAuroraMethod.getNextStep(s.data.id, null);
+    const pillsHtml = window.EAAuroraMethod.STEPS.map(st => {
+      const done = !!prog.done[st.key];
+      const isNext = nextStep && nextStep.key === st.key;
+      const cls = done ? ' done' : (isNext ? ' next' : '');
+      return `<a class="p-ar-pill${cls}" href="${st.url(s.data.id, ROOT_PREFIX)}">${done ? '✓ ' : (st.num + '. ')}${st.labelEn}</a>`;
+    }).join('');
+    routeBox.innerHTML =
+      `<div class="p-ar-head"><span>★ Aurora Method</span><span>${prog.completedCount}/5 ${prog.lit ? '· LIT' : ''}</span></div>` +
+      `<div class="p-ar-steps">${pillsHtml}</div>`;
+  }
 
   const sBox = $('p-student-box');
   if (sBox) {
@@ -521,7 +562,7 @@ const searchMatches = new Set();
 })();
 
 /* ---------- night → dawn ---------- */
-function skyMix(t){ return [lerp(6,42,t),lerp(11,66,t),lerp(22,84,t)]; }
+function skyMix(t){ return [lerp(4,34,t),lerp(8,54,t),lerp(18,72,t)]; }
 
 function drawSkyLayer(img, parallax, alpha, offsetX, offsetY, scaleUp){
   if(!img.complete || !img.naturalWidth) return;
@@ -561,12 +602,13 @@ function frame(now){
   ctx.fillRect(0,0,W,H);
 
   const nightA = lerp(1,.4,dawn);
-  drawSkyLayer(sky1, .45, .95*nightA, 0, 0, 2.4);
-  drawSkyLayer(sky2, .68, .55*nightA, 500, 260, 2.9);
+  const nebScale = isStudentMode ? 0.70 : 1;
+  drawSkyLayer(sky1, .45, .36*nightA*nebScale, 0, 0, 2.4);
+  drawSkyLayer(sky2, .68, .13*nightA*nebScale, 500, 260, 2.9);
 
-  const vg = ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.32, W/2,H/2,Math.max(W,H)*.75);
+  const vg = ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.28, W/2,H/2,Math.max(W,H)*.76);
   vg.addColorStop(0,'rgba(4,8,16,0)');
-  vg.addColorStop(1,`rgba(4,8,16,${lerp(.42,.18,dawn)})`);
+  vg.addColorStop(1,`rgba(3,6,14,${lerp(.58,.24,dawn)})`);
   ctx.fillStyle = vg; ctx.fillRect(0,0,W,H);
 
   ctx.save();
@@ -575,9 +617,9 @@ function frame(now){
     const sx = W/2 + (s.x - cam.x)*z - px*s.z;
     const sy = H/2 + (s.y - cam.y)*z - py*s.z;
     if(sx<-10||sx>W+10||sy<-10||sy>H+10) continue;
-    ctx.globalAlpha = (.45 + .4*Math.sin(t*1.7 + s.ph)) * lerp(.9,.3,dawn);
-    ctx.fillStyle = '#DCE8F5';
-    ctx.beginPath(); ctx.arc(sx, sy, s.s*z*1.7, 0, 6.28); ctx.fill();
+    ctx.globalAlpha = (.15 + .15*Math.sin(t*1.7 + s.ph)) * lerp(.85,.25,dawn);
+    ctx.fillStyle = '#C9DCF0';
+    ctx.beginPath(); ctx.arc(sx, sy, s.s*z*1.12, 0, 6.28); ctx.fill();
   }
   ctx.restore();
 
@@ -610,13 +652,17 @@ function frame(now){
     const srchBoost = hasSearch && searchMatches.has(s.data.id) ? .45 : 0;
     const srchDim   = hasSearch && !searchMatches.has(s.data.id) ? .20 : 0;
 
-    let baseLit = 0.30;
+    let baseLit = 0.34;
+    const st = getStarState(s.data.id);
     if (isStudentMode) {
-      const st = getStarState(s.data.id);
-      if (st === 'supernova') baseLit = 0.85;
-      else if (st === 'brillante') baseLit = 0.62;
-      else if (st === 'tenue') baseLit = 0.40;
-      else baseLit = 0.12;
+      if (st === 'supernova') baseLit = 0.96;
+      else if (st === 'brillante') baseLit = 0.84;
+      else if (st === 'tenue') baseLit = 0.56;
+      else baseLit = 0.15;
+    } else if (st && st !== 'apagada') {
+      if (st === 'supernova') baseLit = 0.96;
+      else if (st === 'brillante') baseLit = 0.84;
+      else if (st === 'tenue') baseLit = 0.58;
     }
     s.lit = lerp(s.lit, baseLit + prox*.7 + skillBoost + lvlBoost + srchBoost - dimOther - lvlDim - srchDim + (s===selected?.9:0), .09);
     if(d < bestD && d < 22/cam.z){ bestD = d; hovered = s; }
@@ -630,66 +676,179 @@ function frame(now){
     ctx.setLineDash([5, 10]);
     ctx.lineDashOffset = -t*6;
     group.forEach((s,i)=> i? ctx.lineTo(s.wx,s.wy) : ctx.moveTo(s.wx,s.wy));
-    ctx.strokeStyle = `rgba(150,215,230,${clamp(lerp(.11,.36,g),0,.5)*lerp(1,.5,dawn)})`;
-    ctx.lineWidth = 1.15/cam.z;
+    ctx.strokeStyle = `rgba(150,215,230,${clamp(lerp(.15,.38,g),0,.52)*lerp(1,.5,dawn)})`;
+    ctx.lineWidth = 1.2/cam.z;
     ctx.stroke();
     ctx.setLineDash([]);
+
+    // Illuminated golden-teal filaments between consecutive lit stars
+    for (let i = 1; i < group.length; i++) {
+      const stA = getStarState(group[i - 1].data.id);
+      const stB = getStarState(group[i].data.id);
+      const litA = stA === 'brillante' || stA === 'supernova';
+      const litB = stB === 'brillante' || stB === 'supernova';
+      if (litA && litB) {
+        ctx.beginPath();
+        ctx.moveTo(group[i - 1].wx, group[i - 1].wy);
+        ctx.lineTo(group[i].wx, group[i].wy);
+        ctx.strokeStyle = `rgba(242,193,78,${0.68 * lerp(1, .45, dawn)})`;
+        ctx.lineWidth = 2.0 / cam.z;
+        ctx.stroke();
+      }
+    }
   }
 
+  const litTopicIds = new Set();
+  for (const s of stars) {
+    const stCheck = getStarState(s.data.id);
+    if (stCheck === 'supernova' || stCheck === 'brillante' || stCheck === 'tenue') {
+      litTopicIds.add(s.data.id);
+    }
+  }
+  const showLitLabels = litTopicIds.size > 0 && litTopicIds.size <= 14;
+  const labeledTopicsThisFrame = new Set();
+
   for(const s of stars){
-    const tw = .9 + .1*Math.sin(t*2.2 + s.phase);
+    const stNow = getStarState(s.data.id);
+    const isSupernova = stNow === 'supernova';
+    const isBrillante = stNow === 'brillante';
+    const isTenue = stNow === 'tenue';
+    const isLitStar = isSupernova || isBrillante;
+
+    const tw = .9 + .1*Math.sin(t*2.4 + s.phase);
     const a = clamp(s.lit*tw, 0, 1) * lerp(1,.72,dawn);
-    const gs = s.size * (9 + s.lit*13);
-    ctx.globalAlpha = clamp(a*1.15,0,1)*.9;
+    const gs = s.size * (isLitStar ? (14 + s.lit*18) : (8 + s.lit*11));
+    ctx.globalAlpha = clamp(a*1.15,0,1)*(isLitStar ? 1 : .82);
     ctx.drawImage(glow, s.wx-gs/2, s.wy-gs/2, gs, gs);
-    ctx.globalAlpha = clamp(a+.22,0,1);
 
     let starColor = LVL_COLOR[s.lv] || '#FFF';
     let isPending = false;
     let isReviewed = false;
     if (isStudentMode) {
-      const st = getStarState(s.data.id);
-      if (st === 'supernova') starColor = '#F2C14E';
-      else if (st === 'brillante') starColor = '#2DD4BF';
-      else if (st === 'tenue') starColor = '#E06A5C';
-      else starColor = '#4B5E73';
+      if (isSupernova) starColor = '#FFD166';
+      else if (isBrillante) starColor = '#2DD4BF';
+      else if (isTenue) starColor = '#F4A261';
+      else starColor = '#5B708A';
       isPending = studentPending.has(s.data.id);
       isReviewed = (studentCounts[s.data.id] || 0) > 1 && (studentBest[s.data.id] >= 75);
+    } else if (stNow && stNow !== 'apagada') {
+      if (isSupernova) { starColor = '#FFD166'; isReviewed = true; }
+      else if (isBrillante) { starColor = '#2DD4BF'; isReviewed = true; }
+      else if (isTenue) { starColor = '#F4A261'; }
     }
+
+    // Prominent beacon corona + 4-point celestial flare for ignited stars
+    if (isLitStar || isTenue) {
+      const pulse = 1 + 0.14 * Math.sin(t * 3.1 + s.phase);
+      const haloR = Math.max(s.size * (isSupernova ? 11.5 : isBrillante ? 9.5 : 6.8) * pulse, (isLitStar ? 18 : 11) / cam.z);
+      const corona = ctx.createRadialGradient(s.wx, s.wy, 0, s.wx, s.wy, haloR);
+      if (isSupernova) {
+        corona.addColorStop(0, 'rgba(255, 248, 214, 0.95)');
+        corona.addColorStop(0.28, 'rgba(242, 193, 78, 0.58)');
+        corona.addColorStop(0.65, 'rgba(242, 193, 78, 0.18)');
+        corona.addColorStop(1, 'rgba(242, 193, 78, 0)');
+      } else if (isBrillante) {
+        corona.addColorStop(0, 'rgba(230, 255, 250, 0.92)');
+        corona.addColorStop(0.3, 'rgba(45, 212, 191, 0.52)');
+        corona.addColorStop(0.68, 'rgba(45, 212, 191, 0.16)');
+        corona.addColorStop(1, 'rgba(45, 212, 191, 0)');
+      } else {
+        corona.addColorStop(0, 'rgba(255, 224, 186, 0.78)');
+        corona.addColorStop(0.4, 'rgba(244, 162, 97, 0.34)');
+        corona.addColorStop(1, 'rgba(244, 162, 97, 0)');
+      }
+      ctx.save();
+      ctx.globalAlpha = lerp(1, 0.65, dawn);
+      ctx.fillStyle = corona;
+      ctx.beginPath();
+      ctx.arc(s.wx, s.wy, haloR, 0, 6.28);
+      ctx.fill();
+
+      if (isLitStar) {
+        const ray = Math.max(s.size * (isSupernova ? 8.2 : 6.4) * pulse, 13 / cam.z);
+        ctx.strokeStyle = isSupernova ? 'rgba(255, 226, 138, 0.85)' : 'rgba(130, 248, 232, 0.8)';
+        ctx.lineWidth = 1.35 / cam.z;
+        ctx.beginPath();
+        ctx.moveTo(s.wx - ray, s.wy); ctx.lineTo(s.wx + ray, s.wy);
+        ctx.moveTo(s.wx, s.wy - ray); ctx.lineTo(s.wx, s.wy + ray);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    ctx.globalAlpha = isLitStar ? 1 : clamp(a+.24,0,1);
     ctx.fillStyle = starColor;
-    ctx.beginPath(); ctx.arc(s.wx, s.wy, Math.max(s.size*(1+s.lit*.5), 1.7/cam.z), 0, 6.28); ctx.fill();
+    const coreR = Math.max(s.size*(1 + s.lit*(isLitStar ? .85 : .48)), (isLitStar ? 3.2 : 1.75)/cam.z);
+    ctx.beginPath(); ctx.arc(s.wx, s.wy, coreR, 0, 6.28); ctx.fill();
+
+    if (isLitStar) {
+      ctx.fillStyle = '#FFFDF7';
+      ctx.beginPath(); ctx.arc(s.wx, s.wy, coreR * 0.52, 0, 6.28); ctx.fill();
+    }
 
     if (isPending) {
       const pulse = 1 + 0.32 * Math.sin(t * 3.6 + s.phase);
       ctx.strokeStyle = `rgba(242,193,78,${clamp(0.65 + 0.35*Math.sin(t*3.6), 0, 1)})`;
-      ctx.lineWidth = 1.6 / cam.z;
+      ctx.lineWidth = 1.7 / cam.z;
       ctx.beginPath();
-      ctx.arc(s.wx, s.wy, Math.max(s.size * 3.8 * pulse, 6.5/cam.z), 0, 6.28);
+      ctx.arc(s.wx, s.wy, Math.max(s.size * 3.9 * pulse, 7/cam.z), 0, 6.28);
       ctx.stroke();
     }
     if (isReviewed) {
-      ctx.strokeStyle = 'rgba(45,212,191,0.55)';
-      ctx.lineWidth = 1.0 / cam.z;
+      ctx.strokeStyle = isSupernova ? 'rgba(242,193,78,0.65)' : 'rgba(45,212,191,0.6)';
+      ctx.lineWidth = 1.15 / cam.z;
       ctx.beginPath();
-      ctx.arc(s.wx, s.wy, Math.max(s.size * 2.8, 4.5/cam.z), 0, 6.28);
+      ctx.arc(s.wx, s.wy, Math.max(s.size * 3.1, 5.2/cam.z), 0, 6.28);
       ctx.stroke();
     }
+
+    if (showLitLabels && (isLitStar || (isStudentMode && isTenue)) && !labeledTopicsThisFrame.has(s.data.id)) {
+      labeledTopicsThisFrame.add(s.data.id);
+      const shortTitle = String(s.data.title || '').split('—')[0].trim();
+      const scr = isStudentMode && (s.data.id in studentBest) ? ` · ${studentBest[s.data.id]}%` : '';
+      const tag = `${isSupernova ? '✦' : isBrillante ? '★' : '◐'} ${shortTitle}${scr}`;
+      ctx.save();
+      ctx.globalAlpha = 0.94 * lerp(1, 0.35, dawn);
+      ctx.font = `600 ${10.5/cam.z}px 'IBM Plex Mono',monospace`;
+      ctx.textAlign = 'center';
+      ctx.shadowColor = 'rgba(3,7,15,0.96)';
+      ctx.shadowBlur = 8 / cam.z;
+      ctx.fillStyle = isSupernova ? '#FFE082' : isBrillante ? '#7CF5E4' : '#F8C291';
+      ctx.fillText(tag, s.wx, s.wy - Math.max(coreR + 9/cam.z, 13/cam.z));
+      ctx.restore();
+    }
   }
+  ctx.save();
   ctx.textAlign = 'center';
+  ctx.shadowColor = 'rgba(3,7,16,0.96)';
+  ctx.shadowBlur = 10 / cam.z;
   try{ ctx.letterSpacing = '6px'; }catch(e){}
   for(const sk of SKILLS){
     if(!sk.path || !sk.path.length) continue;
-    const topY = Math.max.apply(null, sk.path.map(s=>s.wy)) + 58;
+    const topY = Math.max.apply(null, sk.path.map(s=>s.wy)) + 56;
     const isOn = activeSkill && activeSkill.key===sk.key;
-    ctx.globalAlpha = (isOn ? 1 : activeSkill ? .22 : .62) * lerp(1,.12,dawn);
-    ctx.font = `500 ${15/cam.z}px 'IBM Plex Mono',monospace`;
+    ctx.globalAlpha = (isOn ? 1 : activeSkill ? .26 : .88) * lerp(1,.16,dawn);
+    ctx.font = `600 ${15/cam.z}px 'IBM Plex Mono',monospace`;
     ctx.fillStyle = sk.hue;
     ctx.fillText(sk.label.toUpperCase(), sk.cx, topY);
-    ctx.globalAlpha *= .8;
-    ctx.font = `400 ${10.5/cam.z}px 'IBM Plex Mono',monospace`;
-    ctx.fillText(sk.count + ' STARS', sk.cx, topY + 20/cam.z);
+
+    let litInSkill = 0;
+    for (const stStar of sk.path) {
+      const stS = getStarState(stStar.data.id);
+      if (stS === 'supernova' || stS === 'brillante') litInSkill++;
+    }
+    ctx.globalAlpha *= .88;
+    ctx.font = `500 ${10.5/cam.z}px 'IBM Plex Mono',monospace`;
+    if (litInSkill > 0) {
+      ctx.fillStyle = '#F2C14E';
+      ctx.fillText(`★ ${litInSkill} / ${sk.count} LIT`, sk.cx, topY + 20/cam.z);
+    } else {
+      ctx.fillStyle = sk.hue;
+      ctx.fillText(sk.count + ' STARS', sk.cx, topY + 20/cam.z);
+    }
   }
   try{ ctx.letterSpacing = '0px'; }catch(e){}
+  ctx.restore();
 
   ctx.restore();
   ctx.globalAlpha = 1;
@@ -710,7 +869,14 @@ function frame(now){
       else statusTxt = ' · <span style="color:var(--muted);">○ Not attempted</span>';
       tip.innerHTML = `<b>✦</b> ${hovered.data.title} · ${hovered.data.level}${statusTxt}`;
     } else {
-      tip.innerHTML = `<b>✦</b> ${hovered.data.title} · ${hovered.data.level}`;
+      let localTag = '';
+      if (window.EAAuroraMethod) {
+        const lp = window.EAAuroraMethod.getTopicProgress(hovered.data.id);
+        if (lp.supernova) localTag = ' · <span style="color:var(--gold);">✦ SUPERNOVA 5/5</span>';
+        else if (lp.lit) localTag = ` · <span style="color:var(--teal);">★ LIT ${lp.completedCount}/5</span>`;
+        else if (lp.completedCount > 0) localTag = ` · <span style="color:var(--gold);">◐ IN PROGRESS ${lp.completedCount}/5</span>`;
+      }
+      tip.innerHTML = `<b>✦</b> ${hovered.data.title} · ${hovered.data.level}${localTag}`;
     }
   } else {
     cv.style.cursor = selected ? 'default' : (drag ? 'grabbing' : 'grab');
@@ -762,7 +928,7 @@ async function initStudentMode() {
         return;
       }
       e.preventDefault();
-      const input = prompt('Ingresa tu código o link personal de estudiante proporcionado por el profesor Felipe:');
+      const input = prompt('Enter your personal student code or link provided by your teacher:');
       if (input) {
         let clean = input.trim();
         if (clean.includes('t=')) {
@@ -785,17 +951,14 @@ async function initStudentMode() {
   if (!token) return;
   token = decodeURIComponent(token).trim();
   if (TOKEN_ALIASES[token]) token = TOKEN_ALIASES[token];
-  if (token.startsWith('T') && token.length > 20) {
-    token = token.replace(/^T/, '').replace(/2$/, '');
-  }
   studentToken = token;
   try { localStorage.setItem('ea_student_token', studentToken); } catch(e){}
   isStudentMode = true;
 
   if (backAulaBtn) {
     backAulaBtn.href = `${ROOT_PREFIX}aula/estudiante.html?t=${encodeURIComponent(studentToken)}`;
-    backAulaBtn.innerHTML = `👤 Mi Link Personal`;
-    backAulaBtn.title = `Ir a tu portal y link personal de estudiante`;
+    backAulaBtn.innerHTML = `👤 My Personal Link`;
+    backAulaBtn.title = `Go to your personal student portal and link`;
     backAulaBtn.style.display = 'inline-block';
   }
 
@@ -979,8 +1142,8 @@ function applyStudentUI() {
   const backAulaBtn = $('btn-back-aula');
   if (backAulaBtn) {
     backAulaBtn.href = `${ROOT_PREFIX}aula/estudiante.html?t=${encodeURIComponent(studentToken)}`;
-    backAulaBtn.innerHTML = `👤 Mi Link Personal`;
-    backAulaBtn.title = `Ir al portal personal de ${studentData.nombre || 'estudiante'}`;
+    backAulaBtn.innerHTML = `👤 My Personal Link`;
+    backAulaBtn.title = `Go to ${studentData.nombre || 'student'}'s personal portal`;
     backAulaBtn.style.display = 'inline-block';
   }
 
@@ -1015,7 +1178,7 @@ function applyStudentUI() {
   $('btn-ignite').textContent = `✨ ${firstName}'s Galaxy`;
   $('btn-ignite').onclick = () => {
     setAurora('celebrando');
-    say(`<b>${firstName}'s Mastery Sky:</b><br>✦ <b>${supernovas}</b> Supernovas (≥85%)<br>★ <b>${brillantes}</b> Proficient (75–84%)<br>⟳ <b>${tenues}</b> In Progress<br>◎ <b>${pendingCount}</b> Pending Quests<br><br><a href="${ROOT_PREFIX}aula/estudiante.html?t=${encodeURIComponent(studentToken)}" style="color:var(--gold); text-decoration:underline; font-weight:600;">👤 Ir a Mi Link Personal</a>`);
+    say(`<b>${firstName}'s Mastery Sky:</b><br>✦ <b>${supernovas}</b> Supernovas (≥85%)<br>★ <b>${brillantes}</b> Proficient (75–84%)<br>⟳ <b>${tenues}</b> In Progress<br>◎ <b>${pendingCount}</b> Pending Quests<br><br><a href="${ROOT_PREFIX}aula/estudiante.html?t=${encodeURIComponent(studentToken)}" style="color:var(--gold); text-decoration:underline; font-weight:600;">👤 Go to My Personal Link</a>`);
   };
 }
 

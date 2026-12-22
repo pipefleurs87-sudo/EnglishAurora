@@ -69,7 +69,7 @@
       return;
     }
     var s = document.createElement('script');
-    s.src = '../js/ea-aurora-method.js';
+    s.src = '../js/ea-aurora-method.js?v=20261222';
     s.async = true;
     s.onload = function () {
       if (window.EAAuroraMethod) window.EAAuroraMethod.mount({ topicId: D.id, basePath: '../' });

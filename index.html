@@ -12,10 +12,10 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>English Aurora — Your Sky of English | 88 Stars & CEFR Curriculum</title>
-<meta name="description" content="Explore English Aurora: an interactive 2.5D grammar universe. 88 complete sequences from A1 to C1 with diagnostic challenges, native audio, printable worksheets, and arcade missions.">
+<title>English Aurora — Your Sky of English | 89 Stars & CEFR Curriculum</title>
+<meta name="description" content="Explore English Aurora: an interactive 2.5D grammar universe. 89 complete sequences from A1 to C1 with diagnostic challenges, native audio, printable worksheets, and arcade missions.">
 <meta name="keywords" content="English grammar exercises, ESL worksheets, irregular verbs, A1 A2 B1 B2 C1 English, learning English, English Aurora">
-<meta property="og:title" content="English Aurora — Your Sky of English | 88 Stars & CEFR Curriculum">
+<meta property="og:title" content="English Aurora — Your Sky of English | 89 Stars & CEFR Curriculum">
 <meta property="og:description" content="Complete English exercise sequences by CEFR level — grammar, listening and reading. Guided by Aurora.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://pipefleurs87-sudo.github.io/EnglishAurora/og-image.png">
@@ -46,7 +46,7 @@
       "@type": "EducationalOccupationalProgram",
       "name": "English Aurora CEFR Curriculum",
       "url": "https://pipefleurs87-sudo.github.io/EnglishAurora/",
-      "description": "88 complete English sequences from A1 to C1: lesson, practice, video, and printable worksheet for each topic.",
+      "description": "89 complete English sequences from A1 to C1: lesson, practice, video, and printable worksheet for each topic.",
       "educationalProgramMode": "online",
       "inLanguage": "en",
       "isAccessibleForFree": true
@@ -85,26 +85,28 @@ body{font-family:var(--serif);background:var(--ink);color:var(--paper)}
 #sky{position:fixed;inset:0;display:block;cursor:crosshair}
 
 /* ---------- top HUD ---------- */
-.hud{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;
-  justify-content:space-between;padding:18px 26px;pointer-events:none;gap:14px;
+.hud{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:flex-start;
+  justify-content:space-between;padding:12px 22px;pointer-events:none;gap:12px;
+  background:linear-gradient(180deg,rgba(6,10,20,.82) 0%,rgba(6,10,20,.38) 72%,rgba(6,10,20,0) 100%);
   transition:opacity .8s var(--e-fluid)}
 .hud > *{pointer-events:auto}
-.brand{font-family:var(--title);font-weight:700;font-size:22px;letter-spacing:.16em;color:var(--gold);
-  text-shadow:0 0 24px rgba(242,193,78,.45); text-decoration:none; display:inline-block;}
+.brand{font-family:var(--title);font-weight:700;font-size:21px;letter-spacing:.16em;color:var(--gold);
+  text-shadow:0 0 24px rgba(242,193,78,.45); text-decoration:none; display:inline-block; white-space:nowrap;}
 .brand em{font-style:normal;color:var(--teal);text-shadow:0 0 24px rgba(45,212,191,.5)}
-.tagline{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--muted);margin-top:3px}
-.hud-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.esencia{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gold);
-  border:1px solid rgba(242,193,78,.4);border-radius:6px;padding:8px 12px;
-  background:rgba(242,193,78,.06)}
+.tagline{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin-top:2px}
+.hud-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 290px);transition:opacity .4s var(--e-fluid),transform .4s var(--e-fluid)}
+body.zoomed .hud-right{opacity:0;pointer-events:none;transform:translateY(-8px)}
+.esencia{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gold);
+  border:1px solid rgba(242,193,78,.4);border-radius:6px;padding:6px 10px;
+  background:rgba(242,193,78,.06);white-space:nowrap}
 
 /* ---------- Instant Star Search ---------- */
 .star-search-wrap{position:relative;display:inline-flex;align-items:center}
 #star-search{
-  font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--paper);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--paper);
   background:rgba(10,16,28,.75);border:1px solid var(--teal-dim);border-radius:6px;
-  padding:8px 12px;width:190px;outline:none;backdrop-filter:blur(8px);
+  padding:6px 11px;width:175px;outline:none;backdrop-filter:blur(8px);
   transition:all .25s var(--e-fluid);
 }
 #star-search::placeholder{color:rgba(139,153,174,.8)}
@@ -133,10 +135,10 @@ body{font-family:var(--serif);background:var(--ink);color:var(--paper)}
 .sr-empty{font-family:var(--mono);font-size:11px;color:var(--muted);padding:10px 12px;text-align:center}
 
 /* ---------- teal HUD buttons ---------- */
-.btn-hud{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--teal);background:rgba(45,212,191,.05);border:1px solid var(--teal-dim);
-  border-radius:6px;padding:8px 14px;cursor:pointer;position:relative;overflow:hidden;
-  transition:all .35s var(--e-fluid);text-decoration:none;display:inline-block}
+.btn-hud{font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--teal);background:rgba(10,16,28,.65);border:1px solid var(--teal-dim);
+  border-radius:6px;padding:6px 11px;cursor:pointer;position:relative;overflow:hidden;
+  transition:all .35s var(--e-fluid);text-decoration:none;display:inline-block;white-space:nowrap}
 .btn-hud::after{content:'';position:absolute;top:0;left:-80%;width:60%;height:100%;
   background:linear-gradient(100deg,transparent,rgba(45,212,191,.22),transparent);
   transition:left .5s var(--e-fluid)}
@@ -149,19 +151,43 @@ body{font-family:var(--serif);background:var(--ink);color:var(--paper)}
 .btn-hud.gold::after{background:linear-gradient(100deg,transparent,rgba(242,193,78,.22),transparent)}
 
 /* ---------- floating title ---------- */
-.hero{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);z-index:5;text-align:center;
-  pointer-events:none;transition:opacity 1s var(--e-fluid),transform 1.2s var(--e-fluid)}
-.hero h1{font-family:var(--title);font-weight:700;font-size:clamp(28px,4vw,48px);line-height:1.18;
-  letter-spacing:.04em;text-shadow:0 2px 40px rgba(10,16,28,.9)}
+.hero{position:fixed;left:50%;top:clamp(112px,15.5vh,152px);transform:translateX(-50%);z-index:5;text-align:center;
+  width:min(780px,90vw);pointer-events:none;transition:opacity 1s var(--e-fluid),transform 1.2s var(--e-fluid)}
+.hero h1{font-family:var(--title);font-weight:700;font-size:clamp(22px,2.85vw,38px);line-height:1.16;
+  letter-spacing:.04em;text-shadow:0 2px 32px rgba(4,8,16,.96)}
 .hero h1 em{font-style:normal;background:linear-gradient(92deg,#8B6CFF,var(--teal) 55%,var(--gold));
   -webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:16.5px;color:var(--muted);margin-top:12px}
-.hero .hint{font-size:18px;color:var(--teal);margin-top:18px;font-style:italic;
+.hero p{font-size:15px;color:#B5C2D4;margin-top:7px;text-shadow:0 1px 16px rgba(4,8,16,.95)}
+.hero .hint{font-size:15.5px;color:var(--teal);margin-top:9px;font-style:italic;
   text-shadow:0 0 18px rgba(45,212,191,.5);animation:breathe 3.2s ease-in-out infinite}
+.hero-cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;pointer-events:auto}
+.hero-cta{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;padding:8px 16px;border-radius:999px;transition:all .25s var(--e-fluid);backdrop-filter:blur(8px)}
+.hero-cta.primary{background:linear-gradient(135deg,var(--gold),#E0AC2B);color:#0A101C;box-shadow:0 6px 24px rgba(242,193,78,.35)}
+.hero-cta.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(242,193,78,.5)}
+.hero-cta.secondary{background:rgba(10,16,28,.78);color:var(--teal);border:1px solid var(--teal-dim)}
+.hero-cta.secondary:hover{border-color:var(--teal);background:rgba(45,212,191,.14);transform:translateY(-2px)}
+body.zoomed .hero-cta-row{pointer-events:none}
+.p-aurora-route{margin:0 0 16px;padding:11px 13px;border-radius:10px;background:rgba(15,76,92,.07);border:1px solid rgba(15,76,92,.2)}
+.p-ar-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#0F4C5C;margin-bottom:8px;font-weight:700}
+.p-ar-steps{display:flex;flex-wrap:wrap;gap:5px}
+.p-ar-pill{font-family:var(--mono);font-size:10px;padding:4px 8px;border-radius:999px;text-decoration:none;border:1px solid rgba(15,76,92,.22);color:#4A5D63;background:#fff;transition:.15s}
+.p-ar-pill:hover{border-color:#0F4C5C;color:#0F4C5C}
+.p-ar-pill.done{background:#E6F5EE;border-color:#2F7D4F;color:#2F7D4F;font-weight:700}
+.p-ar-pill.next{background:#1B2A41;border-color:#1B2A41;color:#F2C14E;font-weight:700}
 @keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
-body.zoomed .hero, body.zoomed .hud .tagline{opacity:0;transform:translate(-50%,-58%)}
-body.student-mode #hero-title{display:none!important}
-body.student-mode .hero{top:20%}
+body.zoomed .hero, body.zoomed .hud .tagline{opacity:0;transform:translate(-50%,-18px);pointer-events:none}
+body.student-mode #hero-title,
+body.student-mode .hero .hint,
+body.student-mode .hero-cta-row{display:none!important}
+body.student-mode .hero{top:clamp(94px,12.5vh,118px)}
+body.student-mode #hero-sub{
+  display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
+  margin-top:0;padding:6px 16px;border-radius:999px;
+  background:rgba(7,12,22,.82);border:1px solid rgba(242,193,78,.36);
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--paper);
+  backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.45);
+}
 
 /* ---------- star tooltip ---------- */
 .tip{position:fixed;z-index:12;pointer-events:none;font-family:var(--mono);font-size:11.5px;
@@ -171,31 +197,32 @@ body.student-mode .hero{top:20%}
 .tip b{color:var(--teal)}
 
 /* ---------- Aurora: the guide ---------- */
-.aurora{position:fixed;left:26px;bottom:0;z-index:11;display:flex;align-items:flex-end;gap:0;
+.aurora{position:fixed;left:14px;bottom:8px;z-index:11;display:flex;align-items:flex-end;gap:0;pointer-events:none;
   transition:transform 1s var(--e-fluid),opacity .8s var(--e-fluid);transform-origin:bottom left}
-.aurora img{transition:opacity .38s ease;height:min(38vh,340px);filter:drop-shadow(0 0 34px rgba(45,212,191,.28));
-  animation:floaty 5.5s ease-in-out infinite}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.bubble{position:relative;margin:0 0 190px -34px;max-width:290px;
-  background:rgba(13,22,34,.82);border:1px solid rgba(45,212,191,.3);border-radius:14px;
-  padding:14px 17px;font-size:15px;line-height:1.5;color:var(--paper);
-  backdrop-filter:blur(10px);box-shadow:0 14px 44px rgba(0,0,0,.45);
-  opacity:0;transform:translateY(10px);transition:opacity .6s var(--e-fluid),transform .6s var(--e-fluid)}
+.aurora img{transition:opacity .38s ease;height:min(21vh,172px);filter:drop-shadow(0 0 26px rgba(45,212,191,.26));
+  animation:floaty 5.5s ease-in-out infinite;pointer-events:auto;cursor:pointer}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.bubble{position:relative;margin:0 0 14px -10px;max-width:240px;pointer-events:auto;
+  background:rgba(10,17,28,.88);border:1px solid rgba(45,212,191,.32);border-radius:12px;
+  padding:10px 13px;font-size:13px;line-height:1.42;color:var(--paper);
+  backdrop-filter:blur(10px);box-shadow:0 12px 34px rgba(0,0,0,.5);
+  opacity:0;transform:translateY(10px);transition:opacity .45s var(--e-fluid),transform .45s var(--e-fluid)}
 .bubble.show{opacity:1;transform:translateY(0)}
-.bubble::before{content:'';position:absolute;left:-8px;bottom:26px;width:16px;height:16px;
-  background:inherit;border-left:1px solid rgba(45,212,191,.3);border-bottom:1px solid rgba(45,212,191,.3);
+.bubble.minimized{opacity:0!important;pointer-events:none!important;transform:translateY(8px)!important}
+.bubble::before{content:'';position:absolute;left:-7px;bottom:18px;width:13px;height:13px;
+  background:inherit;border-left:1px solid rgba(45,212,191,.32);border-bottom:1px solid rgba(45,212,191,.32);
   transform:rotate(45deg)}
 .bubble b{color:var(--teal)}
-.bubble .who{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-body.zoomed .aurora{transform:scale(.68)}
+.bubble .who{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+body.zoomed .aurora{transform:scale(.76)}
 
 /* ---------- topic panel ---------- */
-.panel{position:fixed;top:0;right:0;bottom:0;width:min(430px,92vw);z-index:9;
-  background:linear-gradient(200deg,rgba(244,247,248,.97),rgba(228,238,240,.97));
-  color:#12333B;padding:64px 34px 34px;box-shadow:-30px 0 80px rgba(0,0,0,.45);
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(430px,92vw);z-index:25;
+  background:linear-gradient(200deg,rgba(244,247,248,.98),rgba(228,238,240,.98));
+  color:#12333B;padding:56px 32px 28px;box-shadow:-30px 0 80px rgba(0,0,0,.45);
   transform:translateX(105%);transition:transform 1s var(--e-fluid);
-  display:flex;flex-direction:column}
+  display:flex;flex-direction:column;overflow-y:auto}
 body.zoomed .panel{transform:translateX(0)}
 .panel .p-area{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#1F6A72}
 .panel h2{font-family:var(--title);font-weight:700;font-size:26px;line-height:1.2;margin:10px 0 8px}
@@ -256,6 +283,21 @@ body.zoomed .levels-rail{opacity:0;pointer-events:none;transform:translateY(-50%
 .level-item.on{color:#fff;border-color:rgba(242,193,78,.45);border-right-color:var(--gold);
   background:rgba(242,193,78,.07);box-shadow:0 0 18px rgba(242,193,78,.2);
   text-shadow:0 0 10px rgba(242,193,78,.7)}
+@media (max-width:1320px){
+  .aurora{left:10px;bottom:8px}
+  .aurora img{height:min(19vh,148px)}
+  .bubble{margin:0 0 12px -8px;max-width:215px;font-size:12.5px;padding:9px 12px}
+  .skills-bar{left:auto;right:24px;transform:none;width:min(740px,calc(100vw - 240px))}
+  body.zoomed .skills-bar{transform:translateY(24px)}
+}
+@media (max-width:760px){
+  .hud-right{max-width:calc(100vw - 160px)}
+  .aurora{bottom:84px;left:8px}
+  .aurora img{height:min(16vh,125px)}
+  .bubble{margin:0 0 10px -8px;max-width:190px;font-size:12px;padding:8px 11px}
+  .skills-bar{left:50%;right:auto;transform:translateX(-50%);width:94vw}
+  body.zoomed .skills-bar{transform:translateX(-50%) translateY(24px)}
+}
 @media (max-width:640px){
   .levels-rail{display:none}
   .hud{padding:10px 14px;}
@@ -273,7 +315,7 @@ body.zoomed .levels-rail{opacity:0;pointer-events:none;transform:translateY(-50%
 <div class="hud">
   <div>
     <a href="index.html" class="brand">ENGLISH <em>AURORA</em></a>
-    <div class="tagline" id="hud-tagline">88 stars · A1 → C1 · the arcane academy of English</div>
+    <div class="tagline" id="hud-tagline">89 stars · A1 → C1 · the arcane academy of English</div>
   </div>
   <div class="hud-right">
     <div class="esencia" id="esencia">✦ 0 ESSENCE</div>
@@ -286,8 +328,9 @@ body.zoomed .levels-rail{opacity:0;pointer-events:none;transform:translateY(-50%
     <a class="btn-hud" id="btn-contrasts" href="contrastes-gramaticales.html">⚔️ Grammar Battles</a>
     <a class="btn-hud gold" id="btn-cambridge" href="cambridge-preparation.html">🎓 Cambridge</a>
     <a class="btn-hud" id="btn-worksheets" href="herramientas/fichas-imprimibles.html">📄 PDF Worksheets</a>
+    <a class="btn-hud" id="btn-repaso" href="herramientas/repaso.html" title="Smart review of your top mistakes">⚡ Review</a>
     <a class="btn-hud" id="btn-curriculum" href="curriculum.html">📜 Curriculum</a>
-    <a class="btn-hud gold" id="btn-back-aula" href="aula/estudiante.html" title="Ir a mi link personal de estudiante">👤 Mi Link Personal</a>
+    <a class="btn-hud gold" id="btn-back-aula" href="aula/estudiante.html" title="Go to my personal student link">👤 My Personal Link</a>
     <a class="btn-hud gold" id="btn-teacher-hub" href="herramientas/teacher-hub.html" title="Access Teacher's Hub & Live Classroom">🔭 Teacher's Hub</a>
     <button class="btn-hud gold" id="btn-ignite">✨ My galaxy</button>
   </div>
@@ -295,8 +338,12 @@ body.zoomed .levels-rail{opacity:0;pointer-events:none;transform:translateY(-50%
 
 <div class="hero" id="hero">
   <h1 id="hero-title">Your English is a sky.<br><em>Every star, a lesson mastered.</em></h1>
-  <p id="hero-sub">Complete sequences — diagnosis → rule → practice → listening → reading → test.</p>
+  <p id="hero-sub">The Aurora Method — 1. Understand → 2. Practice → 3. Pronounce → 4. Play → 5. Pass.</p>
   <p class="hint">drift toward a star ✦</p>
+  <div class="hero-cta-row">
+    <a class="hero-cta primary" href="herramientas/placement.html">✦ Where do I start? 3-min Test →</a>
+    <a class="hero-cta secondary" href="herramientas/repaso.html">⚡ Review my mistakes</a>
+  </div>
 </div>
 
 <div class="tip" id="tip"></div>
@@ -321,6 +368,7 @@ body.zoomed .levels-rail{opacity:0;pointer-events:none;transform:translateY(-50%
     <div id="p-student-pend" style="display:none; margin-top:6px; font-family:var(--mono); font-size:10.5px; color:#B45309; background:rgba(242,193,78,.2); padding:4px 8px; border-radius:4px;">📌 Assigned Quest by Felipe</div>
   </div>
 
+  <div id="p-aurora-route" class="p-aurora-route"></div>
   <p class="p-desc">A complete mini-lesson, not a loose worksheet: you start with the diagnostic contrast trap, learn the rule, practice across three cognitive stages, and close with listening, reading and a test.</p>
   <div class="p-chips" id="p-chips"></div>
   <div class="p-waves-label">Wave — same structure, new vocabulary</div>
@@ -359,7 +407,7 @@ body.zoomed .levels-rail{opacity:0;pointer-events:none;transform:translateY(-50%
     <li><a href="herramientas/la-ola.html">La Ola — B2 Grammar Narrative Contrasts</a></li>
     <li><a href="herramientas/teacher-hub.html">Teacher's Hub & Live Classroom Telemetry</a></li>
   </ul>
-  <h3>All 88 CEFR Lesson, Practice, Worksheet & Assessment Sequences</h3>
+  <h3>All 89 CEFR Lesson, Practice, Worksheet & Assessment Sequences</h3>
   <ul>
     <li><a href="leccion/a1-adjectives-people-things-01.html">A1: Adjectives — Describing People &amp; Things — Lesson</a> · <a href="leccion/a1-adjectives-people-things-01-wave-b.html">A1: Adjectives — Describing People &amp; Things — Wave B Masterclass & Printable PDF Worksheet</a> · <a href="preview/a1-adjectives-people-things-01.html">A1: Adjectives — Describing People &amp; Things — Interactive Practice</a> · <a href="evaluacion/a1-adjectives-people-things-01.html">A1: Adjectives — Describing People &amp; Things — Assessment Test</a> · <a href="juegos/a1-adjectives-people-things-01.html">A1: Adjectives — Describing People &amp; Things — Vocabulary Game</a></li>
     <li><a href="leccion/a1-articles-01.html">A1: Articles — a / an / the — Lesson</a> · <a href="leccion/a1-articles-01-wave-b.html">A1: Articles — a / an / the — Wave B Masterclass & Printable PDF Worksheet</a> · <a href="preview/a1-articles-01.html">A1: Articles — a / an / the — Interactive Practice</a> · <a href="evaluacion/a1-articles-01.html">A1: Articles — a / an / the — Assessment Test</a> · <a href="juegos/a1-articles-01.html">A1: Articles — a / an / the — Vocabulary Game</a></li>
@@ -462,6 +510,7 @@ body.zoomed .levels-rail{opacity:0;pointer-events:none;transform:translateY(-50%
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="aula/config.js"></script>
 <script src="js/data.js"></script>
-<script src="js/landing.js?v=20261017"></script>
+<script src="js/ea-aurora-method.js?v=20261222"></script>
+<script src="js/landing.js?v=20261222"></script>
 </body>
 </html>
