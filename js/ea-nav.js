@@ -40,21 +40,42 @@
       modos.push([isEs ? '🎮 Juegos' : '🎮 Games', '../juegos/']);
     }
 
+    var urlTok = '';
+    try {
+      var qp = new URLSearchParams(window.location.search || '');
+      urlTok = qp.get('t') || qp.get('token') || '';
+    } catch (_) {}
+    function withTok(u) {
+      if (!urlTok || !u || u.charAt(0) === '#') return u;
+      if (/[?&]t=/.test(u)) return u;
+      return u + (u.indexOf('?') === -1 ? '?' : '&') + 't=' + encodeURIComponent(urlTok);
+    }
+
     modos.forEach(function (m) {
       var destino = m[1] + D.id + '.html';
-      if (mb.querySelector('a[href="' + destino + '"]')) return;
+      if (mb.querySelector('a[href^="' + destino + '"]')) return;
       var a = document.createElement('a');
       a.textContent = m[0];
-      a.href = destino;
+      a.href = withTok(destino);
       mb.appendChild(a);
     });
 
     if (!isEs && !mb.querySelector('a[href*="pronunciacion.html"]')) {
       var labA = document.createElement('a');
       labA.textContent = '🎙️ Pronunciation Lab';
-      labA.href = '../pronunciacion.html?tema=' + encodeURIComponent(D.id);
+      labA.href = withTok('../pronunciacion.html?tema=' + encodeURIComponent(D.id));
       labA.className = 'ea-pdf-mode';
       mb.appendChild(labA);
+    }
+
+    if (urlTok) {
+      var allLinks = mb.querySelectorAll('a[href]');
+      for (var k = 0; k < allLinks.length; k++) {
+        var curHref = allLinks[k].getAttribute('href');
+        if (curHref && curHref.charAt(0) !== '#') {
+          allLinks[k].setAttribute('href', withTok(curHref));
+        }
+      }
     }
 
     wirePdfDownload(D, mb, isEs);
@@ -69,7 +90,7 @@
       return;
     }
     var s = document.createElement('script');
-    s.src = '../js/ea-aurora-method.js?v=20261222';
+    s.src = '../js/ea-aurora-method.js?v=20261222b';
     s.async = true;
     s.onload = function () {
       if (window.EAAuroraMethod) window.EAAuroraMethod.mount({ topicId: D.id, basePath: '../' });

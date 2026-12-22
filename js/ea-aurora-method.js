@@ -262,12 +262,18 @@
     var base = opts.basePath !== undefined ? opts.basePath : '../';
     var isDeck = !!document.querySelector('.deck');
     var isExam = /\/evaluacion\//i.test(window.location.pathname || '');
+    var studentTok = '';
     var studentQuery = '';
     try {
       var sp = new URLSearchParams(window.location.search || '');
-      var tok = sp.get('t') || sp.get('token');
-      if (tok) studentQuery = '?t=' + encodeURIComponent(tok);
+      studentTok = sp.get('t') || sp.get('token') || '';
+      if (studentTok) studentQuery = '?t=' + encodeURIComponent(studentTok);
     } catch (_) {}
+    function withTok(u) {
+      if (!studentTok || !u) return u;
+      if (/[?&]t=/.test(u)) return u;
+      return u + (u.indexOf('?') === -1 ? '?' : '&') + 't=' + encodeURIComponent(studentTok);
+    }
 
     injectStyles();
 
@@ -304,7 +310,7 @@
         var isDone = !!prog.done[st.key];
         var isCur = st.key === currentStep;
         a.className = 'ea-am-step' + (isDone ? ' done' : '') + (isCur ? ' current' : '');
-        a.href = st.url(topicId, base);
+        a.href = withTok(st.url(topicId, base));
         a.textContent = (isDone ? '✓ ' : (st.num + '. ')) + st.labelEn;
         a.title = st.descEn;
         if (st.key === 'juega') {
@@ -340,8 +346,8 @@
             '<p class="ea-am-next-desc">' + nextStep.descEn + '</p>' +
           '</div>' +
           '<div class="ea-am-next-actions">' +
-            '<a class="ea-am-cta" href="' + nextStep.url(topicId, base) + '">' + nextStep.icon + ' ' + nextStep.num + '. ' + nextStep.labelEn + ' →</a>' +
-            '<a class="ea-am-cta ghost" href="' + base + 'herramientas/repaso.html">⚡ Review mistakes</a>' +
+            '<a class="ea-am-cta" href="' + withTok(nextStep.url(topicId, base)) + '">' + nextStep.icon + ' ' + nextStep.num + '. ' + nextStep.labelEn + ' →</a>' +
+            '<a class="ea-am-cta ghost" href="' + withTok(base + 'herramientas/repaso.html') + '">⚡ Review mistakes</a>' +
           '</div>';
         if (nextStep.key === 'juega') {
           var cta = nextEl.querySelector('.ea-am-cta');
