@@ -87,6 +87,44 @@
   .inline-chip-prompt{font-family:var(--serif);font-size:clamp(24px,3.6vw,48px);line-height:1.3;margin-bottom:2vh}
   .inline-chip-badge{background:rgba(201,150,47,.2);border:1px solid var(--gold);color:var(--ink);padding:0 .35em;border-radius:6px;font-family:var(--mono);font-size:.85em}
   .inline-chip-badge.ans{background:rgba(47,125,79,.18);border-color:#2f7d4f;color:#2f7d4f;font-weight:700}
+  /* --- Structured Concept Blocks, Combination Matrix & Visual Condition Cards --- */
+  .bcols{display:grid;gap:1.6vw;margin-top:2vh}
+  .bcol{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:2vh 1.6vw;display:flex;flex-direction:column;gap:1vh}
+  .bcol.pos{border-top:5px solid #2f7d4f}.bcol.neu{border-top:5px solid var(--gold)}.bcol.neg{border-top:5px solid var(--red)}
+  .bcol.for{border-top:5px solid var(--teal)}.bcol.inf{border-top:5px solid var(--gold)}
+  .bcol-tag{font-family:var(--mono);font-size:clamp(11px,1.25vw,15px);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+  .bcol.pos .bcol-tag{color:#2f7d4f}.bcol.neu .bcol-tag{color:#9a7418}.bcol.neg .bcol-tag{color:var(--red)}
+  .bcol-item{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:.55vh 0;border-bottom:1px dashed var(--line);font-family:var(--serif);font-size:clamp(16px,2vw,26px);font-weight:600}
+  .bcol-item:last-child{border-bottom:none}
+  .bcol-note{font-family:var(--mono);font-size:clamp(10px,1.05vw,13px);font-weight:400;color:var(--muted)}
+  .combo-strip{margin-top:2vh;background:#fff;border-left:5px solid var(--gold);border-radius:10px;padding:1.4vh 1.8vw;font-family:var(--serif);font-size:clamp(17px,2.1vw,27px)}
+  .gmat-wrap{display:flex;flex-direction:column;gap:1.6vh;margin-top:1vh}
+  .gmat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw}
+  .gmat-col{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.2vh 1vw;display:flex;flex-direction:column;gap:.7vh}
+  .gmat-hd{font-family:var(--mono);font-size:clamp(10px,1.1vw,13px);letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:600;padding-bottom:.5vh;border-bottom:1px solid var(--line)}
+  .gmat-chip{text-align:left;font-family:var(--serif);font-size:clamp(13px,1.45vw,19px);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:.6vh .8vw;cursor:pointer;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:6px;transition:.12s}
+  .gmat-chip:hover{border-color:var(--teal)}
+  .gmat-chip.active{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+  .gmat-chip .reg{font-family:var(--mono);font-size:clamp(9px,.9vw,11px);text-transform:uppercase;opacity:.75}
+  .gmat-stage{background:var(--ink);color:var(--paper);border-radius:14px;padding:1.8vh 2vw;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.4vh}
+  .gmat-lines{display:flex;flex-direction:column;gap:.6vh;font-family:var(--serif);font-size:clamp(17px,2.2vw,29px)}
+  .gmat-lines b{color:var(--gold);font-family:var(--mono);font-size:.65em;letter-spacing:.08em;text-transform:uppercase;margin-right:.5em}
+  .gmat-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .gmat-vibe{font-family:var(--mono);font-size:clamp(11px,1.15vw,14px);background:rgba(212,175,55,.18);border:1px solid var(--gold);color:var(--gold);padding:5px 11px;border-radius:999px}
+  .gmat-btn{font-family:var(--mono);font-size:clamp(11px,1.15vw,14px);font-weight:600;background:var(--gold);color:var(--ink);border:none;border-radius:8px;padding:7px 13px;cursor:pointer}
+  .gmat-btn.alt{background:transparent;color:var(--paper);border:1px solid rgba(255,255,255,.3)}
+  .cond-slide-card{display:flex;align-items:center;gap:2.2vw;background:#fff;border:2px solid var(--line);border-left:7px solid var(--gold);border-radius:16px;padding:2.2vh 2.4vw;margin-bottom:2vh}
+  .cond-emojis{font-size:clamp(42px,5.8vw,78px);line-height:1.05;flex-shrink:0}
+  .cond-body{display:flex;flex-direction:column;gap:.6vh}
+  .cond-kicker{font-family:var(--mono);font-size:clamp(11px,1.2vw,14px);letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:600}
+  .cond-scene{font-family:var(--serif);font-weight:700;font-size:clamp(22px,3.1vw,40px);color:var(--ink);line-height:1.15}
+  .cond-ask{font-family:var(--sans);font-size:clamp(15px,1.8vw,23px);color:var(--teal);margin-top:.4vh}
+  .cond-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1vw;margin-top:1vh}
+  .cond-choice-btn{text-align:left;font-family:var(--serif);font-size:clamp(16px,1.9vw,24px);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:1.4vh 1.5vw;cursor:pointer;color:var(--ink);transition:.15s}
+  .cond-choice-btn:hover{border-color:var(--ink)}
+  .cond-choice-btn.ok{background:#eef7f0;border-color:#2f7d4f;color:#1e4d31;font-weight:700}
+  .cond-choice-btn.bad{background:#faeeec;border-color:var(--red);color:var(--red)}
+  .cond-fb{font-family:var(--hand);font-size:clamp(22px,2.7vw,34px);min-height:1.3em;margin-top:1.2vh}
 </style>
 </head>
 <body>
@@ -134,6 +172,31 @@
     slides.push(`<div class="slide"><div class="kicker">${isEs ? 'La estructura' : 'The form'}${T.titulo?' · '+esc(T.titulo):''}</div><table class="ltab"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`);
   }
 
+  if(F.inicio && Array.isArray(F.inicio.bloques_leccion)){
+    F.inicio.bloques_leccion.forEach(bl=>{
+      const cols=Array.isArray(bl.columnas)?bl.columnas:[];
+      const colsHtml=cols.map(c=>{
+        const items=(c.items||[]).map(it=>`<div class="bcol-item"><span>${esc(it.expr||it)}</span>${it.nota?`<span class="bcol-note">${esc(it.nota)}</span>`:''}</div>`).join('');
+        return `<div class="bcol ${esc(c.estilo||'')}"><div class="bcol-tag">${esc(c.etiqueta||'')}</div>${items}</div>`;
+      }).join('');
+      const comboHtml=bl.combo_ejemplo?`<div class="combo-strip">${esc(bl.combo_ejemplo).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')}</div>`:'';
+      slides.push(`<div class="slide"><div class="kicker">${esc(bl.kicker||'Step by step')}</div><h2>${esc(bl.titulo||'')}</h2>${bl.subtitulo?`<div class="lead" style="font-size:clamp(18px,2.2vw,28px);margin-top:-1.5vh;margin-bottom:1vh;color:var(--muted)">${esc(bl.subtitulo)}</div>`:''}<div class="bcols" style="grid-template-columns:repeat(${Math.max(1,cols.length)},1fr)">${colsHtml}</div>${comboHtml}</div>`);
+    });
+  }
+
+  if(F.inicio && F.inicio.matriz_combinaciones){
+    const M=F.inicio.matriz_combinaciones;
+    const renderCol=(key,title,arr)=>`<div class="gmat-col" data-col="${key}"><div class="gmat-hd">${esc(title)}</div>${(arr||[]).map((it,idx)=>`<button type="button" class="gmat-chip${idx===0?' active':''}" data-col="${key}" data-idx="${idx}" data-text="${esc(it.texto)}" data-reg="${esc(it.registro||'')}"><span>${esc(it.texto)}</span><span class="reg">${esc(it.etiqueta||it.registro||'')}</span></button>`).join('')}</div>`;
+    slides.push(`<div class="slide no-nav" id="gmat-slide"><div class="kicker">${esc(M.kicker||'Interactive Matrix · Build Your Combination')}</div><h2 style="margin-bottom:1vh;font-size:clamp(24px,3.4vw,42px)">${esc(M.titulo||'Mix & Match Social Openers')}</h2><div class="gmat-wrap"><div class="gmat-grid">${renderCol('g',M.col_saludo||'1. Greeting',M.saludos)}${renderCol('q',M.col_pregunta||'2. Greeting Question',M.preguntas)}${renderCol('a',M.col_respuesta||'3. Possible Answer',M.respuestas)}${renderCol('b',M.col_rebote||'4. Bounce-back',M.rebotes)}</div><div class="gmat-stage"><div class="gmat-lines"><div id="gmat-line-a"><b>You:</b> —</div><div id="gmat-line-b"><b>Friend:</b> —</div></div><div class="gmat-controls"><span class="gmat-vibe" id="gmat-vibe">🤝 Friendly Mix</span><button type="button" class="gmat-btn" id="gmat-speak">🔊 Listen</button><button type="button" class="gmat-btn alt" id="gmat-rand">🎲 Random Mix</button></div></div></div></div>`);
+  }
+
+  if(F.inicio && Array.isArray(F.inicio.retos_condicion) && F.inicio.retos_condicion.length){
+    F.inicio.retos_condicion.forEach((rc,idx)=>{
+      const opts=(rc.opciones||[]).map((o,oi)=>`<button type="button" class="cond-choice-btn" data-ok="${o.correcta?'1':'0'}" data-fb="${esc(o.feedback||'')}">${esc(o.texto)}</button>`).join('');
+      slides.push(`<div class="slide cond-challenge-slide"><div class="kicker">${esc(rc.kicker||('Condition Challenge '+(idx+1)+' · React to the Situation'))}</div><div class="cond-slide-card"><div class="cond-emojis">${esc(rc.emojis||'🎭')}</div><div class="cond-body"><div class="cond-kicker">${esc(rc.etiqueta||'Your Condition')}</div><div class="cond-scene">${esc(rc.escena||'')}</div><div class="cond-ask">💬 Friend asks: <b>“${esc(rc.pregunta||'How is it going?')}”</b></div></div></div><div class="lead" style="font-size:clamp(17px,2vw,25px);margin-bottom:1vh">${esc(rc.instruccion||'Say your answer out loud, then click the response that matches your condition:')}</div><div class="cond-choices">${opts}</div><div class="cond-fb"></div></div>`);
+    });
+  }
+
   if(F.inicio && F.inicio.vocab_warmup && Array.isArray(D.vocabulario) && D.vocabulario.length){
     balanced(D.vocabulario,8).forEach((grp,i)=>{
       const cards=grp.map(v=>{
@@ -166,15 +229,21 @@
   }
 
   const stageOf=t=>({multiple_choice:'reconocer',true_false:'reconocer',gap_fill:'manipular',unscramble:'manipular',correct_mistake:'manipular',transformation:'transformar',write_opposite:'transformar',short_answer_production:'producir',conjugation_table:'manipular',ser_estar_haber:'manipular',accent_choice:'manipular',banked_choice:'reconocer'}[t]||'practicar');
+  function condBannerHtml(ex){
+    if(!ex || !ex.condicion) return '';
+    const c=ex.condicion;
+    return `<div class="cond-slide-card" style="padding:1.4vh 1.8vw;margin-bottom:1.8vh"><div class="cond-emojis" style="font-size:clamp(34px,4.4vw,60px)">${esc(c.emojis||'🎭')}</div><div class="cond-body"><div class="cond-kicker">Condition</div><div class="cond-scene" style="font-size:clamp(19px,2.5vw,32px)">${esc(c.escena||'')}</div>${c.pregunta_entrante?`<div class="cond-ask">💬 “${esc(c.pregunta_entrante)}”</div>`:''}</div></div>`;
+  }
   function exContent(ex){
     const t=ex.tipo;
-    if(t==='multiple_choice'){const opts=(ex.opciones||[]).map(o=>`<div class="opt">${esc(o)}</div>`).join('');return {cue:isEs?'Elige la opción correcta':'Choose the correct option',q:`<div class="q">${esc(ex.pregunta).replace(/___/g,'_____')}</div><div class="opts">${opts}</div>`,a:esc(ex.respuesta)};}
-    if(t==='true_false') return {cue:isEs?'¿Verdadero o falso?':'True or false?',q:`<div class="q">${esc(ex.afirmacion)}</div>`,a:(String(ex.respuesta)==='true'?(isEs?'Verdadero':'True'):(isEs?'Falso':'False'))};
-    if(t==='gap_fill') return {cue:isEs?'Completa el hueco':'Fill the gap',q:`<div class="q">${esc(ex.texto).replace(/___/g,'_____')}</div>`,a:esc(ex.respuesta)};
-    if(t==='unscramble') return {cue:isEs?'Ordena las palabras':'Put the words in order',q:`<div class="q">${(ex.palabras||[]).map(esc).join(' · ')}</div>`,a:esc(ex.respuesta)};
-    if(t==='correct_mistake') return {cue:isEs?'Encuentra y corrige el error':'Find and fix the mistake',q:`<div class="q wrong-q">${esc(ex.texto_con_error)}</div>`,a:esc(ex.respuesta)};
-    if(t==='transformation'||t==='write_opposite') return {cue:esc(ex.instruccion||(isEs?'Transforma la oración':'Transform the sentence')),q:`<div class="q">${esc(ex.oracion_base)}</div>`,a:esc(ex.respuesta)};
-    if(t==='short_answer_production') return {cue:isEs?'Responde en una oración completa':'Answer in a full sentence',q:`<div class="q">${esc(ex.pregunta)}</div>`,a:esc(ex.respuesta)};
+    const cb=condBannerHtml(ex);
+    if(t==='multiple_choice'){const opts=(ex.opciones||[]).map(o=>`<div class="opt">${esc(o)}</div>`).join('');return {cue:isEs?'Elige la opción correcta':'Choose the correct option',q:`${cb}<div class="q">${esc(ex.pregunta).replace(/___/g,'_____')}</div><div class="opts">${opts}</div>`,a:esc(ex.respuesta)};}
+    if(t==='true_false') return {cue:isEs?'¿Verdadero o falso?':'True or false?',q:`${cb}<div class="q">${esc(ex.afirmacion)}</div>`,a:(String(ex.respuesta)==='true'?(isEs?'Verdadero':'True'):(isEs?'Falso':'False'))};
+    if(t==='gap_fill') return {cue:isEs?'Completa el hueco':'Fill the gap',q:`${cb}<div class="q">${esc(ex.texto).replace(/___/g,'_____')}</div>`,a:esc(ex.respuesta)};
+    if(t==='unscramble') return {cue:isEs?'Ordena las palabras':'Put the words in order',q:`${cb}<div class="q">${(ex.palabras||[]).map(esc).join(' · ')}</div>`,a:esc(ex.respuesta)};
+    if(t==='correct_mistake') return {cue:isEs?'Encuentra y corrige el error':'Find and fix the mistake',q:`${cb}<div class="q wrong-q">${esc(ex.texto_con_error)}</div>`,a:esc(ex.respuesta)};
+    if(t==='transformation'||t==='write_opposite') return {cue:esc(ex.instruccion||(isEs?'Transforma la oración':'Transform the sentence')),q:`${cb}<div class="q">${esc(ex.oracion_base)}</div>`,a:esc(ex.respuesta)};
+    if(t==='short_answer_production') return {cue:isEs?'Responde según la situación':'Respond to the situation',q:`${cb}<div class="q">${esc(ex.pregunta)}</div>`,a:esc(ex.respuesta)};
     if(t==='conjugation_table'){
       const v=ex.verbo||'';
       const tm=ex.tiempo?` (${ex.tiempo})`:'';
@@ -245,7 +314,78 @@
     else if(e.key==='Home'){show(0);} else if(e.key==='End'){show(nodes.length-1);}
     else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
   });
-  deck.addEventListener('click',e=>{if(e.target.closest('a'))return;(e.clientX<window.innerWidth*0.33)?prev():next();});
+  deck.addEventListener('click',e=>{if(e.target.closest('a,button,input,select,.gmat-wrap,.cond-choices'))return;(e.clientX<window.innerWidth*0.33)?prev():next();});
+
+  // Interactive Greeting Matrix wiring
+  const gmatSlide=document.getElementById('gmat-slide');
+  if(gmatSlide && F.inicio && F.inicio.matriz_combinaciones){
+    const M=F.inicio.matriz_combinaciones;
+    const state={g:0,q:0,a:0,b:0};
+    const updateMatrix=()=>{
+      const g=(M.saludos||[])[state.g]||{texto:'Hello',registro:'formal'};
+      const q=(M.preguntas||[])[state.q]||{texto:'How are you?',registro:'formal'};
+      const a=(M.respuestas||[])[state.a]||{texto:'I am great!',registro:'positive'};
+      const b=(M.rebotes||[])[state.b]||{texto:'And you?'};
+      const lineA=`${g.texto.replace(/[!.,?]+$/,'')}, ${q.texto.charAt(0).toLowerCase()+q.texto.slice(1)}`;
+      const lineB=`${a.texto.replace(/[!.,?]+$/,'')}! ${b.texto}`;
+      document.getElementById('gmat-line-a').innerHTML=`<b>You:</b> “${esc(lineA)}”`;
+      document.getElementById('gmat-line-b').innerHTML=`<b>Friend:</b> “${esc(lineB)}”`;
+      let vibe='🤝 Friendly Mix · Warm & Natural';
+      if(g.registro==='formal' && q.registro==='formal') vibe='🎩 Formal & Polite Register';
+      else if(g.registro==='informal' && (q.registro==='informal'||q.registro==='slang')) vibe='🔥 Casual / Street Register';
+      document.getElementById('gmat-vibe').textContent=vibe;
+      gmatSlide.dataset.lineA=lineA;
+      gmatSlide.dataset.lineB=lineB;
+    };
+    gmatSlide.querySelectorAll('.gmat-chip').forEach(btn=>{
+      btn.onclick=(ev)=>{
+        ev.stopPropagation();
+        const col=btn.dataset.col;
+        state[col]=parseInt(btn.dataset.idx,10)||0;
+        gmatSlide.querySelectorAll(`.gmat-chip[data-col="${col}"]`).forEach(x=>x.classList.remove('active'));
+        btn.classList.add('active');
+        updateMatrix();
+      };
+    });
+    const randBtn=document.getElementById('gmat-rand');
+    if(randBtn) randBtn.onclick=(ev)=>{
+      ev.stopPropagation();
+      [['g',M.saludos],['q',M.preguntas],['a',M.respuestas],['b',M.rebotes]].forEach(([col,arr])=>{
+        if(!arr||!arr.length)return;
+        state[col]=Math.floor(Math.random()*arr.length);
+        gmatSlide.querySelectorAll(`.gmat-chip[data-col="${col}"]`).forEach((x,i)=>x.classList.toggle('active',i===state[col]));
+      });
+      updateMatrix();
+    };
+    const speakBtn=document.getElementById('gmat-speak');
+    if(speakBtn) speakBtn.onclick=(ev)=>{
+      ev.stopPropagation();
+      if(!('speechSynthesis' in window))return;
+      window.speechSynthesis.cancel();
+      const u1=new SpeechSynthesisUtterance(gmatSlide.dataset.lineA||'');
+      const u2=new SpeechSynthesisUtterance(gmatSlide.dataset.lineB||'');
+      u1.lang='en-US'; u2.lang='en-US'; u1.rate=0.96; u2.rate=0.96; u2.pitch=1.12;
+      window.speechSynthesis.speak(u1); window.speechSynthesis.speak(u2);
+    };
+    updateMatrix();
+  }
+
+  // Interactive Condition Challenge wiring
+  deck.querySelectorAll('.cond-challenge-slide').forEach(sl=>{
+    const fb=sl.querySelector('.cond-fb');
+    sl.querySelectorAll('.cond-choice-btn').forEach(btn=>{
+      btn.onclick=(ev)=>{
+        ev.stopPropagation();
+        sl.querySelectorAll('.cond-choice-btn').forEach(b=>b.classList.remove('ok','bad'));
+        const ok=btn.dataset.ok==='1';
+        btn.classList.add(ok?'ok':'bad');
+        if(fb){
+          fb.style.color=ok?'#2f7d4f':'var(--red)';
+          fb.textContent=btn.dataset.fb||(ok?'✓ Perfect match for that situation!':'✗ Check your situation card — try another tone!');
+        }
+      };
+    });
+  });
   // Mode bar: the lesson page is also an entry point to practice & test
   if(D.id){const mb=document.createElement('div');mb.className='modebar-fixed';
     (isEs ? [['📖 Lección','../leccion/',true],['✏️ Práctica','../preview/',false],['✓ Examen','../evaluacion/',false]] : [['📖 Lesson','../leccion/',true],['✏️ Practice','../preview/',false],['✓ Test','../evaluacion/',false]]).forEach(([lbl,dir,on])=>{

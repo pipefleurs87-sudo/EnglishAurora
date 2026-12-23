@@ -109,6 +109,12 @@
   .chip-btn.sel{background:var(--red);border-color:var(--red);color:#fff}
   .chip-btn[data-state=ok]{background:#2f7d4f;border-color:#2f7d4f;color:#fff}
   .chip-btn[data-state=bad]{background:var(--red);border-color:var(--red);color:#fff}
+  .cond-card{display:flex;align-items:center;gap:14px;background:var(--paper);border:1.5px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:12px 14px;margin:6px 0 12px}
+  .cond-emojis{font-size:36px;line-height:1.1;flex-shrink:0}
+  .cond-info{display:flex;flex-direction:column;gap:2px}
+  .cond-tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:600}
+  .cond-scene{font-family:var(--serif);font-weight:700;font-size:17.5px;color:var(--ink);line-height:1.25}
+  .cond-ask{font-size:14px;color:var(--teal);margin-top:2px}
 
 </style>
 </head>
@@ -341,6 +347,16 @@
   let n = 0;
   function item(ex,categoria){
     n++; const box=el('div','q'); box.appendChild(el('div','qnum',(isEs ? 'Pregunta ' : 'Question ') + n));
+    if(ex.condicion){
+      const cc=el('div','cond-card');
+      cc.appendChild(el('div','cond-emojis',esc(ex.condicion.emojis||'🎭')));
+      const ci=el('div','cond-info');
+      ci.appendChild(el('div','cond-tag',isEs?'Condición / Situación':'Condition'));
+      ci.appendChild(el('div','cond-scene',esc(ex.condicion.escena||'')));
+      if(ex.condicion.pregunta_entrante) ci.appendChild(el('div','cond-ask','💬 “'+esc(ex.condicion.pregunta_entrante)+'”'));
+      cc.appendChild(ci);
+      box.appendChild(cc);
+    }
     const itemId = 'i' + (n - 1);
     if(telSes) telSes.registrarItem(itemId, { tipo: ex.tipo, category: categoria });
     let getVal, correct, markEl=el('div','mark','');
@@ -458,7 +474,7 @@
       box.appendChild(inp);getVal=()=>inp.value;correct=ex.respuesta;
     } else { getVal=()=>''; correct=''; }
     box.appendChild(markEl);
-    graders.push({box,getVal,correct,markEl,marcarGaps,limpiarGaps,tipo:t,category:categoria||null});
+    graders.push({box,getVal,correct,accepted:Array.isArray(ex.respuestas_aceptadas)?[correct].concat(ex.respuestas_aceptadas):null,markEl,marcarGaps,limpiarGaps,tipo:t,category:categoria||null});
     return box;
   }
 
@@ -482,7 +498,7 @@
     const S=window.EAScoring;
     const cfg=Object.assign({weightMode:'byItems'},window.EA_SCORING_CONFIG||{});
     const items=graders.map((g,i)=>({id:'i'+i,tipo:g.tipo,category:g.category,
-      answers:(g.tipo==='multiple_choice'||g.tipo==='true_false'||g.tipo==='banked_choice')?g.correct:[g.correct],
+      answers:(g.tipo==='multiple_choice'||g.tipo==='true_false'||g.tipo==='banked_choice')?g.correct:(g.accepted||[g.correct]),
       given:g.getVal()}));
     const R=S.scoreAssessment(items,cfg);
     const porId={}; Object.keys(R.byCategory).forEach(c=>R.byCategory[c].items.forEach(x=>{porId[x.id]=x;}));

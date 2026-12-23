@@ -41,6 +41,12 @@
       "duration": 55.824,
       "bytes": 334944,
       "word_count": 31
+    },
+    "piloto": {
+      "file": "audio/banco-pronunciacion/piloto.mp3",
+      "duration": 107.112,
+      "bytes": 642672,
+      "word_count": 60
     }
   },
   "lessons": {
@@ -239,101 +245,101 @@
     },
     "a1-greetings-and-farewells-01": {
       "nivel": "A1",
-      "tema": "Greetings & Farewells — Daily Salutations & Partings",
+      "tema": "Greetings — Open Social Interactions",
       "words": [
-        "kenji",
-        "afternoon",
+        "cracking",
+        "better",
         "good",
         "morning",
+        "afternoon",
         "evening",
-        "night",
+        "hello",
+        "hi",
+        "hey",
         "how",
         "are",
         "you",
         "doing",
+        "what's",
+        "up",
         "i",
         "am",
-        "well",
-        "thanks",
+        "great",
+        "feeling",
+        "fine",
         "not",
         "bad",
+        "so",
+        "been",
         "and",
-        "is",
-        "it",
-        "going",
-        "see",
-        "later",
-        "tomorrow",
-        "have",
-        "a",
-        "nice",
-        "day",
-        "take",
-        "care",
-        "seeing",
-        "great",
-        "weekend",
-        "your",
-        "english",
-        "class",
-        "sofía",
-        "today",
-        "very",
-        "ben",
-        "joining",
-        "us",
-        "for",
-        "coffee",
-        "this",
-        "wonderful",
+        "about",
         "what",
-        "time",
-        "should",
-        "we",
-        "meet",
+        "ben",
+        "with",
+        "today",
+        "sofía",
+        "just",
+        "got",
+        "a",
+        "big",
+        "promotion",
         "at",
         "the",
-        "cafe",
-        "let",
-        "three",
-        "o'clock"
+        "studio",
+        "thanks",
+        "look",
+        "here",
+        "comes",
+        "kenji",
+        "ugh",
+        "guys",
+        "my",
+        "phone",
+        "fell",
+        "in",
+        "puddle",
+        "all",
+        "come",
+        "on",
+        "coffee",
+        "is",
+        "me",
+        "wow",
+        "now",
+        "already"
       ],
       "gaps": [
-        "kenji",
-        "afternoon"
+        "cracking",
+        "better"
       ],
       "vocab": [
-        "afternoon",
+        "cracking",
+        "better",
         "good",
         "morning",
+        "afternoon",
         "evening",
-        "night",
+        "hello",
+        "hi",
+        "hey",
         "how",
         "are",
         "you",
         "doing",
+        "what's",
+        "up",
         "i",
         "am",
-        "well",
-        "thanks",
+        "great",
+        "feeling",
+        "fine",
         "not",
         "bad",
+        "so",
+        "been",
         "and",
-        "is",
-        "it",
-        "going",
-        "see",
-        "later",
-        "tomorrow",
-        "have",
-        "a",
-        "nice",
-        "day",
-        "take",
-        "care",
-        "seeing",
-        "great",
-        "weekend"
+        "about",
+        "what"
       ]
     },
     "a1-have-got-01": {
@@ -6430,7 +6436,7 @@
   },
   "words": {
     "a": {
-      "sprite": "A1",
+      "sprite": "piloto",
       "start": 0.0,
       "end": 1.68,
       "ipa": "",
@@ -6438,7 +6444,7 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "about": {
-      "sprite": "A1",
+      "sprite": "piloto",
       "start": 1.728,
       "end": 3.528,
       "ipa": "/əˈbaʊt/",
@@ -6486,9 +6492,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "afternoon": {
-      "sprite": "A1",
-      "start": 13.056,
-      "end": 14.928,
+      "sprite": "piloto",
+      "start": 3.576,
+      "end": 5.448,
       "ipa": "",
       "tag": "OO /uː–ʊ/",
       "tip": "Revisa si la vocal es larga /uː/ (food) o corta relajada /ʊ/ (good)."
@@ -6510,17 +6516,17 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "all": {
-      "sprite": "A1",
-      "start": 18.744,
-      "end": 20.4,
+      "sprite": "piloto",
+      "start": 5.496,
+      "end": 7.152,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "already": {
-      "sprite": "A1",
-      "start": 20.448,
-      "end": 22.32,
+      "sprite": "piloto",
+      "start": 7.2,
+      "end": 9.072,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -6542,9 +6548,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "am": {
-      "sprite": "A1",
-      "start": 26.208,
-      "end": 27.864,
+      "sprite": "piloto",
+      "start": 9.12,
+      "end": 10.776,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -6574,9 +6580,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "and": {
-      "sprite": "A1",
-      "start": 33.36,
-      "end": 35.016,
+      "sprite": "piloto",
+      "start": 10.824,
+      "end": 12.48,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -6622,9 +6628,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "are": {
-      "sprite": "A1",
-      "start": 44.352,
-      "end": 46.008,
+      "sprite": "piloto",
+      "start": 12.528,
+      "end": 14.184,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -6686,9 +6692,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "at": {
-      "sprite": "A1",
-      "start": 59.448,
-      "end": 61.152,
+      "sprite": "piloto",
+      "start": 14.232,
+      "end": 15.936,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -6734,9 +6740,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "bad": {
-      "sprite": "A1",
-      "start": 70.68,
-      "end": 72.384,
+      "sprite": "piloto",
+      "start": 15.984,
+      "end": 17.688,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -6830,9 +6836,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "ben": {
-      "sprite": "A1",
-      "start": 92.712,
-      "end": 94.416,
+      "sprite": "piloto",
+      "start": 19.44,
+      "end": 21.144,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -6854,17 +6860,17 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "better": {
-      "sprite": "A1",
-      "start": 98.184,
-      "end": 99.936,
+      "sprite": "piloto",
+      "start": 21.192,
+      "end": 22.944,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "big": {
-      "sprite": "A1",
-      "start": 99.984,
-      "end": 101.64,
+      "sprite": "piloto",
+      "start": 22.992,
+      "end": 24.648,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -7246,9 +7252,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "coffee": {
-      "sprite": "A1",
-      "start": 189.192,
-      "end": 191.016,
+      "sprite": "piloto",
+      "start": 24.696,
+      "end": 26.52,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -7518,9 +7524,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "doing": {
-      "sprite": "A1",
-      "start": 252.888,
-      "end": 254.64,
+      "sprite": "piloto",
+      "start": 32.04,
+      "end": 33.792,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -7662,9 +7668,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "evening": {
-      "sprite": "A1",
-      "start": 286.128,
-      "end": 287.928,
+      "sprite": "piloto",
+      "start": 33.84,
+      "end": 35.64,
       "ipa": "",
       "tag": "V /v/",
       "tip": "Roza los dientes superiores con el labio inferior para distinguir /v/ de /b/."
@@ -8150,9 +8156,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "good": {
-      "sprite": "A1",
-      "start": 400.656,
-      "end": 402.336,
+      "sprite": "piloto",
+      "start": 41.28,
+      "end": 42.96,
       "ipa": "",
       "tag": "OO /uː–ʊ/",
       "tip": "Revisa si la vocal es larga /uː/ (food) o corta relajada /ʊ/ (good)."
@@ -8166,9 +8172,9 @@
       "tip": "Revisa si la vocal es larga /uː/ (food) o corta relajada /ʊ/ (good)."
     },
     "got": {
-      "sprite": "A1",
-      "start": 404.256,
-      "end": 406.008,
+      "sprite": "piloto",
+      "start": 43.008,
+      "end": 44.76,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -8206,9 +8212,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "great": {
-      "sprite": "A1",
-      "start": 413.88,
-      "end": 415.68,
+      "sprite": "piloto",
+      "start": 44.808,
+      "end": 46.608,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -8230,9 +8236,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "guys": {
-      "sprite": "A1",
-      "start": 419.472,
-      "end": 421.344,
+      "sprite": "piloto",
+      "start": 46.656,
+      "end": 48.528,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -8318,9 +8324,9 @@
       "tip": "H aspirada /h/ + /iː/ larga."
     },
     "hello": {
-      "sprite": "A1",
-      "start": 439.44,
-      "end": 441.288,
+      "sprite": "piloto",
+      "start": 48.576,
+      "end": 50.424,
       "ipa": "/həˈloʊ/",
       "tag": "Guía fonética",
       "tip": "H aspirada /h/ y terminación con diptongo /oʊ/."
@@ -8334,17 +8340,17 @@
       "tip": "La H suena como un soplo suave de aire, nunca muda ni fuerte como J."
     },
     "here": {
-      "sprite": "A1",
-      "start": 443.016,
-      "end": 444.696,
+      "sprite": "piloto",
+      "start": 50.472,
+      "end": 52.152,
       "ipa": "/hɪr/",
       "tag": "Guía fonética",
       "tip": "H aspirada /h/ clara al principio."
     },
     "hi": {
-      "sprite": "A1",
-      "start": 444.744,
-      "end": 446.424,
+      "sprite": "piloto",
+      "start": 53.928,
+      "end": 55.608,
       "ipa": "",
       "tag": "H aspirada /h/",
       "tip": "La H suena como un soplo suave de aire, nunca muda ni fuerte como J."
@@ -8422,9 +8428,9 @@
       "tip": "La H suena como un soplo suave de aire, nunca muda ni fuerte como J."
     },
     "how": {
-      "sprite": "A1",
-      "start": 462.936,
-      "end": 464.592,
+      "sprite": "piloto",
+      "start": 55.656,
+      "end": 57.312,
       "ipa": "",
       "tag": "H aspirada /h/",
       "tip": "La H suena como un soplo suave de aire, nunca muda ni fuerte como J."
@@ -8438,9 +8444,9 @@
       "tip": "La H suena como un soplo suave de aire, nunca muda ni fuerte como J."
     },
     "i": {
-      "sprite": "A1",
-      "start": 466.464,
-      "end": 468.216,
+      "sprite": "piloto",
+      "start": 57.36,
+      "end": 59.112,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -8494,9 +8500,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "in": {
-      "sprite": "A1",
-      "start": 478.944,
-      "end": 480.528,
+      "sprite": "piloto",
+      "start": 59.16,
+      "end": 60.744,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -8518,9 +8524,9 @@
       "tip": "Roza los dientes superiores con el labio inferior para distinguir /v/ de /b/."
     },
     "is": {
-      "sprite": "A1",
-      "start": 484.488,
-      "end": 486.144,
+      "sprite": "piloto",
+      "start": 60.792,
+      "end": 62.448,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -8614,9 +8620,9 @@
       "tip": "Sonido vibrante /dʒ/ (como 'y' enfática), nunca como la J española."
     },
     "just": {
-      "sprite": "A1",
-      "start": 506.328,
-      "end": 508.008,
+      "sprite": "piloto",
+      "start": 62.496,
+      "end": 64.176,
       "ipa": "",
       "tag": "J /dʒ/",
       "tip": "Sonido vibrante /dʒ/ (como 'y' enfática), nunca como la J española."
@@ -8630,9 +8636,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "kenji": {
-      "sprite": "A1",
-      "start": 509.76,
-      "end": 511.632,
+      "sprite": "piloto",
+      "start": 64.224,
+      "end": 66.096,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -8894,9 +8900,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "look": {
-      "sprite": "A1",
-      "start": 571.488,
-      "end": 573.216,
+      "sprite": "piloto",
+      "start": 66.144,
+      "end": 67.872,
       "ipa": "",
       "tag": "OO /uː–ʊ/",
       "tip": "Revisa si la vocal es larga /uː/ (food) o corta relajada /ʊ/ (good)."
@@ -8982,9 +8988,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "me": {
-      "sprite": "A1",
-      "start": 591.6,
-      "end": 593.208,
+      "sprite": "piloto",
+      "start": 67.92,
+      "end": 69.528,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -9086,9 +9092,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "morning": {
-      "sprite": "A1",
-      "start": 615.816,
-      "end": 617.664,
+      "sprite": "piloto",
+      "start": 69.576,
+      "end": 71.424,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -9198,9 +9204,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "my": {
-      "sprite": "A1",
-      "start": 641.928,
-      "end": 643.584,
+      "sprite": "piloto",
+      "start": 71.472,
+      "end": 73.128,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -9318,9 +9324,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "not": {
-      "sprite": "A1",
-      "start": 669.264,
-      "end": 671.016,
+      "sprite": "piloto",
+      "start": 73.176,
+      "end": 74.928,
       "ipa": "/nɑːt/",
       "tag": "Guía fonética",
       "tip": "Vocal abierta /ɑː/; T final articulada."
@@ -9342,9 +9348,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "now": {
-      "sprite": "A1",
-      "start": 674.856,
-      "end": 676.56,
+      "sprite": "piloto",
+      "start": 74.976,
+      "end": 76.68,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -9446,9 +9452,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "on": {
-      "sprite": "A1",
-      "start": 698.664,
-      "end": 700.32,
+      "sprite": "piloto",
+      "start": 76.728,
+      "end": 78.384,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -9614,9 +9620,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "phone": {
-      "sprite": "A1",
-      "start": 737.04,
-      "end": 738.792,
+      "sprite": "piloto",
+      "start": 78.432,
+      "end": 80.184,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -10142,17 +10148,17 @@
       "tip": "Empieza directo en /s/ sin añadir 'e' delante (snacks, no 'esnacks')."
     },
     "so": {
-      "sprite": "A1",
-      "start": 860.232,
-      "end": 862.056,
+      "sprite": "piloto",
+      "start": 83.952,
+      "end": 85.776,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "sofía": {
-      "sprite": "A1",
-      "start": 862.104,
-      "end": 863.976,
+      "sprite": "piloto",
+      "start": 85.824,
+      "end": 87.696,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -10478,9 +10484,9 @@
       "tip": "Coloca la punta de la lengua suavemente entre los dientes para 'th'."
     },
     "thanks": {
-      "sprite": "A1",
-      "start": 939.168,
-      "end": 941.016,
+      "sprite": "piloto",
+      "start": 89.712,
+      "end": 91.56,
       "ipa": "",
       "tag": "TH /θ–ð/",
       "tip": "Coloca la punta de la lengua suavemente entre los dientes para 'th'."
@@ -10502,9 +10508,9 @@
       "tip": "Coloca la punta de la lengua suavemente entre los dientes para 'th'."
     },
     "the": {
-      "sprite": "A1",
-      "start": 944.736,
-      "end": 946.296,
+      "sprite": "piloto",
+      "start": 91.608,
+      "end": 93.168,
       "ipa": "/ðə/",
       "tag": "Guía fonética",
       "tip": "Forma débil /ðə/ ante consonante, /ðiː/ ante vocal; TH sonora."
@@ -10654,9 +10660,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "today": {
-      "sprite": "A1",
-      "start": 978.384,
-      "end": 980.16,
+      "sprite": "piloto",
+      "start": 93.216,
+      "end": 94.992,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -10846,9 +10852,9 @@
       "tip": "Empieza con sonido /ju/ ('yu'), no 'u'."
     },
     "up": {
-      "sprite": "A1",
-      "start": 1022.712,
-      "end": 1024.272,
+      "sprite": "piloto",
+      "start": 96.696,
+      "end": 98.256,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -11062,9 +11068,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "what": {
-      "sprite": "A1",
-      "start": 1071.768,
-      "end": 1073.52,
+      "sprite": "piloto",
+      "start": 98.304,
+      "end": 100.056,
       "ipa": "/wʌt/",
       "tag": "Guía fonética",
       "tip": "La H es muda; vocal central /ʌ/."
@@ -11118,9 +11124,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "with": {
-      "sprite": "A1",
-      "start": 1084.104,
-      "end": 1085.76,
+      "sprite": "piloto",
+      "start": 101.928,
+      "end": 103.584,
       "ipa": "/wɪð/",
       "tag": "Guía fonética",
       "tip": "Vocal /ɪ/ corta + TH interdental al cierre."
@@ -11214,9 +11220,9 @@
       "tip": "L muda; /ʊ/ corta y relajada."
     },
     "wow": {
-      "sprite": "A1",
-      "start": 1105.872,
-      "end": 1107.552,
+      "sprite": "piloto",
+      "start": 103.632,
+      "end": 105.312,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -11254,9 +11260,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "you": {
-      "sprite": "A1",
-      "start": 1115.016,
-      "end": 1116.72,
+      "sprite": "piloto",
+      "start": 105.36,
+      "end": 107.064,
       "ipa": "/juː/",
       "tag": "Guía fonética",
       "tip": "Empieza en /j/ suave ('yu')."
@@ -11918,9 +11924,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "fell": {
-      "sprite": "A2",
-      "start": 144.624,
-      "end": 146.4,
+      "sprite": "piloto",
+      "start": 37.608,
+      "end": 39.384,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -12902,9 +12908,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "what's": {
-      "sprite": "A2",
-      "start": 372.432,
-      "end": 374.208,
+      "sprite": "piloto",
+      "start": 100.104,
+      "end": 101.88,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -13142,9 +13148,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "been": {
-      "sprite": "B1",
-      "start": 29.904,
-      "end": 31.56,
+      "sprite": "piloto",
+      "start": 17.736,
+      "end": 19.392,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -13654,9 +13660,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "fine": {
-      "sprite": "B1",
-      "start": 149.592,
-      "end": 151.392,
+      "sprite": "piloto",
+      "start": 39.432,
+      "end": 41.232,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -14574,9 +14580,9 @@
       "tip": "Empieza directo en /s/ sin añadir 'e' delante (strange, no 'estrange')."
     },
     "studio": {
-      "sprite": "B1",
-      "start": 365.856,
-      "end": 367.776,
+      "sprite": "piloto",
+      "start": 87.744,
+      "end": 89.664,
       "ipa": "/ˈstuː.di.oʊ/",
       "tag": "Guía fonética",
       "tip": "S líquida: empieza en /s/, nunca 'estudio'."
@@ -15198,9 +15204,9 @@
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
     },
     "come": {
-      "sprite": "B2",
-      "start": 74.712,
-      "end": 76.392,
+      "sprite": "piloto",
+      "start": 26.568,
+      "end": 28.248,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
@@ -16998,9 +17004,9 @@
       "tip": "La H suena como un soplo suave de aire, nunca muda ni fuerte como J."
     },
     "hey": {
-      "sprite": "C1",
-      "start": 120.912,
-      "end": 122.592,
+      "sprite": "piloto",
+      "start": 52.2,
+      "end": 53.88,
       "ipa": "",
       "tag": "H aspirada /h/",
       "tip": "La H suena como un soplo suave de aire, nunca muda ni fuerte como J."
@@ -17953,6 +17959,54 @@
       "sprite": "pares",
       "start": 54.0,
       "end": 55.776,
+      "ipa": "",
+      "tag": "Ritmo y acento",
+      "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
+    },
+    "comes": {
+      "sprite": "piloto",
+      "start": 28.296,
+      "end": 30.096,
+      "ipa": "",
+      "tag": "Ritmo y acento",
+      "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
+    },
+    "cracking": {
+      "sprite": "piloto",
+      "start": 30.144,
+      "end": 31.992,
+      "ipa": "",
+      "tag": "Ritmo y acento",
+      "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
+    },
+    "feeling": {
+      "sprite": "piloto",
+      "start": 35.688,
+      "end": 37.56,
+      "ipa": "",
+      "tag": "Ritmo y acento",
+      "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
+    },
+    "promotion": {
+      "sprite": "piloto",
+      "start": 80.232,
+      "end": 82.104,
+      "ipa": "",
+      "tag": "-tion /ʃən/",
+      "tip": "Terminación reducida con schwa: /ʃən/ (no 'ción')."
+    },
+    "puddle": {
+      "sprite": "piloto",
+      "start": 82.152,
+      "end": 83.904,
+      "ipa": "",
+      "tag": "Ritmo y acento",
+      "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."
+    },
+    "ugh": {
+      "sprite": "piloto",
+      "start": 95.04,
+      "end": 96.648,
       "ipa": "",
       "tag": "Ritmo y acento",
       "tip": "Escucha el modelo a 1× y 0.75× imitando qué sílaba lleva más fuerza."

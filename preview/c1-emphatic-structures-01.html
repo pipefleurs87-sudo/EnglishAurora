@@ -204,6 +204,31 @@
   .chip-btn[data-state=ok]{background:#2f7d4f;border-color:#2f7d4f;color:#fff}
   .chip-btn[data-state=bad]{background:var(--red);border-color:var(--red);color:#fff}
 
+  /* --- Greeting Combination Matrix & Visual Condition Cards --- */
+  .gmat-box{margin:20px 0;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:16px}
+  .gmat-title{font-family:var(--serif);font-weight:700;font-size:19px;margin:0 0 4px;color:var(--ink)}
+  .gmat-sub{font-size:14px;color:var(--muted);margin:0 0 12px}
+  .gmat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
+  .gmat-col{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:6px}
+  .gmat-hd{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:600;border-bottom:1px solid var(--line);padding-bottom:4px}
+  .gmat-chip{text-align:left;font-family:var(--serif);font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:6px 9px;cursor:pointer;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .gmat-chip:hover{border-color:var(--teal)}
+  .gmat-chip.active{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+  .gmat-chip .reg{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;opacity:.75}
+  .gmat-stage{margin-top:12px;background:var(--ink);color:var(--paper);border-radius:10px;padding:13px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+  .gmat-lines{font-family:var(--serif);font-size:16.5px;line-height:1.45}
+  .gmat-lines b{color:var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+  .gmat-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .gmat-vibe{font-family:var(--mono);font-size:11px;background:rgba(212,175,55,.18);border:1px solid var(--gold);color:var(--gold);padding:4px 10px;border-radius:999px}
+  .gmat-btn{font-family:var(--mono);font-size:11.5px;font-weight:600;background:var(--gold);color:var(--ink);border:none;border-radius:7px;padding:6px 11px;cursor:pointer}
+  .gmat-btn.alt{background:transparent;color:var(--paper);border:1px solid rgba(255,255,255,.3)}
+  .cond-card{display:flex;align-items:center;gap:14px;background:var(--paper);border:1.5px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:12px 14px;margin:6px 0 12px}
+  .cond-emojis{font-size:36px;line-height:1.1;flex-shrink:0}
+  .cond-info{display:flex;flex-direction:column;gap:2px}
+  .cond-tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:600}
+  .cond-scene{font-family:var(--serif);font-weight:700;font-size:17.5px;color:var(--ink);line-height:1.25}
+  .cond-ask{font-size:14px;color:var(--teal);margin-top:2px}
+
 </style>
 </head>
 <body>
@@ -480,6 +505,52 @@
         grid.appendChild(card);});
       s.appendChild(grid);
     }
+    if(F.inicio.matriz_combinaciones){
+      const M=F.inicio.matriz_combinaciones;
+      const mbox=el('div','gmat-box');
+      mbox.appendChild(el('div','gmat-title',esc(M.titulo||'Interactive Greeting Combination Matrix')));
+      mbox.appendChild(el('div','gmat-sub',esc(M.subtitulo||'Click any expression in each column to build natural social openings and test different registers.')));
+      const mgrid=el('div','gmat-grid');
+      const state={g:0,q:0,a:0,b:0};
+      const cols=[['g',M.col_saludo||'1. Greeting',M.saludos],['q',M.col_pregunta||'2. Greeting Question',M.preguntas],['a',M.col_respuesta||'3. Answer',M.respuestas],['b',M.col_rebote||'4. Bounce-back',M.rebotes]];
+      const lineAEl=el('div',''); const lineBEl=el('div',''); const vibeEl=el('span','gmat-vibe','');
+      const refresh=()=>{
+        const g=(M.saludos||[])[state.g]||{texto:'Hello',registro:'formal'};
+        const q=(M.preguntas||[])[state.q]||{texto:'How are you?',registro:'formal'};
+        const a=(M.respuestas||[])[state.a]||{texto:'I am great!',registro:'positive'};
+        const b=(M.rebotes||[])[state.b]||{texto:'And you?'};
+        const la=g.texto.replace(/[!.,?]+$/,'')+', '+q.texto.charAt(0).toLowerCase()+q.texto.slice(1);
+        const lb=a.texto.replace(/[!.,?]+$/,'')+'! '+b.texto;
+        lineAEl.innerHTML='<b>You:</b> “'+esc(la)+'”';
+        lineBEl.innerHTML='<b>Friend:</b> “'+esc(lb)+'”';
+        let vibe='🤝 Friendly Mix';
+        if(g.registro==='formal'&&q.registro==='formal') vibe='🎩 Formal & Polite';
+        else if(g.registro==='informal'&&(q.registro==='informal'||q.registro==='slang')) vibe='🔥 Casual / Street';
+        vibeEl.textContent=vibe;
+        mbox.dataset.la=la; mbox.dataset.lb=lb;
+      };
+      cols.forEach(([key,hd,arr])=>{
+        const colEl=el('div','gmat-col'); colEl.appendChild(el('div','gmat-hd',esc(hd)));
+        (arr||[]).forEach((it,idx)=>{
+          const btn=el('button','gmat-chip'+(idx===0?' active':''),'<span>'+esc(it.texto)+'</span><span class="reg">'+esc(it.etiqueta||it.registro||'')+'</span>');
+          btn.type='button';
+          btn.onclick=()=>{state[key]=idx;colEl.querySelectorAll('.gmat-chip').forEach((x,i)=>x.classList.toggle('active',i===idx));refresh();};
+          colEl.appendChild(btn);
+        });
+        mgrid.appendChild(colEl);
+      });
+      mbox.appendChild(mgrid);
+      const stg=el('div','gmat-stage');
+      const lns=el('div','gmat-lines'); lns.appendChild(lineAEl); lns.appendChild(lineBEl); stg.appendChild(lns);
+      const acts=el('div','gmat-actions'); acts.appendChild(vibeEl);
+      const spk=el('button','gmat-btn','🔊 Listen'); spk.type='button';
+      spk.onclick=()=>{if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();const u1=new SpeechSynthesisUtterance(mbox.dataset.la||'');const u2=new SpeechSynthesisUtterance(mbox.dataset.lb||'');u1.lang='en-US';u2.lang='en-US';u1.rate=0.96;u2.rate=0.96;u2.pitch=1.12;window.speechSynthesis.speak(u1);window.speechSynthesis.speak(u2);};
+      const rnd=el('button','gmat-btn alt','🎲 Random Mix'); rnd.type='button';
+      rnd.onclick=()=>{cols.forEach(([key,,arr],ci)=>{if(!arr||!arr.length)return;state[key]=Math.floor(Math.random()*arr.length);mgrid.children[ci].querySelectorAll('.gmat-chip').forEach((x,i)=>x.classList.toggle('active',i===state[key]));});refresh();};
+      acts.appendChild(spk); acts.appendChild(rnd); stg.appendChild(acts); mbox.appendChild(stg);
+      refresh();
+      s.appendChild(mbox);
+    }
     app.appendChild(s);
   }
 
@@ -559,6 +630,16 @@
       : {multiple_choice:'Recognize',true_false:'Recognize',gap_fill:'Manipulate',unscramble:'Manipulate',correct_mistake:'Manipulate',transformation:'Transform',write_opposite:'Transform',short_answer_production:'Produce'};
     box.appendChild(el('div','stage',stageMap[ex.tipo]||(isEs?'Ejercicio':'Exercise')));
     if(Array.isArray(ex.combina) && ex.combina.length) box.appendChild(el('div','joined',(isEs?'🔗 Combina: ':'🔗 Combines: ')+ex.combina.map(esc).join(' + ')));
+    if(ex.condicion){
+      const cc=el('div','cond-card');
+      cc.appendChild(el('div','cond-emojis',esc(ex.condicion.emojis||'🎭')));
+      const ci=el('div','cond-info');
+      ci.appendChild(el('div','cond-tag',isEs?'Condición / Situación':'Your Condition'));
+      ci.appendChild(el('div','cond-scene',esc(ex.condicion.escena||'')));
+      if(ex.condicion.pregunta_entrante) ci.appendChild(el('div','cond-ask','💬 “'+esc(ex.condicion.pregunta_entrante)+'”'));
+      cc.appendChild(ci);
+      box.appendChild(cc);
+    }
     const itemId = String(idx || ('ex_' + graders.length));
     if(telSes) telSes.registrarItem(itemId, { tipo: ex.tipo });
     let getVal,correct,markEl=el('div','mark','');
@@ -684,8 +765,9 @@
       default: box.appendChild(el('p','prompt',isEs ? ('[Tipo no soportado: '+esc(ex.tipo)+']') : ('[Unsupported type: '+esc(ex.tipo)+']')));getVal=()=>'';correct='';
     }
     box.appendChild(markEl);
+    const acceptedList = Array.isArray(ex.respuestas_aceptadas) ? [correct].concat(ex.respuestas_aceptadas) : [correct];
     graders.push({id:itemId,tipo:ex.tipo,getVal,correct,
-      check:()=>eq(getVal(),correct),
+      check:()=>{const v=getVal();return acceptedList.some(ans=>eq(v,ans));},
       answered:()=>String(getVal()||'').trim()!=='',
       clear:()=>{markEl.className='mark';markEl.innerHTML='';if(limpiarGaps)limpiarGaps();},
       reveal:(ok)=>{markEl.className='mark '+(ok?'right':'wrong');if(marcarGaps)marcarGaps(ok);markEl.innerHTML=(ok?(isEs?'✓ ¡Correcto!':'✓ Correct!'):(isEs?'✗ Casi<span class="sol">Respuesta: '+esc(correct)+'</span>':'✗ Not quite<span class="sol">Answer: '+esc(correct)+'</span>'))+(ex.tambien_valido?(isEs?'<span class="alt">También válido: '+esc(ex.tambien_valido)+'</span>':'<span class="alt">Also correct: '+esc(ex.tambien_valido)+'</span>'):'');}});

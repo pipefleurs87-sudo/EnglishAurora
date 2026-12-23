@@ -2,7 +2,7 @@
   "id": "a1-greetings-and-farewells-01",
   "nivel": "A1",
   "arquetipo": "funcional_skills",
-  "tema": "Greetings & Farewells — Daily Salutations & Partings",
+  "tema": "Greetings — Open Social Interactions",
   "habilidades": [
     "vocabulary",
     "speaking",
@@ -13,383 +13,224 @@
   ],
   "vocabulario": [
     {
+      "bandera": "FORMAL",
       "palabra": "Good morning",
-      "traduccion": "Buenos días (hasta las 12 PM)",
+      "traduccion": "Buenos días (saludo formal)",
       "categoria": "formal_greeting",
-      "ejemplo": "Good morning, Ms. Reyes!"
+      "ejemplo": "Good morning! How are you today?"
     },
     {
+      "bandera": "FORMAL",
       "palabra": "Good afternoon",
-      "traduccion": "Buenas tardes (12 PM a 6 PM)",
+      "traduccion": "Buenas tardes (12 PM – 6 PM)",
       "categoria": "formal_greeting",
-      "ejemplo": "Good afternoon, class!"
+      "ejemplo": "Good afternoon, Ms. Reyes!"
     },
     {
+      "bandera": "FORMAL",
       "palabra": "Good evening",
-      "traduccion": "Buenas noches al llegar (saludo)",
+      "traduccion": "Buenas noches (al saludar / llegar)",
       "categoria": "formal_greeting",
-      "ejemplo": "Good evening, welcome to the event."
+      "ejemplo": "Good evening, welcome to the studio."
     },
     {
-      "palabra": "Good night",
-      "traduccion": "Buenas noches al despedirse o ir a dormir",
-      "categoria": "farewell",
-      "ejemplo": "Good night, have sweet dreams!"
+      "bandera": "FORMAL",
+      "palabra": "Hello",
+      "traduccion": "Hola (educado y universal)",
+      "categoria": "formal_greeting",
+      "ejemplo": "Hello, how are you doing?"
     },
     {
-      "palabra": "How are you doing?",
-      "traduccion": "¿Cómo te va? / ¿Cómo estás?",
-      "categoria": "inquiry",
-      "ejemplo": "Hi Kenji, how are you doing?"
-    },
-    {
-      "palabra": "I am doing well, thanks",
-      "traduccion": "Estoy muy bien, gracias",
-      "categoria": "response",
-      "ejemplo": "I am doing well, thanks for asking."
-    },
-    {
-      "palabra": "Not bad, and you?",
-      "traduccion": "Nada mal, ¿y tú?",
-      "categoria": "response",
-      "ejemplo": "Not bad, and you, Ben?"
-    },
-    {
-      "palabra": "How is it going?",
-      "traduccion": "¿Qué tal? / ¿Cómo van las cosas?",
+      "bandera": "INFORMAL",
+      "palabra": "Hi / Hey",
+      "traduccion": "Hola (casual y cercano)",
       "categoria": "informal_greeting",
-      "ejemplo": "Hey Ben, how is it going?"
+      "ejemplo": "Hey Ben, what's up?"
     },
     {
-      "palabra": "See you later",
-      "traduccion": "Hasta luego / Nos vemos luego",
-      "categoria": "farewell",
-      "ejemplo": "See you later at the cafe!"
+      "bandera": "INFORMAL",
+      "palabra": "Morning!",
+      "traduccion": "¡Buenas! / ¡Buenos días! (corto)",
+      "categoria": "informal_greeting",
+      "ejemplo": "Morning! What's good with you?"
     },
     {
-      "palabra": "See you tomorrow",
-      "traduccion": "Hasta mañana / Nos vemos mañana",
-      "categoria": "farewell",
-      "ejemplo": "Class is finished, see you tomorrow."
+      "bandera": "POLITE Q",
+      "palabra": "How are you?",
+      "traduccion": "¿Cómo estás? (pregunta clásica)",
+      "categoria": "greeting_question",
+      "ejemplo": "Good morning, how are you?"
     },
     {
-      "palabra": "Have a nice day",
-      "traduccion": "Que tengas un buen día",
-      "categoria": "farewell",
-      "ejemplo": "Thank you, have a nice day too!"
+      "bandera": "CASUAL Q",
+      "palabra": "How you doing?",
+      "traduccion": "¿Cómo vas? / ¿Cómo andas?",
+      "categoria": "greeting_question",
+      "ejemplo": "Hey Sofía, how you doing?"
     },
     {
-      "palabra": "Take care",
-      "traduccion": "Cuídate / Que te vaya bien",
-      "categoria": "farewell",
-      "ejemplo": "Goodbye Sofía, take care!"
+      "bandera": "CASUAL Q",
+      "palabra": "What's up?",
+      "traduccion": "¿Qué tal? / ¿Qué pasa?",
+      "categoria": "greeting_question",
+      "ejemplo": "Good morning, what's up with you?"
     },
     {
-      "palabra": "Nice seeing you",
-      "traduccion": "Qué gusto verte",
-      "categoria": "salutation",
-      "ejemplo": "Nice seeing you again, Carmen."
+      "bandera": "STREET Q",
+      "palabra": "What's cracking?",
+      "traduccion": "¿Qué onda? / ¿Qué se cuenta?",
+      "categoria": "greeting_question",
+      "ejemplo": "Yo Kenji, what's cracking?"
     },
     {
-      "palabra": "Have a great weekend",
-      "traduccion": "Que tengas un buen fin de semana",
-      "categoria": "farewell",
-      "ejemplo": "Bye everyone, have a great weekend!"
+      "bandera": "STREET Q",
+      "palabra": "What's good?",
+      "traduccion": "¿Todo bien? / ¿Qué hay de bueno?",
+      "categoria": "greeting_question",
+      "ejemplo": "Hey! What's good today?"
+    },
+    {
+      "bandera": "POSITIVE",
+      "palabra": "I am great!",
+      "traduccion": "¡Estoy genial! (respuesta positiva)",
+      "categoria": "positive_answer",
+      "ejemplo": "I am great! I just got a promotion!"
+    },
+    {
+      "bandera": "POSITIVE",
+      "palabra": "Feeling good!",
+      "traduccion": "¡Sintiéndome muy bien!",
+      "categoria": "positive_answer",
+      "ejemplo": "Feeling good! How about you?"
+    },
+    {
+      "bandera": "NEUTRAL",
+      "palabra": "I am fine",
+      "traduccion": "Estoy bien (respuesta neutra)",
+      "categoria": "neutral_answer",
+      "ejemplo": "I am fine, thanks. And you?"
+    },
+    {
+      "bandera": "NEUTRAL",
+      "palabra": "Not bad",
+      "traduccion": "Nada mal / Ahí bien (neutra)",
+      "categoria": "neutral_answer",
+      "ejemplo": "Not bad, just a regular Tuesday."
+    },
+    {
+      "bandera": "NEGATIVE",
+      "palabra": "Not so good",
+      "traduccion": "No muy bien (respuesta negativa)",
+      "categoria": "negative_answer",
+      "ejemplo": "Not so good, I lost my wallet."
+    },
+    {
+      "bandera": "NEGATIVE",
+      "palabra": "Been better",
+      "traduccion": "He estado mejor (respuesta negativa)",
+      "categoria": "negative_answer",
+      "ejemplo": "Ugh, been better... what about you?"
+    },
+    {
+      "bandera": "BOUNCE",
+      "palabra": "And you?",
+      "traduccion": "¿Y tú? (devolver la pregunta)",
+      "categoria": "bounce_question",
+      "ejemplo": "I am fine, thanks. And you?"
+    },
+    {
+      "bandera": "BOUNCE",
+      "palabra": "How about you?",
+      "traduccion": "¿Y a ti qué tal?",
+      "categoria": "bounce_question",
+      "ejemplo": "Feeling good! How about you?"
+    },
+    {
+      "bandera": "BOUNCE",
+      "palabra": "What about you?",
+      "traduccion": "¿Y qué hay de ti?",
+      "categoria": "bounce_question",
+      "ejemplo": "Not bad! What about you?"
     }
   ],
   "banco_oraciones": [
     {
       "id": "s1",
       "forma": "afirmativo",
-      "oracion": "Good morning, my name is Sofía and I am glad to see you."
+      "oracion": "Good morning! I am great today because I just got a promotion."
     },
     {
       "id": "s2",
-      "forma": "afirmativo",
-      "oracion": "Good evening is the polite greeting when arriving after six o'clock."
+      "forma": "negativo",
+      "oracion": "Not so good today — honestly, I have been better."
     },
     {
       "id": "s3",
-      "forma": "afirmativo",
-      "oracion": "Have a wonderful day at the design studio, Kenji."
+      "forma": "interrogativo",
+      "oracion": "Good morning, what's up with you? How about you?"
     },
     {
       "id": "s4",
-      "forma": "negativo",
-      "oracion": "Good night is not a greeting when you enter a party."
-    },
-    {
-      "id": "s5",
-      "forma": "negativo",
-      "oracion": "We do not say 'until tomorrow' in natural English conversations."
-    },
-    {
-      "id": "s6",
-      "forma": "negativo",
-      "oracion": "I am not doing well today because I have a cold."
-    },
-    {
-      "id": "s7",
-      "forma": "interrogativo",
-      "oracion": "How are you doing this morning, Ben?"
-    },
-    {
-      "id": "s8",
-      "forma": "interrogativo",
-      "oracion": "Are you having a good afternoon so far?"
-    },
-    {
-      "id": "s9",
-      "forma": "interrogativo",
-      "oracion": "Shall we say goodbye now or wait for the teacher?"
-    },
-    {
-      "id": "s10",
       "forma": "short_answer",
-      "oracion": "Are you doing well today? Yes, I am."
-    },
-    {
-      "id": "s11",
-      "forma": "short_answer",
-      "oracion": "Is 'Good evening' used when you arrive at night? Yes, it is."
-    },
-    {
-      "id": "s12",
-      "forma": "short_answer",
-      "oracion": "Do native speakers say 'Good night' when saying hello? No, they do not."
+      "oracion": "Are you feeling good after the big news? Yes, I am!"
     }
   ],
   "fases": {
     "inicio": {
       "interaccion": [
-        "Sofía: **Good morning**, Ben! **How are you doing** today?",
-        "Ben: **Good morning**, Sofía! **I am doing well, thanks**. **How is it going** with the studio?",
-        "Sofía: Fantastic! Look at the time, I must go to my meeting. **See you later**!",
-        "Ben: **Have a nice day**, Sofía! **Take care**!"
+        "Sofía: **Good morning**, Ben! **What's up with you** today?",
+        "Ben: **Hey**, Sofía! **Feeling good** — I just finished my photo project! **How about you**?",
+        "Sofía: **I am great**, thanks! Wait, here comes Kenji. **Hi** Kenji, **what's cracking**?",
+        "Kenji: Ugh, **been better**... my umbrella broke in the storm. **What about you** guys?"
       ],
-      "banner_diagnostico": {
-        "opcion_a": "Good night everyone! I just arrived at the evening class, how are you?",
-        "opcion_b": "Good evening everyone! I just arrived at the evening class, how are you?",
-        "correcta": "b"
-      },
-      "definicion_pragmatica": "We use greetings to open social interactions politely and farewells to close them warmly depending on the time of day and formality.",
-      "tabla": {
-        "titulo": "Mastering Greetings & Farewells by Time of Day",
-        "encabezados": [
-          "Moment / Context",
-          "Natural English Expression",
-          "Spanish Trap to Avoid"
-        ],
-        "filas": [
-          [
-            "Morning (until 12:00 PM)",
-            "Good morning! / Morning!",
-            "Don't say 'good days' (calque of 'buenos días')"
-          ],
-          [
-            "Afternoon (12:00 PM to 6:00 PM)",
-            "Good afternoon!",
-            "Don't confuse afternoon with evening"
-          ],
-          [
-            "Arriving at Night (after 6:00 PM)",
-            "Good evening! (greeting)",
-            "NEVER say 'Good night' when arriving (X)"
-          ],
-          [
-            "Departing at Night / Bedtime",
-            "Good night! / Sleep well! (farewell)",
-            "Only use to say goodbye or go to sleep"
-          ],
-          [
-            "Asking Well-Being",
-            "How are you? / How are you doing?",
-            "Don't answer 'I have good' (calque of 'tengo')"
-          ],
-          [
-            "Leaving for Tomorrow",
-            "See you tomorrow!",
-            "Don't say 'Until tomorrow' (calque of 'hasta mañana')"
-          ]
-        ]
-      },
+      "definicion_pragmatica": "We open social interactions in 4 natural moves: 1) Greeting (Formal or Informal) → 2) Greeting Question → 3) Honest Mood Answer (Positive, Neutral, or Negative) → 4) Bounce-back Question.",
       "vocab_warmup": true
     },
     "practica": {
       "ejercicios": [
         {
           "tipo": "multiple_choice",
-          "pregunta": "You arrive at a dinner party at 7:30 PM. The polite greeting is: ___",
+          "etapa": "recognize",
+          "pregunta": "🎉💼📈 Condition: You just got a promotion! Your friend asks: 'Good morning! What's up with you?' — You reply: ___",
           "opciones": [
-            "Good evening!",
-            "Good night!",
-            "Good afternoon!"
+            "I am great! How about you?",
+            "Not so good, to be honest.",
+            "Been better."
           ],
-          "respuesta": "Good evening!"
-        },
-        {
-          "tipo": "multiple_choice",
-          "pregunta": "When a colleague asks 'How are you doing?', the most natural response is: ___",
-          "opciones": [
-            "I am doing well, thanks!",
-            "I have very good!",
-            "Until tomorrow!"
-          ],
-          "respuesta": "I am doing well, thanks!"
-        },
-        {
-          "tipo": "multiple_choice",
-          "pregunta": "It is Friday at 5:00 PM and everyone is leaving work. You say: ___",
-          "opciones": [
-            "Have a great weekend!",
-            "Good morning!",
-            "Pleased to meet you!"
-          ],
-          "respuesta": "Have a great weekend!"
-        },
-        {
-          "tipo": "multiple_choice",
-          "pregunta": "You say goodbye to a classmate you will see again the next morning: ___",
-          "opciones": [
-            "See you tomorrow!",
-            "Until the morning!",
-            "Good evening!"
-          ],
-          "respuesta": "See you tomorrow!"
-        },
-        {
-          "tipo": "true_false",
-          "afirmacion": "'Good night' is a greeting used when you enter a room in the evening.",
-          "respuesta": "false"
-        },
-        {
-          "tipo": "true_false",
-          "afirmacion": "'See you later' and 'Take care' are natural ways to say goodbye to a friend.",
-          "respuesta": "true"
+          "respuesta": "I am great! How about you?"
         },
         {
           "tipo": "gap_fill",
-          "texto": "It is 9:00 AM at the academy. 'Good ___ (morning / night), everyone!'",
-          "respuesta": "morning"
-        },
-        {
-          "tipo": "gap_fill",
-          "texto": "I am leaving the library at 10:00 PM. 'Good ___ (night / evening), sleep well!'",
-          "respuesta": "night"
-        },
-        {
-          "tipo": "gap_fill",
-          "texto": "Kenji smiled and said, 'See you ___ (later / after) at the cafe!'",
-          "respuesta": "later"
-        },
-        {
-          "tipo": "unscramble",
-          "palabras": [
-            "How",
-            "are",
-            "you",
-            "doing",
-            "today",
-            "?"
-          ],
-          "respuesta": "How are you doing today?"
-        },
-        {
-          "tipo": "unscramble",
-          "palabras": [
-            "Have",
-            "a",
-            "wonderful",
-            "day",
-            "!"
-          ],
-          "respuesta": "Have a wonderful day!"
-        },
-        {
-          "tipo": "correct_mistake",
-          "texto_con_error": "Good night! I just arrived at the conference.",
-          "respuesta": "Good evening! I just arrived at the conference."
-        },
-        {
-          "tipo": "correct_mistake",
-          "texto_con_error": "How are you? — I have good, thanks.",
-          "respuesta": "How are you? — I am good, thanks."
+          "etapa": "manipulate",
+          "texto": "Good morning, what's ___ (up / about) with you today?",
+          "respuesta": "up"
         },
         {
           "tipo": "transformation",
-          "oracion_base": "Good morning.",
-          "instruccion": "Change this greeting for arriving at 7:00 PM.",
-          "respuesta": "Good evening."
-        },
-        {
-          "tipo": "transformation",
-          "oracion_base": "Goodbye, see you.",
-          "instruccion": "Transform it into a warm wish for someone's day (use 'Have a nice day!').",
-          "respuesta": "Have a nice day!"
-        },
-        {
-          "tipo": "short_answer_production",
-          "pregunta": "Is 'Good evening' a greeting when you arrive after 6 PM? (Short answer: Yes)",
-          "respuesta": "Yes, it is."
-        },
-        {
-          "tipo": "short_answer_production",
-          "pregunta": "Do native speakers say 'Good night' when they say hello? (Short answer: No)",
-          "respuesta": "No, they do not."
-        }
-      ]
-    },
-    "listening": {
-      "guion": [
-        "Sofía: Good morning, Kenji! How is your English class going?",
-        "Kenji: Good morning, Sofía! It is going great. How are you doing today?",
-        "Sofía: I am doing very well, thanks! Ben is joining us for coffee this afternoon.",
-        "Kenji: Wonderful! What time should we meet at the cafe?",
-        "Sofía: Let us meet at three o'clock. See you later!",
-        "Kenji: See you later, Sofía! Have a nice afternoon!"
-      ],
-      "gaps": [
-        "Kenji",
-        "afternoon"
-      ],
-      "comprension": [
-        {
-          "pregunta": "When are Sofía and Kenji meeting Ben for coffee?",
-          "opciones": [
-            "This afternoon at three o'clock",
-            "Tomorrow morning at nine o'clock",
-            "Tonight at ten o'clock"
-          ],
-          "respuesta": "This afternoon at three o'clock"
-        },
-        {
-          "pregunta": "How does Kenji say goodbye to Sofía at the end?",
-          "opciones": [
-            "See you later, Sofía! Have a nice afternoon!",
-            "Good night, sleep well!",
-            "How do you do?"
-          ],
-          "respuesta": "See you later, Sofía! Have a nice afternoon!"
+          "etapa": "transform",
+          "oracion_base": "Hello, how are you?",
+          "instruccion": "Transform into casual street style using 'Hey' and 'what's cracking?'.",
+          "respuesta": "Hey, what's cracking?"
         }
       ]
     },
     "reading": {
-      "texto": "Every morning at eight o'clock, Sofía arrives at her design studio in Medellín and says, 'Good morning everyone!' Her colleagues reply warmly, 'Morning, Sofía!' During the day, clients visit the studio, and Sofía always greets them politely with, 'Good afternoon, welcome to our studio.' When leaving the office in the late afternoon, she never says 'good night' to people who are still arriving. Instead, she smiles and says, 'See you tomorrow, take care!' In English, choosing the right greeting for each moment of the day builds trust and strong relationships.",
+      "texto": "Opening a conversation in English is like playing ping-pong: first you greet, and right away you ask a greeting question. At nine o'clock, Sofía meets a new client and chooses a formal opener: 'Good morning! How are you doing?' Later, she sees her coworker Ben in the kitchen and mixes registers naturally: 'Good morning, what's up with you?' Ben smiles and gives a positive answer because he just got a promotion: 'Feeling good! How about you?' At lunch, their friend Kenji arrives looking tired after his bike broke down. When Ben asks, 'Hey, what's cracking?', Kenji answers honestly: 'Been better... what about you?' Matching your greeting to the person and your answer to your real condition makes your English sound alive.",
       "preguntas": [
         {
-          "afirmacion": "Sofía arrives at her design studio in the morning.",
+          "afirmacion": "Sofía uses a formal greeting ('Good morning! How are you doing?') with a new client.",
           "respuesta": "true"
         },
         {
-          "afirmacion": "Sofía says 'Good night' to clients when they arrive in the afternoon.",
+          "afirmacion": "Ben answers 'Not so good' after getting a promotion.",
           "respuesta": "false"
         },
         {
-          "afirmacion": "Sofía says 'See you tomorrow, take care!' when leaving the office.",
+          "afirmacion": "Kenji says 'Been better' because his bike broke down.",
           "respuesta": "true"
         },
         {
-          "afirmacion": "In English, greetings change depending on the time of day.",
+          "afirmacion": "Expressions like 'How about you?' and 'What about you?' bounce the question back to the other person.",
           "respuesta": "true"
         }
       ]
@@ -398,95 +239,95 @@
   "cast_dialogue": [
     {
       "personaje": "Aurora",
-      "linea": "Greetings and farewells bring warmth and rhythm to every English conversation. Choose your words with care for each hour of the day."
+      "linea": "Opening a conversation in English has four natural steps: greet, ask a check-in question, share your real mood, and bounce the question back!"
     },
     {
       "personaje": "Sofía",
-      "linea": "Good morning, everyone! How are you doing today? It is wonderful to see you all."
-    },
-    {
-      "personaje": "Kenji",
-      "linea": "Good morning, Sofía! I am doing very well, thank you. Nice seeing you again!"
+      "linea": "Good morning, everyone! What's up with you today? Notice how we can mix a polite greeting with a friendly question!"
     },
     {
       "personaje": "Ben",
-      "linea": "Hey guys, good afternoon! I am off to Cartagena soon. Have a great day and take care!"
+      "linea": "Hey Sofía! Feeling good! I just got a promotion at the photo studio. How about you, Kenji? What's cracking?"
+    },
+    {
+      "personaje": "Kenji",
+      "linea": "Honestly, been better, mate. My train broke down in the rain, so not so good right now. What about you, Abuela Carmen?"
     },
     {
       "personaje": "Abuela Carmen",
-      "linea": "Good evening, my dear children! Welcome home. And when you leave tonight, sleep well and good night!"
+      "linea": "Good afternoon, my dears! I am fine, not bad at all. Come have warm tea and soon you will all say: I am great!"
     }
   ],
   "ficha_pdf": {
-    "titulo": "Ficha — Greetings & Farewells: Daily Salutations & Partings",
+    "titulo": "Ficha — Greetings: Open Social Interactions",
     "partes": [
       {
-        "parte": "A — Completa los saludos y despedidas según la hora",
+        "parte": "A — Greetings & Greeting Questions (Formal vs. Informal)",
         "ejercicios": [
           {
             "n": 1,
-            "texto": "8:00 AM: Good ___ (morning / evening), Mr. Davis!"
+            "texto": "Formal job interview (9:00 AM): (Good morning, how are you? / Yo, what's cracking?)"
           },
           {
             "n": 2,
-            "texto": "2:30 PM: Good ___ (afternoon / night), class!"
+            "texto": "Friendly mix with a coworker: Good morning, what's ___ (up / about) with you?"
           },
           {
             "n": 3,
-            "texto": "7:00 PM (al llegar): Good ___ (evening / night), welcome to the restaurant!"
+            "texto": "Casual street check-in with a close friend: Hey! What's ___ (cracking / afternoon)?"
           },
           {
             "n": 4,
-            "texto": "10:30 PM (al irse): Good ___ (night / evening), see you tomorrow!"
+            "texto": "Relaxed spoken question: Hey Ben, how ___ (you / your) doing?"
           }
         ]
       },
       {
-        "parte": "B — Elige la opción correcta",
+        "parte": "B — Answers by Condition (Positive, Neutral, Negative) & Bounce-back",
         "ejercicios": [
           {
             "n": 5,
-            "texto": "How are you doing? — (I am doing well, thanks / I have good)."
+            "texto": "🎉💼📈 You just got a promotion! — (Feeling good! / Not so good.)"
           },
           {
             "n": 6,
-            "texto": "Friday afternoon: Have a great (weekend / morning)!"
+            "texto": "😱🦹‍♂️💸 You just got robbed! — (Been better. / I am great!)"
           },
           {
             "n": 7,
-            "texto": "Leaving a friend: See you (later / after)!"
+            "texto": "Return the question naturally: I am fine, thanks! How ___ (about / of) you?"
           }
         ]
       },
       {
-        "parte": "C — Corrige y produce",
+        "parte": "C — Fix Mistakes & Respond to Conditions",
         "ejercicios": [
           {
             "n": 8,
-            "texto": "Corrige: 'Good night! I just arrived at the party.'"
+            "texto": "Fix the mistake: 'Hey, how you doing? — I have very good!'"
           },
           {
             "n": 9,
-            "texto": "Corrige: 'How is it going? — I have good.'"
+            "texto": "☕😐📄 Normal Tuesday (nothing special). Answer 'What's good?' + bounce-back:"
           },
           {
             "n": 10,
-            "texto": "Escribe una despedida formal para un profesor o colega."
+            "texto": "Write your own combination: [Greeting] + [Greeting Question] → [Answer] + [Bounce-back]."
           }
         ]
       }
     ],
     "answer_key": [
-      "1. morning",
-      "2. afternoon",
-      "3. evening",
-      "4. night",
-      "5. I am doing well, thanks",
-      "6. weekend",
-      "7. later",
-      "8. Good evening! I just arrived at the party.",
-      "9. How is it going? — I am good / I am doing well.",
-      "10. Have a nice day! / Goodbye, see you tomorrow! / Take care!"
+      "1. Good morning, how are you?",
+      "2. up",
+      "3. cracking",
+      "4. you",
+      "5. Feeling good!",
+      "6. Been better.",
+      "7. about",
+      "8. Hey, how you doing? — I am very good! / Feeling good!",
+      "9. Not bad! What about you? / I am fine, and you?",
+      "10. e.g. Good morning, what's up with you? — I am great! How about you?"
     ]
   }
 }

@@ -28,7 +28,7 @@
   {
    "id": "a1-greetings-and-farewells-01",
    "nivel": "A1",
-   "tema": "Greetings & Farewells — Daily Salutations & Partings",
+   "tema": "Greetings — Open Social Interactions",
    "area": "Greetings & Farewells"
   },
   {
@@ -710,61 +710,72 @@
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "q": "You arrive at a dinner party at 7:30 PM. The polite greeting is: ___",
+   "q": "You enter a job interview at 9:30 AM. Which greeting + question opens the interaction formally? ___",
    "o": [
-    "Good evening!",
-    "Good night!",
-    "Good afternoon!"
+    "Good morning! How are you doing?",
+    "Yo! What's cracking?",
+    "Been better! What about you?"
    ],
-   "a": "Good evening!"
+   "a": "Good morning! How are you doing?"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "q": "When a colleague asks 'How are you doing?', the most natural response is: ___",
+   "q": "Which expression is a lively, informal greeting question similar to 'What's up?' ___",
    "o": [
-    "I am doing well, thanks!",
-    "I have very good!",
-    "Until tomorrow!"
+    "What's cracking?",
+    "Good afternoon!",
+    "Been better."
    ],
-   "a": "I am doing well, thanks!"
+   "a": "What's cracking?"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "q": "It is Friday at 5:00 PM and everyone is leaving work. You say: ___",
+   "q": "Choose the best response for your condition: ___",
    "o": [
-    "Have a great weekend!",
-    "Good morning!",
-    "Pleased to meet you!"
+    "I am great! How about you?",
+    "Not so good, to be honest.",
+    "Been better."
    ],
-   "a": "Have a great weekend!"
+   "a": "I am great! How about you?"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "q": "You say goodbye to a classmate you will see again the next morning: ___",
+   "q": "Choose the response that matches your situation: ___",
    "o": [
-    "See you tomorrow!",
-    "Until the morning!",
-    "Good evening!"
+    "Not so good... been better.",
+    "Feeling good! What about you?",
+    "I am great, thanks!"
    ],
-   "a": "See you tomorrow!"
+   "a": "Not so good... been better."
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "q": "'Good night' is a greeting used when you enter a room in the evening.",
+   "q": "Choose the most natural NEUTRAL response + bounce-back: ___",
+   "o": [
+    "Not bad! What about you?",
+    "Been better, everything is terrible!",
+    "Good afternoon, what's cracking?"
+   ],
+   "a": "Not bad! What about you?"
+  },
+  {
+   "n": "A1",
+   "t": "a1-greetings-and-farewells-01",
+   "q": "'Been better' and 'Not so good' are negative answers used when you are having a tough day.",
    "o": [
     "True",
     "False"
    ],
-   "a": "False"
+   "a": "True"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "q": "'See you later' and 'Take care' are natural ways to say goodbye to a friend.",
+   "q": "'How about you?' and 'What about you?' are used to return the greeting question to the other person.",
    "o": [
     "True",
     "False"
@@ -5350,99 +5361,141 @@
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
    "w": "Good morning",
-   "tr": "Buenos días (hasta las 12 PM)",
-   "f": ""
+   "tr": "Buenos días (saludo formal)",
+   "f": "FORMAL"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
    "w": "Good afternoon",
-   "tr": "Buenas tardes (12 PM a 6 PM)",
-   "f": ""
+   "tr": "Buenas tardes (12 PM – 6 PM)",
+   "f": "FORMAL"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
    "w": "Good evening",
-   "tr": "Buenas noches al llegar (saludo)",
-   "f": ""
+   "tr": "Buenas noches (al saludar / llegar)",
+   "f": "FORMAL"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "w": "Good night",
-   "tr": "Buenas noches al despedirse o ir a dormir",
-   "f": ""
+   "w": "Hello",
+   "tr": "Hola (educado y universal)",
+   "f": "FORMAL"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "w": "How are you doing?",
-   "tr": "¿Cómo te va? / ¿Cómo estás?",
-   "f": ""
+   "w": "Hi / Hey",
+   "tr": "Hola (casual y cercano)",
+   "f": "INFORMAL"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "w": "I am doing well, thanks",
-   "tr": "Estoy muy bien, gracias",
-   "f": ""
+   "w": "Morning!",
+   "tr": "¡Buenas! / ¡Buenos días! (corto)",
+   "f": "INFORMAL"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "w": "Not bad, and you?",
-   "tr": "Nada mal, ¿y tú?",
-   "f": ""
+   "w": "How are you?",
+   "tr": "¿Cómo estás? (pregunta clásica)",
+   "f": "POLITE Q"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "w": "How is it going?",
-   "tr": "¿Qué tal? / ¿Cómo van las cosas?",
-   "f": ""
+   "w": "How you doing?",
+   "tr": "¿Cómo vas? / ¿Cómo andas?",
+   "f": "CASUAL Q"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "w": "See you later",
-   "tr": "Hasta luego / Nos vemos luego",
-   "f": ""
+   "w": "What's up?",
+   "tr": "¿Qué tal? / ¿Qué pasa?",
+   "f": "CASUAL Q"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "w": "See you tomorrow",
-   "tr": "Hasta mañana / Nos vemos mañana",
-   "f": ""
+   "w": "What's cracking?",
+   "tr": "¿Qué onda? / ¿Qué se cuenta?",
+   "f": "STREET Q"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "w": "Have a nice day",
-   "tr": "Que tengas un buen día",
-   "f": ""
+   "w": "What's good?",
+   "tr": "¿Todo bien? / ¿Qué hay de bueno?",
+   "f": "STREET Q"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "w": "Take care",
-   "tr": "Cuídate / Que te vaya bien",
-   "f": ""
+   "w": "I am great!",
+   "tr": "¡Estoy genial! (respuesta positiva)",
+   "f": "POSITIVE"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "w": "Nice seeing you",
-   "tr": "Qué gusto verte",
-   "f": ""
+   "w": "Feeling good!",
+   "tr": "¡Sintiéndome muy bien!",
+   "f": "POSITIVE"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "w": "Have a great weekend",
-   "tr": "Que tengas un buen fin de semana",
-   "f": ""
+   "w": "I am fine",
+   "tr": "Estoy bien (respuesta neutra)",
+   "f": "NEUTRAL"
+  },
+  {
+   "n": "A1",
+   "t": "a1-greetings-and-farewells-01",
+   "w": "Not bad",
+   "tr": "Nada mal / Ahí bien (neutra)",
+   "f": "NEUTRAL"
+  },
+  {
+   "n": "A1",
+   "t": "a1-greetings-and-farewells-01",
+   "w": "Not so good",
+   "tr": "No muy bien (respuesta negativa)",
+   "f": "NEGATIVE"
+  },
+  {
+   "n": "A1",
+   "t": "a1-greetings-and-farewells-01",
+   "w": "Been better",
+   "tr": "He estado mejor (respuesta negativa)",
+   "f": "NEGATIVE"
+  },
+  {
+   "n": "A1",
+   "t": "a1-greetings-and-farewells-01",
+   "w": "And you?",
+   "tr": "¿Y tú? (devolver la pregunta)",
+   "f": "BOUNCE"
+  },
+  {
+   "n": "A1",
+   "t": "a1-greetings-and-farewells-01",
+   "w": "How about you?",
+   "tr": "¿Y a ti qué tal?",
+   "f": "BOUNCE"
+  },
+  {
+   "n": "A1",
+   "t": "a1-greetings-and-farewells-01",
+   "w": "What about you?",
+   "tr": "¿Y qué hay de ti?",
+   "f": "BOUNCE"
   },
   {
    "n": "A1",
@@ -9593,62 +9646,62 @@
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "s": "Good morning, my name is Sofía and I am glad to see you."
+   "s": "Good morning! I am great today because I just got a promotion."
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "s": "Good evening is the polite greeting when arriving after six o'clock."
+   "s": "Feeling good, thanks! Everything is going smoothly at work."
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "s": "Have a wonderful day at the design studio, Kenji."
+   "s": "Not bad — just a normal Monday morning. How about you?"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "s": "Good night is not a greeting when you enter a party."
+   "s": "Not so good today — I have a terrible cold."
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "s": "We do not say 'until tomorrow' in natural English conversations."
+   "s": "Honestly, I have been better; someone stole my bike this morning."
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "s": "I am not doing well today because I have a cold."
+   "s": "We do not say 'I have good' when answering how we feel."
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "s": "How are you doing this morning, Ben?"
+   "s": "Good morning, what's up with you today?"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "s": "Are you having a good afternoon so far?"
+   "s": "Hey Kenji! What's cracking? How you doing?"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "s": "Shall we say goodbye now or wait for the teacher?"
+   "s": "Feeling good! How about you? What about you, Ben?"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "s": "Are you doing well today? Yes, I am."
+   "s": "Are you feeling good after the big news? Yes, I am!"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "s": "Is 'Good evening' used when you arrive at night? Yes, it is."
+   "s": "Is 'What's cracking?' an informal greeting question? Yes, it is."
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "s": "Do native speakers say 'Good night' when saying hello? No, they do not."
+   "s": "Are you doing well right now? No, I am not — been better."
   },
   {
    "n": "A1",
@@ -14664,24 +14717,26 @@
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
    "w": [
-    "How",
-    "are",
-    "you",
-    "doing",
-    "today"
+    "Good",
+    "morning,",
+    "what's",
+    "up",
+    "with",
+    "you"
    ],
-   "a": "How are you doing today?"
+   "a": "Good morning, what's up with you?"
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
    "w": [
-    "Have",
-    "a",
-    "wonderful",
-    "day"
+    "Feeling",
+    "good!",
+    "What",
+    "about",
+    "you"
    ],
-   "a": "Have a wonderful day!"
+   "a": "Feeling good! What about you?"
   },
   {
    "n": "A1",
@@ -16641,31 +16696,39 @@
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
    "w": "Good morning",
-   "c": "______, my name is Sofía and I am glad to see you.",
+   "c": "______, what's up with you today?",
    "k": "sent",
    "u": 0
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "w": "Good afternoon",
-   "c": "Are you having a ______ so far?",
+   "w": "Hey",
+   "c": "______ Kenji! What's cracking? How you doing?",
    "k": "sent",
    "u": 0
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "w": "Good evening",
-   "c": "Is '______' used when you arrive at night? Yes, it is.",
+   "w": "Not bad",
+   "c": "______ — just a normal Monday morning. How about you?",
    "k": "sent",
    "u": 0
   },
   {
    "n": "A1",
    "t": "a1-greetings-and-farewells-01",
-   "w": "Good night",
-   "c": "______ is not a greeting when you enter a party.",
+   "w": "Not so good",
+   "c": "______ today — I have a terrible cold.",
+   "k": "sent",
+   "u": 0
+  },
+  {
+   "n": "A1",
+   "t": "a1-greetings-and-farewells-01",
+   "w": "Been better",
+   "c": "Are you doing well right now? No, I am not — ______.",
    "k": "sent",
    "u": 0
   },

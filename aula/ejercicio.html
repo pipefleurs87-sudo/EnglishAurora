@@ -140,6 +140,12 @@
   @media (prefers-reduced-motion:no-preference){
     .gapfill input[type=text]{transition:border-color .15s ease,background-color .15s ease}
   }
+  .cond-card{display:flex;align-items:center;gap:14px;background:var(--paper);border:1.5px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:12px 14px;margin:6px 0 12px}
+  .cond-emojis{font-size:36px;line-height:1.1;flex-shrink:0}
+  .cond-info{display:flex;flex-direction:column;gap:2px}
+  .cond-tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:600}
+  .cond-scene{font-family:var(--serif);font-weight:700;font-size:17.5px;color:var(--ink);line-height:1.25}
+  .cond-ask{font-size:14px;color:#0F4C5C;margin-top:2px}
 </style>
 </head>
 <body>
@@ -392,6 +398,16 @@ window.__EA_RUN=function(){
     const stageMap={multiple_choice:'Recognize',true_false:'Recognize',gap_fill:'Manipulate',unscramble:'Manipulate',correct_mistake:'Manipulate',transformation:'Transform',write_opposite:'Transform',short_answer_production:'Produce'};
     box.appendChild(el('div','stage',stageMap[ex.tipo]||'Exercise'));
     if(Array.isArray(ex.combina) && ex.combina.length) box.appendChild(el('div','joined','🔗 Combines: '+ex.combina.map(esc).join(' + ')));
+    if(ex.condicion){
+      const cc=el('div','cond-card');
+      cc.appendChild(el('div','cond-emojis',esc(ex.condicion.emojis||'🎭')));
+      const ci=el('div','cond-info');
+      ci.appendChild(el('div','cond-tag','Your Condition'));
+      ci.appendChild(el('div','cond-scene',esc(ex.condicion.escena||'')));
+      if(ex.condicion.pregunta_entrante) ci.appendChild(el('div','cond-ask','💬 “'+esc(ex.condicion.pregunta_entrante)+'”'));
+      cc.appendChild(ci);
+      box.appendChild(cc);
+    }
     let getVal,correct,markEl=el('div','mark','');
     switch(ex.tipo){
       case 'multiple_choice':{
@@ -427,7 +443,8 @@ window.__EA_RUN=function(){
       default: box.appendChild(el('p','prompt','[Unsupported type: '+esc(ex.tipo)+']'));getVal=()=>'';correct='';
     }
     box.appendChild(markEl);
-    graders.push({etapa:stageMap[ex.tipo]||'Other',check:()=>eq(getVal(),correct),
+    const acceptedList = Array.isArray(ex.respuestas_aceptadas) ? [correct].concat(ex.respuestas_aceptadas) : [correct];
+    graders.push({etapa:stageMap[ex.tipo]||'Other',check:()=>{const v=getVal();return acceptedList.some(ans=>eq(v,ans));},
       answered:()=>String(getVal()||'').trim()!=='',
       clear:()=>{markEl.className='mark';markEl.innerHTML='';},
       reveal:(ok)=>{markEl.className='mark '+(ok?'right':'wrong');markEl.innerHTML=(ok?'✓ Correct!':'✗ Not quite<span class="sol">Answer: '+esc(correct)+'</span>')+(ex.tambien_valido?'<span class="alt">Also correct: '+esc(ex.tambien_valido)+'</span>':'');}});
