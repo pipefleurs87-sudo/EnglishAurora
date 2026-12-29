@@ -146,6 +146,8 @@
   .cond-tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:600}
   .cond-scene{font-family:var(--serif);font-weight:700;font-size:17.5px;color:var(--ink);line-height:1.25}
   .cond-ask{font-size:14px;color:#0F4C5C;margin-top:2px}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:99;box-shadow:0 6px 20px rgba(27,42,65,.25)}
+  .toast.show{opacity:1}
 </style>
 </head>
 <body>
@@ -153,6 +155,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
 <script src="comun.js"></script>
+<script src="../js/ea-student-sync.js?v=20261229a"></script>
 <script>
 (async function(){
   if(document.readyState==='loading') await new Promise(r=>document.addEventListener('DOMContentLoaded',r));
@@ -182,22 +185,41 @@
   }
   let cat=null; try{ await cargarCatalogo(); cat=temaPorId(temaId); }catch(e){}
   const D=window.SEQUENCE_DATA;
-  let docRef=null, best=-1;
+  const galaxyUrl='../index.html?t='+encodeURIComponent(token)+'&topic='+encodeURIComponent(temaId);
   window.EA_ONGRADE=async function(res){
     if(!res.ans) return;
     const score=Math.round(100*res.ok/res.ans);
-    try{
-      const base={temaId:temaId, tema:D.tema||temaId, area:cat?cat.area:'', nivel:D.nivel||nivel,
-        tipo:tareaId?'tarea':'libre', tareaId:tareaId||null, score:score,
-        aciertos:res.ok, respondidas:res.ans, total_items:res.total, por_etapa:res.por_etapa,
-        origen:'motor', comentario:'', fecha:FV.serverTimestamp()};
-      const col=db.collection('estudiantes').doc(token).collection('resultados');
-      if(!docRef){ docRef=await col.add(base); }
-      else if(score>=best){ await docRef.update(base); }
-      best=Math.max(best,score);
-      if(tareaId){ try{ await db.collection('estudiantes').doc(token).collection('tareas').doc(tareaId).update({estado:'hecha'}); }catch(e){} }
-      toast('✓ Guardado en tu aula: '+score+'%');
-    }catch(e){ console.error(e); toast('No se pudo guardar — revisa tu conexión'); }
+    const ctrEl=document.querySelector('.controls');
+    const doSave=async()=>{
+      if(window.EAStudentSync && ctrEl){
+        window.EAStudentSync.renderSyncBanner(ctrEl,'saving',{basePath:'../',token:token,temaId:temaId});
+      }
+      if(window.EAStudentSync){
+        const syncRes=await window.EAStudentSync.saveResultAndCompleteTasks({
+          token:token, temaId:temaId, tema:D.tema||temaId, area:cat?cat.area:'',
+          nivel:D.nivel||nivel, tipo:tareaId?'tarea':'libre', taskMatchTipo:'practica',
+          tareaId:tareaId||'', score:score, ok:res.ok, ans:res.ans, total:res.total,
+          por_etapa:res.por_etapa, origen:'motor', comentario:'', db:db, FV:FV
+        });
+        if(ctrEl){
+          window.EAStudentSync.renderSyncBanner(ctrEl, syncRes.ok?'ok':'err', {
+            basePath:'../', token:token, temaId:temaId, score:score, onRetry:doSave
+          });
+        }
+        toast(syncRes.ok ? ('✓ Guardado en tu aula: '+score+'%') : 'No se pudo guardar — revisa tu conexión');
+        return;
+      }
+      try{
+        const base={temaId:temaId, tema:D.tema||temaId, area:cat?cat.area:'', nivel:D.nivel||nivel,
+          tipo:tareaId?'tarea':'libre', tareaId:tareaId||null, score:score,
+          aciertos:res.ok, respondidas:res.ans, total_items:res.total, por_etapa:res.por_etapa,
+          origen:'motor', comentario:'', fecha:FV.serverTimestamp()};
+        await db.collection('estudiantes').doc(token).collection('resultados').add(base);
+        if(tareaId){ try{ await db.collection('estudiantes').doc(token).collection('tareas').doc(tareaId).update({estado:'hecha'}); }catch(e){} }
+        toast('✓ Guardado en tu aula: '+score+'%');
+      }catch(e){ console.error(e); toast('No se pudo guardar — revisa tu conexión'); }
+    };
+    await doSave();
   };
   window.__EA_RUN();
   (function mountAulaPhonetics(){
@@ -221,9 +243,14 @@
     document.head.appendChild(sc);
   })();
   const bk=document.getElementById('ea-back'); if(bk) bk.href=backUrl;
+  const bkGal=document.getElementById('ea-galaxy-back'); if(bkGal) bkGal.href=galaxyUrl;
+  const topNav=document.createElement('div');
+  topNav.style.cssText='display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-family:var(--mono);font-size:13px';
   const top=document.createElement('a'); top.href=backUrl; top.textContent='← Mi aula';
-  top.style.cssText='font-family:var(--mono);font-size:13px;display:inline-block;margin-bottom:10px';
-  app.insertBefore(top, app.firstChild);
+  const topGal=document.createElement('a'); topGal.href=galaxyUrl; topGal.textContent='✨ Mi galaxia';
+  topGal.style.color='#0F4C5C';
+  topNav.appendChild(top); topNav.appendChild(topGal);
+  app.insertBefore(topNav, app.firstChild);
 })();
 </script>
 <div class="wrap" id="app"><div class="empty">No content loaded.</div></div>
@@ -284,20 +311,25 @@ window.__EA_RUN=function(){
     let est=(F0.inicio?6:0)+n*1.2+(F0.listening&&F0.listening.guion?8:0)+(F0.reading&&F0.reading.texto?6:0);
     if(est>0)tags.appendChild(el('span','tag','≈ '+(Math.round(est/5)*5)+' min class'));})();
   mh.appendChild(tags);
-  // Mode bar: every page is an entry point to the full sequence (lesson + practice + test)
+  // Mode bar: preserve student token so Lesson / Practice / Test never drop cloud sync
   if(D.id){const mb=el('div','modebar');
-    [['📖 Lesson',(SITE_BASE+'/leccion/')],['✏️ Practice',(SITE_BASE+'/preview/')],['✓ Test',(SITE_BASE+'/evaluacion/')]].forEach(([lbl,dir])=>{
-      const a=el('a',dir===(SITE_BASE+'/preview/')?'on':null,lbl);a.href=dir+D.id+'.html';mb.appendChild(a);});
+    const qsCur=new URLSearchParams(location.search);
+    const sTok=qsCur.get('t')||'';
+    const sTar=qsCur.get('tarea')||'';
+    const tokSuffix=(sTok?('?t='+encodeURIComponent(sTok)+(sTar?('&tarea='+encodeURIComponent(sTar)):'')):'');
+    const aLes=el('a',null,'📖 Lesson'); aLes.href=SITE_BASE+'/leccion/'+D.id+'.html'+tokSuffix; mb.appendChild(aLes);
+    const aPra=el('a','on','✏️ Practice'); aPra.href=location.href; mb.appendChild(aPra);
+    const aTst=el('a',null,'✓ Test'); aTst.href=SITE_BASE+'/evaluacion/'+D.id+'.html'+tokSuffix; mb.appendChild(aTst);
     if(!(D.idioma==='es'||String(D.id).startsWith('es-'))){
       const lab=el('a',null,'🎙️ Pronunciation Lab');
-      lab.href=SITE_BASE+'/pronunciacion.html?tema='+encodeURIComponent(D.id)+'&from=aula';
+      lab.href=SITE_BASE+'/pronunciacion.html?tema='+encodeURIComponent(D.id)+'&from=aula'+(sTok?('&t='+encodeURIComponent(sTok)):'');
       lab.target='_blank'; lab.rel='noopener';
       lab.style.cssText='border-color:var(--gold);color:var(--ink);font-weight:600;background:#FAF6EE';
       mb.appendChild(lab);
     }
     mb.appendChild(el('a',null,'🎲 Exercise Generator')).href=(SITE_BASE+'/herramientas/generador-ejercicios.html');
     mb.appendChild(el('a',null,'🧩 Class Generator')).href=(SITE_BASE+'/herramientas/generador-clases.html');
-    mb.appendChild(el('a',null,'✦ 3D Map')).href=(SITE_BASE+'/herramientas/mapa-3d.html');
+    mb.appendChild(el('a',null,'✦ 3D Map')).href=(sTok?('../index.html?t='+encodeURIComponent(sTok)+'&topic='+encodeURIComponent(D.id)):(SITE_BASE+'/herramientas/mapa-3d.html'));
     mh.appendChild(mb);}
   app.appendChild(mh);
 
@@ -389,7 +421,7 @@ window.__EA_RUN=function(){
     if(window.EA_ONGRADE)window.EA_ONGRADE({ok,ans,total:graders.length,por_etapa:det});};
   reset.onclick=()=>location.reload();
   ctr.appendChild(check);ctr.appendChild(reset);ctr.appendChild(score);app.appendChild(ctr);
-  const cta=el('div','cta-sp','Great work! <a href="#" id="ea-back">← Back to my classroom</a>');
+  const cta=el('div','cta-sp','Great work! <a href="#" id="ea-back">← Back to my classroom</a> · <a href="#" id="ea-galaxy-back">✨ View my Galaxy</a>');
   app.appendChild(cta);
   app.appendChild(el('footer','','EnglishAngel Aula — your private classroom with Felipe.'));
 

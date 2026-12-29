@@ -197,6 +197,18 @@ async function init(){
     cargarHistorial();
     cargarComentarios();
 
+    // Auto-refresh tasks & results when returning from an exercise or another tab
+    let _lastAulaRefresh = Date.now();
+    const refreshProgress = () => {
+      const now = Date.now();
+      if (now - _lastAulaRefresh < 2500) return;
+      _lastAulaRefresh = now;
+      cargarTareas();
+      cargarHistorial();
+    };
+    window.addEventListener('pageshow', (ev) => { if (ev.persisted) { _lastAulaRefresh = 0; refreshProgress(); } });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshProgress(); });
+
     // Sincronización en tiempo real de horas y clases impartidas si la conexión está activa
     try {
       ref().onSnapshot(docSnap => {
@@ -338,7 +350,7 @@ async function cargarTareas(){
   }catch(e){
     // REST API fallback
     try {
-      const res = await fetch(`https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/${encodeURIComponent(token)}/tareas?key=${fbKey}`);
+      const res = await fetch(`https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/${encodeURIComponent(token)}/tareas?pageSize=300&key=${fbKey}`);
       if (res.ok) {
         const data = await res.json();
         if (data.documents) {
@@ -464,7 +476,7 @@ async function cargarHistorial(){
   }catch(e){
     // REST API fallback
     try {
-      const res = await fetch(`https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/${encodeURIComponent(token)}/resultados?key=${fbKey}`);
+      const res = await fetch(`https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/${encodeURIComponent(token)}/resultados?pageSize=300&key=${fbKey}`);
       if (res.ok) {
         const data = await res.json();
         if (data.documents) {
@@ -474,7 +486,7 @@ async function cargarHistorial(){
               tema: f.tema?.stringValue || f.temaId?.stringValue || 'Topic',
               temaId: f.temaId?.stringValue || '',
               tipo: f.tipo?.stringValue || 'exercise',
-              score: Number(f.score?.integerValue || f.score?.stringValue || 0),
+              score: Number(f.score?.doubleValue ?? f.score?.integerValue ?? f.score?.stringValue ?? 0),
               fecha: f.fecha?.timestampValue || d.createTime,
               comentario: f.comentario?.stringValue || ''
             };

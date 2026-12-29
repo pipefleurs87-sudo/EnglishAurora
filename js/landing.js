@@ -18,6 +18,7 @@ const studentBest = {};
 const studentLast = {};
 const studentCounts = {};
 const studentPending = new Set();
+const studentPendingTaskId = {};
 const studentCompleted = new Set();
 let isStudentMode = false;
 
@@ -418,11 +419,13 @@ function wirePanelButtons(){
   const topicId = selected.data.id;
   const isWaveB = (panelWave === 'b');
   if (isStudentMode && studentToken) {
-    $('btn-practice').href = `${ROOT_PREFIX}aula/ejercicio.html?t=${encodeURIComponent(studentToken)}&tema=${encodeURIComponent(topicId)}`;
+    const pendTid = studentPendingTaskId[topicId] || '';
+    const tareaQ = pendTid ? `&tarea=${encodeURIComponent(pendTid)}` : '';
+    $('btn-practice').href = `${ROOT_PREFIX}aula/ejercicio.html?t=${encodeURIComponent(studentToken)}&tema=${encodeURIComponent(topicId)}${tareaQ}`;
     $('btn-practice').innerHTML = '✎&nbsp;&nbsp;Practice (Record Score)';
-    $('btn-lesson').href   = isWaveB ? `${ROOT_PREFIX}leccion/${topicId}-wave-b.html?t=${encodeURIComponent(studentToken)}` : `${ROOT_PREFIX}leccion/${topicId}.html?t=${encodeURIComponent(studentToken)}`;
+    $('btn-lesson').href   = isWaveB ? `${ROOT_PREFIX}leccion/${topicId}-wave-b.html?t=${encodeURIComponent(studentToken)}${tareaQ}` : `${ROOT_PREFIX}leccion/${topicId}.html?t=${encodeURIComponent(studentToken)}${tareaQ}`;
     $('btn-lesson').innerHTML = isWaveB ? '▶&nbsp;&nbsp;Lesson (Wave B Masterclass)' : '▶&nbsp;&nbsp;Lesson';
-    $('btn-test').href     = `${ROOT_PREFIX}evaluacion/${topicId}.html?t=${encodeURIComponent(studentToken)}`;
+    $('btn-test').href     = `${ROOT_PREFIX}evaluacion/${topicId}.html?t=${encodeURIComponent(studentToken)}${tareaQ}`;
   } else {
     $('btn-lesson').href   = pageURL(topicId, panelWave, 'leccion');
     $('btn-lesson').innerHTML = isWaveB ? '▶&nbsp;&nbsp;Lesson (Wave B Masterclass)' : '▶&nbsp;&nbsp;Lesson';
@@ -473,12 +476,14 @@ function openStar(s, targetWave){
       const meta = getStarMeta(s.data.id);
       const isLit = meta.state === 'supernova' || meta.state === 'brillante';
       const tokParam = encodeURIComponent(studentToken);
+      const pendTid = studentPendingTaskId[s.data.id] || '';
+      const tareaParam = pendTid ? `&tarea=${encodeURIComponent(pendTid)}` : '';
       const pillsHtml = window.EAAuroraMethod.STEPS.map(st => {
         let u = st.url(s.data.id, ROOT_PREFIX);
         if (st.key === 'practica') {
-          u = `${ROOT_PREFIX}aula/ejercicio.html?t=${tokParam}&tema=${encodeURIComponent(s.data.id)}`;
+          u = `${ROOT_PREFIX}aula/ejercicio.html?t=${tokParam}&tema=${encodeURIComponent(s.data.id)}${tareaParam}`;
         } else {
-          u += (u.indexOf('?') === -1 ? '?' : '&') + `t=${tokParam}`;
+          u += (u.indexOf('?') === -1 ? '?' : '&') + `t=${tokParam}` + ((st.key === 'aprueba' || st.key === 'entiende') ? tareaParam : '');
         }
         const cls = isLit && st.key === 'aprueba' ? ' done' : (!isLit && st.key === 'practica' ? ' next' : '');
         return `<a class="p-ar-pill${cls}" href="${u}">${st.num}. ${st.labelEn}</a>`;
@@ -1322,60 +1327,64 @@ async function initStudentMode() {
 
   const fbKey = 'AIzaSyB3-Zld9m5cskqIj1h3Dmf4qfy52rVtEqM';
   try {
-    if (typeof firebase !== 'undefined') {
-      const cfg = (typeof firebaseConfig !== 'undefined') ? firebaseConfig : {
-        apiKey: fbKey,
-        authDomain: "sanguine-fusion-403621.firebaseapp.com",
-        projectId: "sanguine-fusion-403621",
-        storageBucket: "sanguine-fusion-403621.firebasestorage.app",
-        messagingSenderId: "1048421550101",
-        appId: "1:1048421550101:web:c068b31ef9873cd525a61c"
-      };
+    const cfg = (typeof firebaseConfig !== 'undefined') ? firebaseConfig : {
+      apiKey: fbKey,
+      authDomain: "sanguine-fusion-403621.firebaseapp.com",
+      projectId: "sanguine-fusion-403621",
+      storageBucket: "sanguine-fusion-403621.firebasestorage.app",
+      messagingSenderId: "1048421550101",
+      appId: "1:1048421550101:web:c068b31ef9873cd525a61c"
+    };
 
-      if (!firebase.apps.length) {
-        firebase.initializeApp(cfg);
-      }
-      const db = firebase.firestore();
-      const docRef = db.collection('estudiantes').doc(studentToken);
+    if (typeof firebase !== 'undefined' && !firebase.apps.length) {
+      firebase.initializeApp(cfg);
+    }
+    const db = (typeof firebase !== 'undefined') ? firebase.firestore() : null;
+    const docRef = db ? db.collection('estudiantes').doc(studentToken) : null;
 
-      let snap = null;
-      try {
-        const timeoutDoc = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 2500));
-        snap = await Promise.race([docRef.get(), timeoutDoc]);
-      } catch(e) {
-        // Direct REST fallback for root doc
-        try {
-          const res = await fetch(`https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/${encodeURIComponent(studentToken)}?key=${fbKey}`);
-          if (res.ok) {
-            const data = await res.json();
-            if (data && data.fields) {
-              studentData = {
-                nombre: data.fields.nombre?.stringValue || studentData?.nombre,
-                nivel: data.fields.nivel?.stringValue || studentData?.nivel
-              };
-              isStudentMode = true;
-            }
-          }
-        } catch(restErr){}
-      }
-
-      if (snap && snap.exists) {
-        studentData = snap.data();
-        isStudentMode = true;
-      }
-
-      // Query subcollections with timeout & REST fallback
-      const fetchResultsPromise = (async () => {
-        try {
-          const t = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 2500));
-          return await Promise.race([docRef.collection('resultados').get(), t]);
-        } catch(e) {
+      async function loadStudentCloudData() {
+        let snap = null;
+        if (docRef) {
           try {
-            const r = await fetch(`https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/${encodeURIComponent(studentToken)}/resultados?key=${fbKey}`);
+            const timeoutDoc = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 2500));
+            snap = await Promise.race([docRef.get(), timeoutDoc]);
+          } catch(e) {}
+        }
+        if (!snap || !snap.exists) {
+          // Direct REST fallback for root doc
+          try {
+            const res = await fetch(`https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/${encodeURIComponent(studentToken)}?key=${fbKey}`);
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.fields) {
+                studentData = {
+                  nombre: data.fields.nombre?.stringValue || studentData?.nombre,
+                  nivel: data.fields.nivel?.stringValue || studentData?.nivel
+                };
+                isStudentMode = true;
+              }
+            }
+          } catch(restErr){}
+        } else {
+          studentData = snap.data();
+          isStudentMode = true;
+        }
+
+        // Query subcollections with timeout & REST fallback (pageSize=300 prevents 20-doc truncation)
+        const fetchResultsPromise = (async () => {
+          if (docRef) {
+            try {
+              const t = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 2500));
+              return await Promise.race([docRef.collection('resultados').get(), t]);
+            } catch(e) {}
+          }
+          try {
+            const r = await fetch(`https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/${encodeURIComponent(studentToken)}/resultados?pageSize=300&key=${fbKey}`);
             if (r.ok) {
               const resJson = await r.json();
               return {
                 docs: (resJson.documents || []).map(d => ({
+                  id: String(d.name || '').split('/').pop(),
                   data: () => ({
                     temaId: d.fields?.temaId?.stringValue,
                     score: Number(d.fields?.score?.doubleValue ?? d.fields?.score?.integerValue ?? d.fields?.score?.stringValue ?? 0),
@@ -1385,21 +1394,23 @@ async function initStudentMode() {
               };
             }
           } catch(err){}
-          return { docs: [] };
-        }
-      })();
+          return null;
+        })();
 
-      const fetchTasksPromise = (async () => {
-        try {
-          const t = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 2500));
-          return await Promise.race([docRef.collection('tareas').get(), t]);
-        } catch(e) {
+        const fetchTasksPromise = (async () => {
+          if (docRef) {
+            try {
+              const t = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 2500));
+              return await Promise.race([docRef.collection('tareas').get(), t]);
+            } catch(e) {}
+          }
           try {
-            const r = await fetch(`https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/${encodeURIComponent(studentToken)}/tareas?key=${fbKey}`);
+            const r = await fetch(`https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/${encodeURIComponent(studentToken)}/tareas?pageSize=300&key=${fbKey}`);
             if (r.ok) {
               const resJson = await r.json();
               return {
                 docs: (resJson.documents || []).map(d => ({
+                  id: String(d.name || '').split('/').pop(),
                   data: () => ({
                     temaId: d.fields?.temaId?.stringValue,
                     estado: d.fields?.estado?.stringValue || 'pendiente',
@@ -1409,70 +1420,95 @@ async function initStudentMode() {
               };
             }
           } catch(err){}
-          return { docs: [] };
+          return null;
+        })();
+
+        const [rq, tq] = await Promise.all([fetchResultsPromise, fetchTasksPromise]);
+
+        if (rq && rq.docs) {
+          for (const k of Object.keys(studentCounts)) delete studentCounts[k];
+          rq.docs.forEach(d => {
+            const r = d.data();
+            if (!r || !r.temaId) return;
+            const s = Number(r.score);
+            if (!isNaN(s)) {
+              if (!(r.temaId in studentBest) || s > studentBest[r.temaId]) {
+                studentBest[r.temaId] = s;
+              }
+              studentCounts[r.temaId] = (studentCounts[r.temaId] || 0) + 1;
+            }
+            const f = r.fecha;
+            let ms = null;
+            if (f) {
+              ms = f.toMillis ? f.toMillis() : (f.seconds != null ? f.seconds * 1000 : new Date(f).getTime());
+            }
+            if (ms != null && !isNaN(ms)) {
+              if (!(r.temaId in studentLast) || ms > studentLast[r.temaId]) {
+                studentLast[r.temaId] = ms;
+              }
+            }
+          });
         }
-      })();
 
-      const [rq, tq] = await Promise.all([fetchResultsPromise, fetchTasksPromise]);
+        if (tq && tq.docs) {
+          studentPending.clear();
+          for (const k of Object.keys(studentPendingTaskId)) delete studentPendingTaskId[k];
+          const latestPendingMs = {};
+          const latestPendingId = {};
+          const latestDoneMs = {};
+          tq.docs.forEach(d => {
+            const tr = d.data();
+            if (!tr || !tr.temaId) return;
+            const f = tr.fecha;
+            let ms = 0;
+            if (f) {
+              const parsed = f.toMillis ? f.toMillis() : (f.seconds != null ? f.seconds * 1000 : new Date(f).getTime());
+              if (!isNaN(parsed)) ms = parsed;
+            }
+            if (tr.estado === 'hecha') {
+              studentCompleted.add(tr.temaId);
+              if (!latestDoneMs[tr.temaId] || ms > latestDoneMs[tr.temaId]) latestDoneMs[tr.temaId] = ms;
+              if (ms > 0 && !(tr.temaId in studentLast)) {
+                studentLast[tr.temaId] = ms;
+              }
+            } else {
+              if (!latestPendingMs[tr.temaId] || ms >= latestPendingMs[tr.temaId]) {
+                latestPendingMs[tr.temaId] = ms;
+                if (d.id) latestPendingId[tr.temaId] = d.id;
+              }
+            }
+          });
+          for (const tId of Object.keys(latestPendingMs)) {
+            const pendMs = latestPendingMs[tId] || 0;
+            const doneMs = Math.max(latestDoneMs[tId] || 0, studentLast[tId] || 0);
+            // Pending task stays active if never completed, or if assigned MORE recently than the last score/completion (reinforcement!)
+            if (doneMs === 0 || (pendMs > 0 && pendMs > doneMs)) {
+              studentPending.add(tId);
+              if (latestPendingId[tId]) studentPendingTaskId[tId] = latestPendingId[tId];
+            } else {
+              studentPending.delete(tId);
+            }
+          }
+        }
 
-      if (rq && rq.docs) {
-        rq.docs.forEach(d => {
-          const r = d.data();
-          if (!r || !r.temaId) return;
-          const s = Number(r.score);
-          if (!isNaN(s)) {
-            if (!(r.temaId in studentBest) || s > studentBest[r.temaId]) {
-              studentBest[r.temaId] = s;
-            }
-            studentCounts[r.temaId] = (studentCounts[r.temaId] || 0) + 1;
-          }
-          const f = r.fecha;
-          let ms = null;
-          if (f) {
-            ms = f.toMillis ? f.toMillis() : (f.seconds != null ? f.seconds * 1000 : new Date(f).getTime());
-          }
-          if (ms != null && !isNaN(ms)) {
-            if (!(r.temaId in studentLast) || ms > studentLast[r.temaId]) {
-              studentLast[r.temaId] = ms;
-            }
-          }
-        });
+        if (isStudentMode && studentData) {
+          applyStudentUI();
+          if (selected) openStar(selected, panelWave);
+        }
       }
 
-      if (tq && tq.docs) {
-        const latestPendingMs = {};
-        const latestDoneMs = {};
-        tq.docs.forEach(d => {
-          const tr = d.data();
-          if (!tr || !tr.temaId) return;
-          const f = tr.fecha;
-          let ms = 0;
-          if (f) {
-            const parsed = f.toMillis ? f.toMillis() : (f.seconds != null ? f.seconds * 1000 : new Date(f).getTime());
-            if (!isNaN(parsed)) ms = parsed;
-          }
-          if (tr.estado === 'hecha') {
-            studentCompleted.add(tr.temaId);
-            if (!latestDoneMs[tr.temaId] || ms > latestDoneMs[tr.temaId]) latestDoneMs[tr.temaId] = ms;
-            if (ms > 0 && !(tr.temaId in studentLast)) {
-              studentLast[tr.temaId] = ms;
-            }
-          } else {
-            if (!latestPendingMs[tr.temaId] || ms >= latestPendingMs[tr.temaId]) latestPendingMs[tr.temaId] = ms;
-          }
-        });
-        for (const tId of Object.keys(latestPendingMs)) {
-          const pendMs = latestPendingMs[tId] || 0;
-          const doneMs = Math.max(latestDoneMs[tId] || 0, studentLast[tId] || 0);
-          // Pending task stays active if never completed, or if assigned MORE recently than the last score/completion (reinforcement!)
-          if (doneMs === 0 || (pendMs > 0 && pendMs > doneMs)) {
-            studentPending.add(tId);
-          } else {
-            studentPending.delete(tId);
-          }
-        }
-      }
-    }
+      await loadStudentCloudData();
+
+      // Auto-refresh student stars when returning from an exercise tab or browser Back (bfcache)
+      let lastCloudRefresh = Date.now();
+      const triggerRefresh = (force) => {
+        const now = Date.now();
+        if (!force && now - lastCloudRefresh < 2500) return;
+        lastCloudRefresh = now;
+        loadStudentCloudData().catch(() => {});
+      };
+      window.addEventListener('pageshow', (ev) => { if (ev.persisted) triggerRefresh(true); });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) triggerRefresh(false); });
   } catch (err) {
     console.warn('Student cloud load deferred:', err);
   }

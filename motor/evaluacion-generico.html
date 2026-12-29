@@ -542,31 +542,39 @@
         "ThDvw4pjkFyrCS6jQYPf7pY": "hDvw4pjkFyrCS6jQYPf7pY"
       };
       if (sTok && aliases[sTok]) sTok = aliases[sTok];
+      if (!sTok) {
+        try { sTok = sessionStorage.getItem('ea_student_token') || localStorage.getItem('ea_student_token') || ''; } catch(_) {}
+        if (sTok && aliases[sTok]) sTok = aliases[sTok];
+      }
       if (sTok && D.id && pct != null) {
-        const payload = {
-          fields: {
-            temaId: { stringValue: D.id },
-            tema: { stringValue: D.tema || 'Test' },
-            score: { integerValue: String(pct) },
-            tipo: { stringValue: 'examen' },
-            origen: { stringValue: 'evaluacion' },
-            fecha: { timestampValue: new Date().toISOString() }
-          }
-        };
-        if (sTarea) payload.fields.tareaId = { stringValue: sTarea };
-        const fbKey = 'AIzaSyB3-Zld9m5cskqIj1h3Dmf4qfy52rVtEqM';
-        fetch('https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/' + encodeURIComponent(sTok) + '/resultados?key=' + fbKey, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        }).catch(()=>{});
-
-        if (sTarea) {
-          fetch('https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/' + encodeURIComponent(sTok) + '/tareas/' + encodeURIComponent(sTarea) + '?updateMask.fieldPaths=estado&key=' + fbKey, {
-            method: 'PATCH',
+        if (window.EAStudentSync) {
+          window.__EA_EVAL_SKIP_INLINE_DEDUP = true;
+        } else {
+          const payload = {
+            fields: {
+              temaId: { stringValue: D.id },
+              tema: { stringValue: D.tema || 'Test' },
+              score: { integerValue: String(pct) },
+              tipo: { stringValue: 'examen' },
+              origen: { stringValue: 'evaluacion' },
+              fecha: { timestampValue: new Date().toISOString() }
+            }
+          };
+          if (sTarea) payload.fields.tareaId = { stringValue: sTarea };
+          const fbKey = 'AIzaSyB3-Zld9m5cskqIj1h3Dmf4qfy52rVtEqM';
+          fetch('https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/' + encodeURIComponent(sTok) + '/resultados?key=' + fbKey, {
+            method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ fields: { estado: { stringValue: 'hecha' } } })
+            body: JSON.stringify(payload)
           }).catch(()=>{});
+
+          if (sTarea) {
+            fetch('https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/' + encodeURIComponent(sTok) + '/tareas/' + encodeURIComponent(sTarea) + '?updateMask.fieldPaths=estado&key=' + fbKey, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ fields: { estado: { stringValue: 'hecha' } } })
+            }).catch(()=>{});
+          }
         }
       }
     } catch(e) {}

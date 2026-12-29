@@ -263,16 +263,33 @@
     var isDeck = !!document.querySelector('.deck');
     var isExam = /\/evaluacion\//i.test(window.location.pathname || '');
     var studentTok = '';
+    var studentTarea = '';
     var studentQuery = '';
     try {
       var sp = new URLSearchParams(window.location.search || '');
-      studentTok = sp.get('t') || sp.get('token') || '';
+      studentTok = sp.get('t') || sp.get('token') || sp.get('student') || '';
+      studentTarea = sp.get('tarea') || '';
+      if (studentTok) {
+        try { sessionStorage.setItem('ea_student_token', studentTok); } catch (_) {}
+        try { localStorage.setItem('ea_student_token', studentTok); } catch (_) {}
+      } else {
+        try { studentTok = sessionStorage.getItem('ea_student_token') || localStorage.getItem('ea_student_token') || ''; } catch (_) {}
+      }
       if (studentTok) studentQuery = '?t=' + encodeURIComponent(studentTok);
     } catch (_) {}
-    function withTok(u) {
+    function withTok(u, stepKey) {
       if (!studentTok || !u) return u;
+      if (stepKey === 'practica') {
+        var prac = base + 'aula/ejercicio.html?t=' + encodeURIComponent(studentTok) + '&tema=' + encodeURIComponent(topicId);
+        if (studentTarea) prac += '&tarea=' + encodeURIComponent(studentTarea);
+        return prac;
+      }
       if (/[?&]t=/.test(u)) return u;
-      return u + (u.indexOf('?') === -1 ? '?' : '&') + 't=' + encodeURIComponent(studentTok);
+      var next = u + (u.indexOf('?') === -1 ? '?' : '&') + 't=' + encodeURIComponent(studentTok);
+      if (studentTarea && stepKey === 'aprueba' && !/[?&]tarea=/.test(next)) {
+        next += '&tarea=' + encodeURIComponent(studentTarea);
+      }
+      return next;
     }
 
     injectStyles();
@@ -310,7 +327,7 @@
         var isDone = !!prog.done[st.key];
         var isCur = st.key === currentStep;
         a.className = 'ea-am-step' + (isDone ? ' done' : '') + (isCur ? ' current' : '');
-        a.href = withTok(st.url(topicId, base));
+        a.href = withTok(st.url(topicId, base), st.key);
         a.textContent = (isDone ? '✓ ' : (st.num + '. ')) + st.labelEn;
         a.title = st.descEn;
         if (st.key === 'juega') {
@@ -346,7 +363,7 @@
             '<p class="ea-am-next-desc">' + nextStep.descEn + '</p>' +
           '</div>' +
           '<div class="ea-am-next-actions">' +
-            '<a class="ea-am-cta" href="' + withTok(nextStep.url(topicId, base)) + '">' + nextStep.icon + ' ' + nextStep.num + '. ' + nextStep.labelEn + ' →</a>' +
+            '<a class="ea-am-cta" href="' + withTok(nextStep.url(topicId, base), nextStep.key) + '">' + nextStep.icon + ' ' + nextStep.num + '. ' + nextStep.labelEn + ' →</a>' +
             '<a class="ea-am-cta ghost" href="' + withTok(base + 'herramientas/repaso.html') + '">⚡ Review mistakes</a>' +
           '</div>';
         if (nextStep.key === 'juega') {

@@ -179,7 +179,7 @@ async function boot(){
   $('backlink').href = studentHref;
   if($('btn-mi-link-personal')) $('btn-mi-link-personal').href = studentHref;
   if($('btn-switch-aurora')) $('btn-switch-aurora').href='../englishaurora/index.html?t='+encodeURIComponent(activeToken);
-  let est, temas, bestById={}, lastById={}, countById={}, pendingById=new Set(), completedById=new Set();
+  let est, temas, bestById={}, lastById={}, countById={}, pendingById=new Set(), pendingTaskIdById={}, completedById=new Set();
   try{
     const ref=db.collection('estudiantes').doc(activeToken);
     const [snap, tj, rq, tq]=await Promise.all([
@@ -207,13 +207,16 @@ async function boot(){
           const ms=f&&f.toMillis?f.toMillis():(f&&f.seconds!=null?f.seconds*1000:new Date(f).getTime());
           if(!isNaN(ms)) lastById[t.temaId]=ms;
         }
-      }else pendingById.add(t.temaId);
+      }else{
+        pendingById.add(t.temaId);
+        if(d.id) pendingTaskIdById[t.temaId]=d.id;
+      }
     });
   }catch(e){ console.error(e); return fail('No se pudo cargar tu galaxia. Revisa tu conexión e intenta de nuevo.'); }
-  build(est, temas, bestById, pendingById, lastById, countById, completedById);
+  build(est, temas, bestById, pendingById, lastById, countById, completedById, pendingTaskIdById);
 }
 
-function build(est, TEMAS, bestById, pendingById, lastById, countById, completedById){
+function build(est, TEMAS, bestById, pendingById, lastById, countById, completedById, pendingTaskIdById){
   const ORDER=ORDER_ALL.filter(l=>TEMAS.some(t=>t.n===l));
   $('hName').innerHTML='Galaxia de '+esc((est.nombre||'').split(' ')[0])+' <span class="angel">✦</span>';
   $('hLevel').textContent='NIVEL '+(est.nivel||'—')+' · '+TEMAS.length+' TEMAS · A1 → C2';
@@ -401,7 +404,8 @@ function build(est, TEMAS, bestById, pendingById, lastById, countById, completed
    $('p-score').innerHTML=nd.completedOnly?'<span class="sc-'+nd.scoreState+'">Tarea completada</span><br><span class="ns" style="font-style:normal">Aún no hay un puntaje registrado.</span>':(nd.score==null?'<span class="ns">Nunca practicado — ¡tu primera estrella te espera!</span>':('Tu mejor score: <b class="sc-'+nd.scoreState+'">'+nd.score+'%</b>'+(nd.reviewed?' <span style="color:var(--teal)">· ✦ repasado</span>':'')+(nd.days!=null?'<br><span class="ns" style="font-style:normal;color:'+(nd.days>FRESH_COLD?'#e06a5c':'#8b94a0')+'">'+freshLabel(nd.days)+'</span>':'')));
    $('p-pend').style.display=nd.pending?'block':'none';
    $('p-skills').innerHTML=(t.h||[]).map(s=>'<span>'+s+'</span>').join('');
-   $('p-practice').href='ejercicio.html?t='+encodeURIComponent(activeToken)+'&tema='+encodeURIComponent(t.id);
+   const pendTid = (pendingTaskIdById && pendingTaskIdById[t.id]) ? '&tarea=' + encodeURIComponent(pendingTaskIdById[t.id]) : '';
+   $('p-practice').href='ejercicio.html?t='+encodeURIComponent(activeToken)+'&tema='+encodeURIComponent(t.id)+pendTid;
    $('p-aula').href='estudiante.html?t='+encodeURIComponent(activeToken);
    $('p-aula').textContent='👤 Go to My Personal Link';
    panel.classList.add('open');flyTo(nd.base,46);}

@@ -146,6 +146,8 @@
   .cond-tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:600}
   .cond-scene{font-family:var(--serif);font-weight:700;font-size:17.5px;color:var(--ink);line-height:1.25}
   .cond-ask{font-size:14px;color:#0F4C5C;margin-top:2px}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:99;box-shadow:0 6px 20px rgba(27,42,65,.25)}
+  .toast.show{opacity:1}
 </style>
 </head>
 <body>
@@ -153,6 +155,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
 <script src="comun.js"></script>
+<script src="../js/ea-student-sync.js?v=20261229a"></script>
 <script>
 (async function(){
   if(document.readyState==='loading') await new Promise(r=>document.addEventListener('DOMContentLoaded',r));
@@ -180,7 +183,6 @@
     habilidades:[],
     fases:{ practica:{ ejercicios: spec.ejercicios } }
   };
-  let docRef=null, best=-1;
   window.EA_ONGRADE=async function(res){
     if(!res.ans) return;
     const score=Math.round(100*res.ok/res.ans);
@@ -190,19 +192,42 @@
       const orden=['A1','A2','B1','B2','C1','C2'];
       for(var oi=0; oi<orden.length; oi++){ const b=res.por_area&&res.por_area['Nivel '+orden[oi]]; if(!b||!b.total) continue; if((b.ok/b.total)>=0.7) sug=orden[oi]; else break; }
     }
-    try{
-      const base={temaId:'', tema:window.SEQUENCE_DATA.tema, area:'', nivel:isPlacement?'':(nivel||''),
-        tipo:isPlacement?'placement':'refuerzo', tareaId:tareaId, score:score,
-        aciertos:res.ok, respondidas:res.ans, total_items:res.total, por_etapa:res.por_etapa||{},
-        por_area:res.por_area||{}, origen:'refuerzo',
-        comentario: sug?('Nivel sugerido: '+sug):'', nivel_sugerido:sug, fecha:FV.serverTimestamp()};
-      const col=estRef.collection('resultados');
-      if(!docRef){ docRef=await col.add(base); }
-      else if(score>=best){ await docRef.update(base); }
-      best=Math.max(best,score);
-      try{ await estRef.collection('tareas').doc(tareaId).update({estado:'hecha'}); }catch(e){}
-      toast(isPlacement?('✓ Diagnóstico guardado'+(sug?' — nivel sugerido: '+sug:'')):('✓ Guardado en tu aula: '+score+'%'));
-    }catch(e){ console.error(e); toast('No se pudo guardar — revisa tu conexión'); }
+    const ctrEl=document.querySelector('.controls');
+    const doSave=async()=>{
+      if(window.EAStudentSync && ctrEl){
+        window.EAStudentSync.renderSyncBanner(ctrEl,'saving',{basePath:'../',token:token,temaId:tarea.temaId||''});
+      }
+      if(window.EAStudentSync){
+        const syncRes=await window.EAStudentSync.saveResultAndCompleteTasks({
+          token:token, temaId:tarea.temaId||'', tema:window.SEQUENCE_DATA.tema, area:tarea.area||'',
+          nivel:isPlacement?'':(nivel||''), tipo:isPlacement?'placement':'refuerzo',
+          taskMatchTipo:isPlacement?'placement':'refuerzo', tareaId:tareaId, score:score,
+          ok:res.ok, ans:res.ans, total:res.total, por_etapa:res.por_etapa||{},
+          por_area:res.por_area||{}, origen:'refuerzo',
+          comentario:sug?('Nivel sugerido: '+sug):'', nivel_sugerido:sug, db:db, FV:FV
+        });
+        if(ctrEl){
+          window.EAStudentSync.renderSyncBanner(ctrEl, syncRes.ok?'ok':'err', {
+            basePath:'../', token:token, temaId:tarea.temaId||'', score:score, onRetry:doSave
+          });
+        }
+        toast(syncRes.ok
+          ? (isPlacement?('✓ Diagnóstico guardado'+(sug?' — nivel sugerido: '+sug:'')):('✓ Guardado en tu aula: '+score+'%'))
+          : 'No se pudo guardar — revisa tu conexión');
+        return;
+      }
+      try{
+        const base={temaId:tarea.temaId||'', tema:window.SEQUENCE_DATA.tema, area:'', nivel:isPlacement?'':(nivel||''),
+          tipo:isPlacement?'placement':'refuerzo', tareaId:tareaId, score:score,
+          aciertos:res.ok, respondidas:res.ans, total_items:res.total, por_etapa:res.por_etapa||{},
+          por_area:res.por_area||{}, origen:'refuerzo',
+          comentario: sug?('Nivel sugerido: '+sug):'', nivel_sugerido:sug, fecha:FV.serverTimestamp()};
+        await estRef.collection('resultados').add(base);
+        try{ await estRef.collection('tareas').doc(tareaId).update({estado:'hecha'}); }catch(e){}
+        toast(isPlacement?('✓ Diagnóstico guardado'+(sug?' — nivel sugerido: '+sug:'')):('✓ Guardado en tu aula: '+score+'%'));
+      }catch(e){ console.error(e); toast('No se pudo guardar — revisa tu conexión'); }
+    };
+    await doSave();
   };
   window.__EA_RUN();
   (function mountAulaPhonetics(){

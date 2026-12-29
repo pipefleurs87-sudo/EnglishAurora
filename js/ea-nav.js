@@ -18,6 +18,7 @@
   function init() {
     var D = window.SEQUENCE_DATA;
     if (!D || !D.id) return;
+    wireStudentSync(D);
     var mb = document.querySelector('.modebar') || document.querySelector('.modebar-fixed');
     if (!mb) return;
 
@@ -62,6 +63,21 @@
     wireAuroraMethod(D, isEs);
   }
 
+  function wireStudentSync(D) {
+    if (!D || !D.id) return;
+    if (window.EAStudentSync) {
+      window.EAStudentSync.mountOnStudyPage(D, { basePath: '../' });
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = '../js/ea-student-sync.js?v=20261229a';
+    s.async = true;
+    s.onload = function () {
+      if (window.EAStudentSync) window.EAStudentSync.mountOnStudyPage(D, { basePath: '../' });
+    };
+    document.head.appendChild(s);
+  }
+
   function wireAuroraMethod(D, isEs) {
     if (isEs || !D || !D.id) return;
     if (window.EAAuroraMethod) {
@@ -69,7 +85,7 @@
       return;
     }
     var s = document.createElement('script');
-    s.src = '../js/ea-aurora-method.js';
+    s.src = '../js/ea-aurora-method.js?v=20261229a';
     s.async = true;
     s.onload = function () {
       if (window.EAAuroraMethod) window.EAAuroraMethod.mount({ topicId: D.id, basePath: '../' });

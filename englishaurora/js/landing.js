@@ -785,9 +785,6 @@ async function initStudentMode() {
   if (!token) return;
   token = decodeURIComponent(token).trim();
   if (TOKEN_ALIASES[token]) token = TOKEN_ALIASES[token];
-  if (token.startsWith('T') && token.length > 20) {
-    token = token.replace(/^T/, '').replace(/2$/, '');
-  }
   studentToken = token;
   try { localStorage.setItem('ea_student_token', studentToken); } catch(e){}
   isStudentMode = true;
@@ -861,14 +858,14 @@ async function initStudentMode() {
           return await Promise.race([docRef.collection('resultados').get(), t]);
         } catch(e) {
           try {
-            const r = await fetch(`https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/${encodeURIComponent(studentToken)}/resultados?key=${fbKey}`);
+            const r = await fetch(`https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/${encodeURIComponent(studentToken)}/resultados?pageSize=300&key=${fbKey}`);
             if (r.ok) {
               const resJson = await r.json();
               return {
                 docs: (resJson.documents || []).map(d => ({
                   data: () => ({
                     temaId: d.fields?.temaId?.stringValue,
-                    score: Number(d.fields?.score?.integerValue || d.fields?.score?.stringValue || 0),
+                    score: Number(d.fields?.score?.doubleValue ?? d.fields?.score?.integerValue ?? d.fields?.score?.stringValue ?? 0),
                     fecha: d.fields?.fecha?.timestampValue || d.createTime
                   })
                 }))
@@ -885,7 +882,7 @@ async function initStudentMode() {
           return await Promise.race([docRef.collection('tareas').get(), t]);
         } catch(e) {
           try {
-            const r = await fetch(`https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/${encodeURIComponent(studentToken)}/tareas?key=${fbKey}`);
+            const r = await fetch(`https://firestore.googleapis.com/v1/projects/sanguine-fusion-403621/databases/(default)/documents/estudiantes/${encodeURIComponent(studentToken)}/tareas?pageSize=300&key=${fbKey}`);
             if (r.ok) {
               const resJson = await r.json();
               return {
