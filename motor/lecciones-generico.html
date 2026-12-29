@@ -358,14 +358,49 @@
       updateMatrix();
     };
     const speakBtn=document.getElementById('gmat-speak');
+    let matAudio=null, matTimer=null;
+    const matSlug=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    const stopMatAudio=()=>{
+      if(matTimer){clearTimeout(matTimer);matTimer=null;}
+      if(matAudio){try{matAudio.pause();matAudio.onended=null;matAudio.onerror=null;}catch(e){}matAudio=null;}
+      if('speechSynthesis' in window){try{window.speechSynthesis.cancel();}catch(e){}}
+      if(speakBtn) speakBtn.textContent='🔊 Listen';
+    };
+    const fallbackSpeak=(text,rate,pitch,onDone)=>{
+      if(!('speechSynthesis' in window)){if(onDone)onDone();return;}
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang='en-US'; u.rate=rate; u.pitch=pitch;
+      u.onend=()=>{if(onDone)onDone();};
+      u.onerror=()=>{if(onDone)onDone();};
+      window.speechSynthesis.speak(u);
+    };
+    const playClipOrTts=(url,text,rate,pitch,onDone)=>{
+      let finished=false;
+      const done=()=>{if(finished)return;finished=true;if(onDone)onDone();};
+      const a=new Audio(url);
+      matAudio=a;
+      a.onended=()=>{if(matAudio===a)matAudio=null;done();};
+      a.onerror=()=>{if(matAudio===a)matAudio=null;fallbackSpeak(text,rate,pitch,done);};
+      const p=a.play();
+      if(p&&p.catch) p.catch(()=>{if(matAudio===a)matAudio=null;fallbackSpeak(text,rate,pitch,done);});
+    };
     if(speakBtn) speakBtn.onclick=(ev)=>{
       ev.stopPropagation();
-      if(!('speechSynthesis' in window))return;
-      window.speechSynthesis.cancel();
-      const u1=new SpeechSynthesisUtterance(gmatSlide.dataset.lineA||'');
-      const u2=new SpeechSynthesisUtterance(gmatSlide.dataset.lineB||'');
-      u1.lang='en-US'; u2.lang='en-US'; u1.rate=0.96; u2.rate=0.96; u2.pitch=1.12;
-      window.speechSynthesis.speak(u1); window.speechSynthesis.speak(u2);
+      stopMatAudio();
+      const lineA=gmatSlide.dataset.lineA||'';
+      const lineB=gmatSlide.dataset.lineB||'';
+      const base=`../audio/${D.id}/matrix/`;
+      const urlA=`${base}you_${matSlug(lineA)}.mp3`;
+      const urlB=`${base}friend_${matSlug(lineB)}.mp3`;
+      speakBtn.textContent='🔊 Playing…';
+      playClipOrTts(urlA,lineA,0.96,1.0,()=>{
+        matTimer=setTimeout(()=>{
+          matTimer=null;
+          playClipOrTts(urlB,lineB,0.95,1.0,()=>{
+            if(speakBtn) speakBtn.textContent='🔊 Listen';
+          });
+        },180);
+      });
     };
     updateMatrix();
   }

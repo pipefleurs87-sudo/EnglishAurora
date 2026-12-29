@@ -746,6 +746,12 @@ body.theme-glacial .aurora-layer {
 }
 .task-tag.pending { background: rgba(180, 83, 9, 0.15); color: var(--gold); }
 .task-tag.done { background: rgba(5, 150, 105, 0.15); color: var(--green); }
+.task-tag-btn {
+  border: 1px solid transparent; cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+}
+.task-tag-btn.pending:hover { border-color: rgba(180, 83, 9, 0.45); filter: brightness(0.95); transform: translateY(-1px); }
+.task-tag-btn.done:hover { border-color: rgba(5, 150, 105, 0.45); filter: brightness(0.95); transform: translateY(-1px); }
 
 /* Academic Results & Comments */
 .results-table-compact { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -6092,6 +6098,10 @@ body.theme-glacial .aurora-layer {
     if (pCount) pCount.textContent = pendingTasks.length;
     const modTasks = document.getElementById('mod-summary-tasks');
     if (modTasks) modTasks.textContent = `${pendingTasks.length} pending · ${taskDocs.length} total`;
+    const pendCardEl = document.getElementById(`st-pend-${token}`);
+    if (pendCardEl) pendCardEl.textContent = `📌 ${pendingTasks.length} pend`;
+    const targetSt = ALL_STUDENTS.find(s => resolveStudentToken(s.id) === token);
+    if (targetSt) targetSt._pendTasksText = `📌 ${pendingTasks.length} pend`;
 
     if (taskDocs.length === 0) {
       listEl.innerHTML = `<div style="font-size:12px; color:var(--paper-muted); font-family:var(--mono);">No assigned tasks for this student yet.</div>`;
@@ -6112,12 +6122,29 @@ body.theme-glacial .aurora-layer {
             </div>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
-            <span class="task-tag ${isDone ? 'done' : 'pending'}">${isDone ? '✓ Completed' : '⏳ Pending'}</span>
-            <button class="btn-redeem-mini" style="color:var(--ruby); border-color:rgba(225,29,72,0.3);" onclick="borrarTareaHub('${taskId}')">✕</button>
+            <button type="button" class="task-tag task-tag-btn ${isDone ? 'done' : 'pending'}" aria-pressed="${isDone ? 'true' : 'false'}" title="${isDone ? 'Click to mark as Pending' : 'Click to mark as Completed'}" onclick="toggleTareaHub('${esc(taskId)}', '${isDone ? 'hecha' : 'pendiente'}')">${isDone ? '✓ Completed' : '⏳ Pending'}</button>
+            <button class="btn-redeem-mini" style="color:var(--ruby); border-color:rgba(225,29,72,0.3);" onclick="borrarTareaHub('${esc(taskId)}')">✕</button>
           </div>
         </div>
       `;
     }).join('');
+  }
+
+  async function toggleTareaHub(taskId, currentEstado) {
+    if (!db || !selectedToken || !taskId) return;
+    const canToken = resolveStudentToken(selectedToken);
+    const nextEstado = currentEstado === 'hecha' ? 'pendiente' : 'hecha';
+    try {
+      await db.collection(COL_ESTUDIANTES).doc(canToken).collection('tareas').doc(taskId).update({
+        estado: nextEstado
+      });
+      playDirectorChime(nextEstado === 'hecha' ? 880 : 520);
+      showToast(nextEstado === 'hecha' ? '✓ Task marked as Completed' : '⏳ Task marked as Pending');
+      loadStudentTasksHub(canToken);
+    } catch (e) {
+      console.error('Error updating task status:', e);
+      showToast('⚠️ Could not update task status — check your Google sign-in');
+    }
   }
 
   async function borrarTareaHub(taskId) {
@@ -6575,6 +6602,7 @@ body.theme-glacial .aurora-layer {
   window.selectStudentHub = selectStudentHub;
   window.altaEstudianteHub = altaEstudianteHub;
   window.asignarTareaHub = asignarTareaHub;
+  window.toggleTareaHub = toggleTareaHub;
   window.borrarTareaHub = borrarTareaHub;
   window.comentarProfesorHub = comentarProfesorHub;
   window.verGalaxiaEstudiante = verGalaxiaEstudiante;

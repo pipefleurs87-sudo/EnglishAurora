@@ -731,20 +731,48 @@ html, body { width: 100%; min-height: 100%; background: var(--bg-main); color: v
     auroraSpeechBox.innerHTML = '"✨ Nice combination! Click Speak Combo to hear how it flows out loud!"';
   };
 
+  let wbMatAudio = null, wbMatTimer = null;
+  const wbMatSlug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  function stopWbMatAudio() {
+    if (wbMatTimer) { clearTimeout(wbMatTimer); wbMatTimer = null; }
+    if (wbMatAudio) { try { wbMatAudio.pause(); wbMatAudio.onended = null; wbMatAudio.onerror = null; } catch (e) {} wbMatAudio = null; }
+    if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  }
+  function wbFallbackSpeak(text, rate, pitch, onDone) {
+    if (!('speechSynthesis' in window)) { if (onDone) onDone(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = rate; u.pitch = pitch;
+    u.onend = () => { if (onDone) onDone(); };
+    u.onerror = () => { if (onDone) onDone(); };
+    window.speechSynthesis.speak(u);
+  }
+  function wbPlayClipOrTts(url, text, rate, pitch, onDone) {
+    let finished = false;
+    const done = () => { if (finished) return; finished = true; if (onDone) onDone(); };
+    const a = new Audio(url);
+    wbMatAudio = a;
+    a.onended = () => { if (wbMatAudio === a) wbMatAudio = null; done(); };
+    a.onerror = () => { if (wbMatAudio === a) wbMatAudio = null; wbFallbackSpeak(text, rate, pitch, done); };
+    const p = a.play();
+    if (p && p.catch) p.catch(() => { if (wbMatAudio === a) wbMatAudio = null; wbFallbackSpeak(text, rate, pitch, done); });
+  }
   window.speakWbMat = function() {
     RPG_SFX.click();
-    if (!('speechSynthesis' in window)) return;
+    stopWbMatAudio();
     const g = MATRIX_DATA.g[matState.g];
     const q = MATRIX_DATA.q[matState.q];
     const a = MATRIX_DATA.a[matState.a];
     const b = MATRIX_DATA.b[matState.b];
-    window.speechSynthesis.cancel();
-    const u1 = new SpeechSynthesisUtterance(g.t + ', ' + q.t);
-    const u2 = new SpeechSynthesisUtterance(a.t + '! ' + b.t);
-    u1.lang = 'en-US'; u2.lang = 'en-US'; u1.rate = 0.96; u2.rate = 0.96; u2.pitch = 1.12;
-    window.speechSynthesis.speak(u1);
-    window.speechSynthesis.speak(u2);
-    showToast('Speaking combination...');
+    const lineA = g.t + ', ' + q.t;
+    const lineB = a.t + '! ' + b.t;
+    const base = '../audio/a1-greetings-and-farewells-01/matrix/';
+    showToast('Playing combination...');
+    wbPlayClipOrTts(`${base}you_${wbMatSlug(lineA)}.mp3`, lineA, 0.96, 1.0, () => {
+      wbMatTimer = setTimeout(() => {
+        wbMatTimer = null;
+        wbPlayClipOrTts(`${base}friend_${wbMatSlug(lineB)}.mp3`, lineB, 0.95, 1.0);
+      }, 180);
+    });
   };
 
   function renderScene(idx) {
